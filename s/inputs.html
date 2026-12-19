@@ -1,0 +1,48 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1320"><meta name="robots" content="noindex"><title>inputs · FoodBank POS 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../k3.css?v=1797710783810"></head><body><div class="frame"><div class="k3"><div class="sc"><div class="board">
+<header class="bh"><div><h1>입력 칸 고르기</h1><p>같은 칸(보통, 초점, 오류, 못 고침, 빈 칸)을 네 가지 방식으로 그렸어요. 바코드 칸은 창구의 중심이라 어느 안이든 지금처럼 크고 진한 상자로 둡니다. 라벨은 칸 위에 그대로 두어요(칸 안에서 떠오르는 라벨은 글자가 작아지고 한글 입력 중에 겹치기 쉬워요).</p></div></header>
+<div class="vgrid">
+<section class="vcard v-box">
+ <div class="vh"><h2>A. 지금 상자</h2><p>테두리 상자 44px</p></div>
+ 
+<div class="vform">
+ <div class="row"><div class="f" style="flex:1 1 0"><label>이름</label><div class="in"><span class="v">박구름</span></div></div><div class="f" style="flex:1 1 0"><label>전화번호</label><div class="in fo"><span class="v">010-0000-2817</span></div></div></div>
+ <div class="row"><div class="f" style="flex:1 1 0"><label>생년월일</label><div class="in bad"><span class="v">1948-13-02</span></div><small class="er"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>생년월일을 예: 1948-03-12처럼 적어 주세요.</small></div><div class="f" style="flex:1 1 0"><label>행정구역</label><div class="in"><span class="v">가나동</span><svg class="ic lead" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
+ <div class="row"><div class="f" style="flex:1 1 0"><label>제공일시</label><div class="in ro"><span class="v">2026. 12. 18. 10:12</span></div><small>고칠 수 없어요</small></div><div class="f" style="flex:1 1 0"><label>이번 제공 비고 <span class="opt">선택</span></label><div class="in ph"><span class="v">예: 쌀은 다음 방문 때 드리기로 함…</span></div></div></div>
+ <div class="row" style="justify-content:flex-end;gap:8px"><span class="b s">취소</span><span class="b p">저장<span class="bk"><kbd>Enter</kbd></span></span></div>
+</div>
+ <div class="pc"><div><b>좋은 점</b><ul><li>어디에 적는지 가장 분명해요</li><li>못 고침·오류 구분이 쉬워요</li></ul></div><div><b>걸리는 점</b><ul><li>칸이 많으면 꽉 차 보여요</li><li>지금 테두리 색(#C3CEBB)은 흰 바탕에 1.6:1이라, 접근성 기준(칸 경계 3:1)을 맞추려면 더 진해져서 더 무거워져요</li></ul></div></div>
+</section>
+<section class="vcard v-line">
+ <div class="vh"><h2>B. 밑줄만</h2><p>상자 없이 밑줄 하나</p></div>
+ 
+<div class="vform">
+ <div class="row"><div class="f" style="flex:1 1 0"><label>이름</label><div class="in"><span class="v">박구름</span></div></div><div class="f" style="flex:1 1 0"><label>전화번호</label><div class="in fo"><span class="v">010-0000-2817</span></div></div></div>
+ <div class="row"><div class="f" style="flex:1 1 0"><label>생년월일</label><div class="in bad"><span class="v">1948-13-02</span></div><small class="er"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>생년월일을 예: 1948-03-12처럼 적어 주세요.</small></div><div class="f" style="flex:1 1 0"><label>행정구역</label><div class="in"><span class="v">가나동</span><svg class="ic lead" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
+ <div class="row"><div class="f" style="flex:1 1 0"><label>제공일시</label><div class="in ro"><span class="v">2026. 12. 18. 10:12</span></div><small>고칠 수 없어요</small></div><div class="f" style="flex:1 1 0"><label>이번 제공 비고 <span class="opt">선택</span></label><div class="in ph"><span class="v">예: 쌀은 다음 방문 때 드리기로 함…</span></div></div></div>
+ <div class="row" style="justify-content:flex-end;gap:8px"><span class="b s">취소</span><span class="b p">저장<span class="bk"><kbd>Enter</kbd></span></span></div>
+</div>
+ <div class="pc"><div><b>좋은 점</b><ul><li>가장 가볍고 정돈돼 보여요</li></ul></div><div><b>걸리는 점</b><ul><li>빈 칸이 그냥 줄처럼 보여서 눌러야 하는 곳인지 덜 드러나요(구글도 이 방식에서 채움·상자 방식으로 옮겼어요)</li><li>못 고침과 고칠 수 있는 칸의 차이가 작아요</li></ul></div></div>
+</section>
+<section class="vcard v-fill rec">
+ <div class="vh"><h2>C. 옅은 바탕 + 밑줄 <span class="tg g">추천</span></h2><p>연한 풀색 바탕에 진한 밑줄, 누르면 흰 바탕</p></div>
+ 
+<div class="vform">
+ <div class="row"><div class="f" style="flex:1 1 0"><label>이름</label><div class="in"><span class="v">박구름</span></div></div><div class="f" style="flex:1 1 0"><label>전화번호</label><div class="in fo"><span class="v">010-0000-2817</span></div></div></div>
+ <div class="row"><div class="f" style="flex:1 1 0"><label>생년월일</label><div class="in bad"><span class="v">1948-13-02</span></div><small class="er"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>생년월일을 예: 1948-03-12처럼 적어 주세요.</small></div><div class="f" style="flex:1 1 0"><label>행정구역</label><div class="in"><span class="v">가나동</span><svg class="ic lead" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
+ <div class="row"><div class="f" style="flex:1 1 0"><label>제공일시</label><div class="in ro"><span class="v">2026. 12. 18. 10:12</span></div><small>고칠 수 없어요</small></div><div class="f" style="flex:1 1 0"><label>이번 제공 비고 <span class="opt">선택</span></label><div class="in ph"><span class="v">예: 쌀은 다음 방문 때 드리기로 함…</span></div></div></div>
+ <div class="row" style="justify-content:flex-end;gap:8px"><span class="b s">취소</span><span class="b p">저장<span class="bk"><kbd>Enter</kbd></span></span></div>
+</div>
+ <div class="pc"><div><b>좋은 점</b><ul><li>상자보다 가볍고, 바탕 덕분에 적는 곳이 보여요</li><li>못 고침은 바탕도 줄도 없어서 바로 구분돼요</li><li>밑줄 #7A8673은 바탕 위에서 3.4:1이라 기준을 맞춰요</li></ul></div><div><b>걸리는 점</b><ul><li>표 안이나 옅은 화면 바탕 위에서는 바탕색을 한 번 더 맞춰야 해요</li></ul></div></div>
+</section>
+<section class="vcard v-list">
+ <div class="vh"><h2>D. 줄 목록</h2><p>왼쪽 라벨, 오른쪽 값, 줄 사이 가는 선. 칸은 초점일 때만 드러나요</p></div>
+ 
+<div class="vform vlist">
+ <div class="lr"><span class="ll2">이름</span><div class="f" style="flex:1 1 0"><div class="in"><span class="v">박구름</span></div></div></div><div class="lr"><span class="ll2">전화번호</span><div class="f" style="flex:1 1 0"><div class="in fo"><span class="v">010-0000-2817</span></div></div></div><div class="lr"><span class="ll2">생년월일</span><div class="f" style="flex:1 1 0"><div class="in bad"><span class="v">1948-13-02</span></div><small class="er"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>생년월일을 예: 1948-03-12처럼 적어 주세요.</small></div></div><div class="lr"><span class="ll2">행정구역</span><div class="f" style="flex:1 1 0"><div class="in"><span class="v">가나동</span><svg class="ic lead" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div><div class="lr"><span class="ll2">제공일시</span><div class="f" style="flex:1 1 0"><div class="in ro"><span class="v">2026. 12. 18. 10:12</span></div><small>고칠 수 없어요</small></div></div><div class="lr"><span class="ll2">이번 제공 비고</span><div class="f" style="flex:1 1 0"><div class="in ph"><span class="v">예: 쌀은 다음 방문 때 드리기로 함…</span></div></div></div>
+ <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><span class="b s">취소</span><span class="b p">저장<span class="bk"><kbd>Enter</kbd></span></span></div>
+</div>
+ <div class="pc"><div><b>좋은 점</b><ul><li>옆 패널처럼 항목이 많은 곳에서 가장 차분해요</li><li>읽기 화면과 고치기 화면이 거의 같아 보여요</li></ul></div><div><b>걸리는 점</b><ul><li>고칠 수 있는지 한눈에 알기 어려워요</li><li>Tab으로 옮길 때 지금 칸이 어디인지 초점 표시에만 기대요</li></ul></div></div>
+</section>
+</div></div></div></div></div></body></html>
