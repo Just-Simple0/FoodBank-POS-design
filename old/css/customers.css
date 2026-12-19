@@ -1,0 +1,10 @@
+/* Customers page: keep only behaviors not covered by Tailwind utilities. */
+#customer-table th.th-admin-only,
+#customer-table td.td-admin-only {
+  display: none;
+}
+
+.is-admin #customer-table th.th-admin-only,
+.is-admin #customer-table td.td-admin-only {
+  display: table-cell;
+}

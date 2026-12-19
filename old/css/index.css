@@ -1,0 +1,15 @@
+/* index.css - 최소화된 커스텀 스타일 */
+
+/* Turnstile 중앙 정렬 보정 */
+.turnstile-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* 모달 내부 Turnstile 간격 조정 */
+.modal-content .turnstile-wrap {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}

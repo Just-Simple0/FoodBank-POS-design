@@ -1,0 +1,915 @@
+﻿<!doctype html>
+<html lang="ko">
+  <head>
+<script src="/FoodBank-POS-design/old/fakefb/guard.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POS System - Customers</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var d = t
+            ? t === "dark"
+            : window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (d) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="css/tw.css" />
+    <link rel="stylesheet" href="css/tw-input.css" />
+    <link rel="stylesheet" href="css/customers.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"
+    />
+
+    <script>
+      window.CF_TURNSTILE_SITEKEY = "fake-sitekey";
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script type="module" src="js/components/firebase-config.js"></script>
+    <script type="module" src="js/customers.js" defer></script>
+  </head>
+
+  <body>
+    <div id="header-container" class="sticky top-0 z-50"></div>
+
+    <main class="main-layout">
+      <div
+        class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6"
+      >
+        <div>
+          <h2
+            class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight"
+          >
+            이용자 관리
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">
+            등록된 이용자를 조회하고 관리합니다.
+          </p>
+        </div>
+      </div>
+
+      <section id="customer-search-section" class="card space-y-6">
+        <div class="flex flex-col md:flex-row gap-3 items-start">
+          <div id="global-search-group" class="field-group flex-1">
+            <label
+              class="field-label flex items-center gap-2"
+              for="global-search"
+            >
+              <span>통합 검색</span>
+              <span class="relative inline-flex group">
+                <button
+                  type="button"
+                  class="btn btn-ghost inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition-colors"
+                  aria-label="통합검색 안내"
+                >
+                  <i class="fas fa-circle-info text-[13px]"></i>
+                </button>
+                <div
+                  id="global-search-tip"
+                  class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity absolute left-0 top-full mt-2 z-50 w-[280px] rounded-xl border border-slate-200/70 dark:border-slate-700/70 bg-white dark:bg-slate-900 shadow-lg px-3 py-2 text-xs text-slate-600 dark:text-slate-200"
+                >
+                  통합검색은 ‘지원’ 상태 이용자만 검색돼요. 다른 상태는
+                  고급검색에서 확인할 수 있어요.
+                </div>
+              </span>
+            </label>
+
+            <div class="field-box">
+              <div class="field-prefix"><i class="fas fa-search"></i></div>
+              <input
+                id="global-search"
+                class="field-input"
+                placeholder="검색어를 입력하세요"
+              />
+              <div class="field-right">
+                <button
+                  id="btn-run-search"
+                  class="btn btn-primary btn-sm px-4 rounded-lg shadow-sm"
+                >
+                  검색
+                </button>
+              </div>
+            </div>
+            <p class="field-error-text hidden">검색 결과가 없습니다.</p>
+          </div>
+
+          <div class="w-full md:w-auto mt-0 md:mt-[26px]">
+            <button
+              id="toggle-advanced-search"
+              class="btn btn-light btn-md px-5 w-full md:w-auto"
+            >
+              상세 검색
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="advanced-search"
+          class="hidden p-5 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800 animate-fade-in"
+        >
+          <div class="flex flex-col md:flex-row gap-3 items-start">
+            <div class="field-group w-full md:w-40">
+              <label class="field-label">목록 선택</label>
+              <div class="field-box">
+                <select id="field-select" class="field-input cursor-pointer">
+                  <option value="">선택 안함</option>
+                  <option value="name">이용자명</option>
+                  <option value="birth">생년월일</option>
+                  <option value="status">상태</option>
+                  <option value="region1">행정구역</option>
+                  <option value="address">주소</option>
+                  <option value="phone">전화번호</option>
+                  <option value="type">이용자구분</option>
+                  <option value="category">이용자분류</option>
+                  <option value="note">비고</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="field-search-group" class="field-group flex-1">
+              <label class="field-label">상세 검색어</label>
+              <div class="field-box">
+                <div class="field-prefix text-slate-400">
+                  <i class="fas fa-filter"></i>
+                </div>
+                <input
+                  id="field-search"
+                  class="field-input"
+                  placeholder="검색어를 입력하세요"
+                />
+                <div class="field-right">
+                  <button
+                    id="btn-run-field-search"
+                    class="btn btn-dark btn-sm px-4 rounded-lg"
+                  >
+                    조회
+                  </button>
+                </div>
+              </div>
+              <p class="field-error-text hidden">
+                조건에 맞는 이용자가 없습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex gap-2 w-full sm:w-auto">
+          <button
+            id="btn-customer-create"
+            class="btn btn-primary btn-md shadow-md shadow-blue-500/20 flex-1 sm:flex-none"
+          >
+            <i class="fas fa-user-plus mr-1.5"></i> 이용자 등록
+          </button>
+          <button
+            id="btn-export-xlsx"
+            class="btn btn-light-weak btn-md text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 dark:text-emerald-400 flex-1 sm:flex-none transition-colors"
+          >
+            <i class="fas fa-file-excel mr-1.5"></i> 엑셀 저장
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <label
+            for="page-size"
+            class="text-xs font-bold text-slate-400 uppercase tracking-wider whitespace-nowrap"
+            >표시 수</label
+          >
+
+          <div
+            class="field-box !w-24 !h-10 !bg-white dark:!bg-slate-800 border border-slate-200 dark:border-slate-700 p-0"
+          >
+            <select
+              id="page-size"
+              class="field-input text-sm font-bold text-slate-700 dark:text-slate-300 w-full h-full bg-transparent"
+            >
+              <option value="10">10개</option>
+              <option value="25" selected>25개</option>
+              <option value="50">50개</option>
+              <option value="100">100개</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="card p-0 overflow-hidden border-slate-200/60 dark:border-slate-700/60 shadow-sm mt-4"
+      >
+        <div
+          class="overflow-x-auto custom-scrollbar min-h-[400px] bg-white dark:bg-slate-800"
+        >
+          <table
+            id="customer-table"
+            class="w-full text-sm text-left border-collapse"
+          >
+            <thead
+              id="customers-thead"
+              class="bg-slate-50/90 dark:bg-slate-900/90 sticky top-0 z-10 border-b border-slate-100 dark:border-slate-700 backdrop-blur-sm text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+            >
+              <tr>
+                <th
+                  data-label="이용자명"
+                  class="px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  이용자명
+                </th>
+                <th
+                  data-label="생년월일"
+                  class="px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  생년월일
+                </th>
+                <th
+                  data-label="성별"
+                  class="px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  성별
+                </th>
+                <th
+                  data-label="상태"
+                  class="th-admin-only px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  상태
+                </th>
+                <th
+                  data-label="행정구역"
+                  class="px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  행정구역
+                </th>
+                <th
+                  data-label="주소"
+                  class="px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  주소
+                </th>
+                <th
+                  data-label="전화번호"
+                  class="px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  전화번호
+                </th>
+                <th
+                  data-label="이용자구분"
+                  class="th-admin-only px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  구분
+                </th>
+                <th
+                  data-label="이용자분류"
+                  class="th-admin-only px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  분류
+                </th>
+                <th
+                  data-label="최근 방문일자"
+                  class="px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  최근 방문
+                </th>
+                <th
+                  data-label="비고"
+                  class="px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  비고
+                </th>
+                <th
+                  data-label="작업"
+                  class="px-6 py-4 text-center whitespace-nowrap"
+                >
+                  관리
+                </th>
+              </tr>
+            </thead>
+
+            <tbody
+              class="divide-y divide-slate-50 dark:divide-slate-700/50 text-slate-700 dark:text-slate-300"
+            ></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="pagination" class="flex justify-center mt-8 gap-1"></div>
+    </main>
+
+    <div
+      id="customer-create-modal"
+      class="modal-overlay hidden"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-content max-w-2xl max-h-[90vh] flex flex-col"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div
+          class="modal-header border-b border-slate-100 dark:border-slate-700/50"
+        >
+          <h2 class="modal-title flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400"
+            >
+              <i class="fas fa-user-plus text-sm"></i>
+            </div>
+            <span>이용자 등록</span>
+          </h2>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+          <div class="flex justify-center mb-8">
+            <div
+              class="tabs-segmented p-1 bg-slate-100 dark:bg-slate-800 rounded-xl inline-flex"
+            >
+              <button
+                class="tab tab-item px-6 py-2 rounded-lg text-sm font-bold text-slate-500 transition-all active"
+                data-tab="direct"
+              >
+                <i class="fas fa-pen mr-2"></i>직접 입력
+              </button>
+              <button
+                class="tab tab-item px-6 py-2 rounded-lg text-sm font-bold text-slate-500 transition-all"
+                data-tab="upload"
+              >
+                <i class="fas fa-file-excel mr-2"></i>엑셀 업로드
+              </button>
+            </div>
+          </div>
+
+          <div class="tab-panel space-y-5" id="tab-direct">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="field-group">
+                <label class="field-label"
+                  >이름 <span class="text-rose-500">*</span></label
+                >
+                <div class="field-box">
+                  <input
+                    id="create-name"
+                    type="text"
+                    class="field-input"
+                    placeholder="이름 입력"
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label"
+                  >생년월일 <span class="text-rose-500">*</span></label
+                >
+                <div class="field-box">
+                  <input
+                    id="create-birth"
+                    type="text"
+                    class="field-input"
+                    placeholder="YYYY.MM.DD"
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">성별</label>
+                <div class="field-box">
+                  <select id="create-gender" class="field-input">
+                    <option value="">선택</option>
+                    <option>남</option>
+                    <option>여</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">상태</label>
+                <div class="field-box">
+                  <select id="create-status" class="field-input">
+                    <option>지원</option>
+                    <option>중단</option>
+                    <option>제외</option>
+                    <option>사망</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group sm:col-span-2">
+                <label class="field-label">행정구역</label>
+                <div class="field-box">
+                  <input
+                    id="create-region1"
+                    type="text"
+                    class="field-input"
+                    placeholder="예: 두류1,2동"
+                  />
+                </div>
+              </div>
+
+              <div class="field-group sm:col-span-2">
+                <label class="field-label">주소</label>
+                <div class="field-box">
+                  <input
+                    id="create-address"
+                    type="text"
+                    class="field-input"
+                    placeholder="상세 주소 입력"
+                  />
+                </div>
+              </div>
+
+              <div class="sm:col-span-2 field-group">
+                <div class="flex justify-between items-end mb-1.5">
+                  <label class="field-label">전화번호</label>
+                  <button
+                    type="button"
+                    id="create-phone-add"
+                    class="btn btn-xs btn-light px-2 py-1 rounded-lg"
+                  >
+                    <i class="fas fa-plus text-[10px]"></i> 추가
+                  </button>
+                </div>
+                <div id="create-phone-wrap" class="flex flex-col gap-2"></div>
+              </div>
+
+              <div class="field-group relative">
+                <label class="field-label">이용자구분</label>
+                <div class="field-box">
+                  <input
+                    id="create-type"
+                    type="text"
+                    class="field-input"
+                    placeholder="선택 또는 직접 입력"
+                  />
+                </div>
+                <div
+                  id="create-type-list"
+                  class="autocomplete-list hidden"
+                ></div>
+              </div>
+
+              <div class="field-group relative">
+                <label class="field-label">이용자분류</label>
+                <div class="field-box">
+                  <input
+                    id="create-category"
+                    type="text"
+                    class="field-input"
+                    placeholder="선택 또는 직접 입력"
+                  />
+                </div>
+                <div
+                  id="create-category-list"
+                  class="autocomplete-list hidden"
+                ></div>
+              </div>
+
+              <div class="field-group sm:col-span-2">
+                <label class="field-label">비고</label>
+                <div class="field-box">
+                  <input
+                    id="create-note"
+                    type="text"
+                    class="field-input"
+                    placeholder="특이사항 입력"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel hidden space-y-6" id="tab-upload">
+            <div
+              class="uploader border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl p-10 text-center hover:border-blue-400 dark:hover:border-blue-500 transition-colors bg-slate-50/50 dark:bg-slate-800/50 group cursor-pointer relative"
+            >
+              <div
+                id="upload-ui-icon-wrapper"
+                class="mb-3 w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-500 mx-auto flex items-center justify-center group-hover:scale-110 transition-transform"
+              >
+                <i
+                  id="upload-ui-icon"
+                  class="fas fa-cloud-upload-alt text-xl"
+                ></i>
+              </div>
+              <p
+                id="upload-ui-text-main"
+                class="text-sm font-bold text-slate-700 dark:text-slate-300 mb-1 break-all line-clamp-1"
+              >
+                엑셀 파일을 이곳에 드래그하거나 클릭하세요
+              </p>
+              <p id="upload-ui-text-sub" class="text-xs text-slate-400">
+                .xlsx, .xls 파일만 지원됩니다.
+              </p>
+              <input
+                type="file"
+                id="upload-file"
+                accept=".xlsx,.xls"
+                class="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+              />
+            </div>
+
+            <div
+              class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-100 dark:border-slate-700"
+            >
+              <div
+                class="flex justify-between items-center mb-4 pb-3 border-b border-slate-200 dark:border-slate-700/50"
+              >
+                <span
+                  class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                  >업로드 설정</span
+                >
+                <button
+                  id="btn-download-template"
+                  type="button"
+                  class="btn btn-xs btn-ghost gap-1.5 transition-colors"
+                >
+                  <i class="fas fa-download"></i> <span>양식 다운로드</span>
+                </button>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    id="opt-allow-missing-status"
+                    class="input-toss-checkbox"
+                    checked
+                  />
+                  <label
+                    for="opt-allow-missing-status"
+                    class="text-sm font-medium text-slate-700 dark:text-slate-300 cursor-pointer"
+                    >상태 필드가 없어도 업로드 허용</label
+                  >
+                </div>
+
+                <div class="h-px bg-slate-200/50 dark:bg-slate-700 my-2"></div>
+
+                <div class="space-y-3">
+                  <span class="text-xs font-bold text-slate-400 ml-1"
+                    >상태 처리 방식</span
+                  >
+                  <label
+                    class="flex items-center gap-3 p-2 -ml-2 rounded-xl hover:bg-white dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                  >
+                    <input
+                      type="radio"
+                      name="opt-status-mode"
+                      value="none"
+                      class="input-toss-radio"
+                      checked
+                    />
+                    <span class="text-sm text-slate-700 dark:text-slate-300"
+                      >변경 없음 (파일 내용 따름)</span
+                    >
+                  </label>
+                  <label
+                    class="flex items-center gap-3 p-2 -ml-2 rounded-xl hover:bg-white dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                  >
+                    <input
+                      type="radio"
+                      name="opt-status-mode"
+                      value="all-support"
+                      class="input-toss-radio"
+                    />
+                    <span class="text-sm text-slate-700 dark:text-slate-300"
+                      >업로드 전원 ‘지원’으로 저장</span
+                    >
+                  </label>
+                  <label
+                    class="flex items-center gap-3 p-2 -ml-2 rounded-xl hover:bg-white dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                  >
+                    <input
+                      type="radio"
+                      name="opt-status-mode"
+                      value="all-support-stop-others"
+                      class="input-toss-radio"
+                    />
+                    <span class="text-sm text-slate-700 dark:text-slate-300">
+                      업로드 목록은 ‘지원’, 명단에 없는 기존 인원은
+                      <b class="text-rose-500">‘중단’</b> 처리
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="btn-upload-dryrun"
+              class="btn btn-light btn-sm btn-full flex-1"
+            >
+              파일 검사 및 미리보기
+            </button>
+
+            <div
+              id="upload-preview"
+              class="p-4 bg-blue-50/50 dark:bg-slate-800 border border-blue-100 dark:border-slate-700 rounded-xl text-sm text-blue-800 dark:text-blue-300 text-center font-medium"
+            >
+              파일을 선택하고 미리보기를 눌러주세요.
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="flex w-full gap-2">
+            <button
+              type="button"
+              id="create-modal-close"
+              class="btn btn-light btn-md flex-1"
+            >
+              취소
+            </button>
+            <button
+              type="button"
+              id="create-modal-primary"
+              class="btn btn-primary btn-md flex-[2]"
+            >
+              저장하기
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="edit-modal"
+      class="modal-overlay hidden"
+      aria-labelledby="modal-title"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-content max-w-2xl max-h-[90vh] flex flex-col">
+        <div class="modal-header">
+          <h2 class="modal-title flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-full bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400"
+            >
+              <i class="fas fa-user-edit text-sm"></i>
+            </div>
+            <span>이용자 정보 수정</span>
+          </h2>
+        </div>
+
+        <div
+          class="modal-body flex-1 overflow-y-auto custom-scrollbar p-6 bg-white dark:bg-slate-900"
+        >
+          <input type="hidden" id="edit-id" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="field-group">
+              <label class="field-label"
+                >이름 <span class="text-rose-500">*</span></label
+              >
+              <div class="field-box">
+                <input
+                  type="text"
+                  id="edit-name"
+                  class="field-input"
+                  placeholder="이름 입력"
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label"
+                >생년월일 <span class="text-rose-500">*</span></label
+              >
+              <div class="field-box">
+                <input
+                  type="text"
+                  id="edit-birth"
+                  class="field-input"
+                  placeholder="YYYY.MM.DD"
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">성별</label>
+              <div class="field-box">
+                <select id="edit-gender" class="field-input">
+                  <option value="">선택</option>
+                  <option value="남">남</option>
+                  <option value="여">여</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">상태</label>
+              <div class="field-box">
+                <select id="edit-status" class="field-input">
+                  <option value="지원">지원</option>
+                  <option value="중단">중단</option>
+                  <option value="제외">제외</option>
+                  <option value="사망">사망</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group sm:col-span-2">
+              <label class="field-label">행정구역</label>
+              <div class="field-box">
+                <input
+                  type="text"
+                  id="edit-region1"
+                  class="field-input"
+                  placeholder="예: 두류1,2동"
+                />
+              </div>
+            </div>
+
+            <div class="field-group sm:col-span-2">
+              <label class="field-label">주소</label>
+              <div class="field-box">
+                <input
+                  type="text"
+                  id="edit-address"
+                  class="field-input"
+                  placeholder="상세 주소"
+                />
+              </div>
+            </div>
+
+            <div class="field-group sm:col-span-2">
+              <div class="flex justify-between items-end mb-1.5">
+                <label class="field-label">전화번호</label>
+                <button
+                  type="button"
+                  id="edit-phone-add"
+                  class="btn btn-xs btn-light px-2 py-1 rounded-lg text-xs"
+                >
+                  <i class="fas fa-plus mr-1"></i>추가
+                </button>
+              </div>
+              <div id="edit-phone-wrap" class="flex flex-col gap-2"></div>
+            </div>
+
+            <div class="field-group relative">
+              <label class="field-label">이용자구분</label>
+              <div class="field-box">
+                <input
+                  type="text"
+                  id="edit-type"
+                  class="field-input"
+                  placeholder="직접 입력"
+                />
+              </div>
+              <div id="edit-type-list" class="autocomplete-list hidden"></div>
+            </div>
+
+            <div class="field-group relative">
+              <label class="field-label">이용자분류</label>
+              <div class="field-box">
+                <input
+                  type="text"
+                  id="edit-category"
+                  class="field-input"
+                  placeholder="직접 입력"
+                />
+              </div>
+              <div
+                id="edit-category-list"
+                class="autocomplete-list hidden"
+              ></div>
+            </div>
+
+            <div class="field-group sm:col-span-2">
+              <label class="field-label">비고</label>
+              <div class="field-box">
+                <input
+                  type="text"
+                  id="edit-note"
+                  class="field-input"
+                  placeholder="특이사항"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            id="edit-modal-close"
+            class="btn btn-light btn-md flex-1"
+          >
+            취소
+          </button>
+          <button
+            type="button"
+            id="edit-modal-save"
+            class="btn btn-primary btn-md flex-[2]"
+          >
+            수정 완료
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dup-modal" class="modal-overlay hidden" aria-hidden="true">
+      <div
+        class="modal-content max-w-md flex flex-col shadow-2xl transform transition-all"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div class="modal-header">
+          <h2 class="modal-title flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-amber-600 dark:text-amber-400"
+            >
+              <i class="fas fa-exclamation-triangle text-sm"></i>
+            </div>
+            <span>중복 데이터 감지</span>
+          </h2>
+        </div>
+
+        <div class="modal-body p-6">
+          <div
+            class="bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/50 rounded-xl p-4 mb-5"
+          >
+            <p
+              id="dup-info"
+              class="text-sm font-bold text-amber-800 dark:text-amber-400 leading-relaxed text-center"
+            ></p>
+          </div>
+
+          <div class="space-y-4">
+            <p
+              class="text-sm text-slate-600 dark:text-slate-300 text-center mb-2"
+            >
+              동일한 이름과 생년월일을 가진 데이터가 이미 존재합니다.<br />
+              어떻게 처리하시겠습니까?
+            </p>
+
+            <div class="grid grid-cols-1 gap-3">
+              <div
+                class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50"
+              >
+                <div
+                  class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1"
+                >
+                  ① 기존 정보 업데이트
+                </div>
+                <div class="text-xs text-slate-500">
+                  기존에 존재하는 사람의 정보를 지금 입력한 내용으로 덮어씁니다.
+                </div>
+              </div>
+              <div
+                class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50"
+              >
+                <div
+                  class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1"
+                >
+                  ② 동명이인 신규 등록
+                </div>
+                <div class="text-xs text-slate-500">
+                  이름과 생일이 같지만 다른 사람입니다. 새로운 이용자로
+                  등록합니다.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer flex-col sm:flex-row gap-2">
+          <button
+            type="button"
+            class="btn btn-light btn-md w-full sm:w-auto"
+            data-close
+          >
+            취소
+          </button>
+
+          <div class="flex-1 flex gap-2 w-full sm:w-auto">
+            <button id="dup-new" class="btn btn-primary-weak btn-md flex-1">
+              신규 등록
+            </button>
+            <button
+              id="dup-update"
+              class="btn btn-primary btn-md flex-1 shadow-lg shadow-blue-500/20"
+            >
+              기존 정보 갱신
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-container" class="mt-auto"></div>
+
+    <script type="module">
+      import { loadHeader, loadFooter } from "./js/components/comp.js";
+      loadHeader("header-container");
+      loadFooter("footer-container");
+    </script>
+  </body>
+</html>
