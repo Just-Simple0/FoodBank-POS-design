@@ -164,6 +164,21 @@ position:relative;overflow:hidden;border-radius:14px;background:var(--ground);bo
 .k3 .cmp{display:flex;align-items:center;gap:10px;font-size:14px}
 
 
+.k3 .vsec{font-size:18px;font-weight:900;color:var(--forest);margin:8px 0 12px}
+.k3 .vgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}.k3 .vgrid3>*{min-width:0}
+.k3 .vgrid3 .vform .row{flex-wrap:wrap}.k3 .vgrid3 .vform .row>.f{flex-basis:100%!important}
+/* C-1 네모 */
+.k3 .c1 .in{border-radius:0}
+/* C-2 둥근 칸 + 안쪽 밑줄 */
+.k3 .c2 .in{border-radius:8px;border-bottom:0;background-image:linear-gradient(#7A8673,#7A8673);background-repeat:no-repeat;background-size:calc(100% - 16px) 1.5px;background-position:center bottom}
+.k3 .c2 .in.fo{background-color:#fff;background-image:linear-gradient(var(--forest),var(--forest));background-size:calc(100% - 16px) 2.5px;border-bottom:0}
+.k3 .c2 .in.bad{background-color:#FDF0EA;background-image:linear-gradient(var(--red),var(--red));background-size:calc(100% - 16px) 2.5px;border-bottom:0}
+.k3 .c2 .in.ro{background:transparent;border-bottom:0}
+/* C-3 둥근 칸 + 곡선 따라 밑줄 */
+.k3 .c3 .in{border-radius:8px;border-bottom:0;box-shadow:inset 0 -1.5px 0 #7A8673}
+.k3 .c3 .in.fo{background:#fff;border-bottom:0;box-shadow:inset 0 0 0 1px var(--line),inset 0 -2.5px 0 var(--forest)}
+.k3 .c3 .in.bad{background:#FDF0EA;border-bottom:0;box-shadow:inset 0 -2.5px 0 var(--red)}
+.k3 .c3 .in.ro{background:transparent;box-shadow:none}
 .k3 .vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.k3 .vgrid>*{min-width:0}
 .k3 .vcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
 .k3 .vcard.rec{border:2px solid var(--leaf)}
