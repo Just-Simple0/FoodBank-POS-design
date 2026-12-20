@@ -316,6 +316,13 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .a4wrap{flex:1;min-height:0;border-radius:16px;background:#E4E9DF;display:flex;align-items:center;justify-content:center}
 .k4 .a4{width:510px;height:676px;background:#fff;box-shadow:0 2px 10px rgba(20,40,20,.12);padding:20px 16px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(8,1fr);gap:4px}
 .k4 .lab{border:1px dashed #D5DCCF;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden}.k4 .lab b{font-size:10.5px;font-weight:700;color:#1B1F1A;white-space:nowrap}.k4 .lab small{font-size:9.5px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#1B1F1A}.k4 .lab .ean{fill:#111}.k4 .lab.nil{border-color:#EEF1EA}
+.k4 .tray{display:flex;align-items:flex-start;gap:12px;width:100%;box-sizing:border-box;padding:10px 14px;border-radius:12px;background:var(--ground)}.k4 .tray>b{flex:none;font-size:13.5px;color:var(--forest);padding-top:3px}
+.k4 .trs{display:flex;flex-wrap:wrap;gap:6px}.k4 .tri{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:8px;background:#fff;font-size:13px;font-weight:600}.k4 .tri em{font-style:normal;width:18px;height:18px;border-radius:9px;background:var(--mint);color:var(--pine);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.k4 .tri.on{box-shadow:0 0 0 2px var(--pine)}
+.k4 .chg.k{background:#EEF1EA;color:var(--mut)}
+.k4 .ok4{color:var(--pine);font-weight:600;display:inline-flex;align-items:center;gap:6px}.k4 .wn4{color:var(--warn);font-weight:600;display:inline-flex;align-items:center;gap:6px}.k4 .er4 .ic,.k4 .wn4 .ic{flex:none}
+.k4 .er4{display:inline-flex;align-items:center;gap:6px}
+.k4 .t tr.erw td{background:#FDF3F0}
 .k4 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:16px}
 
 .notes4{width:1280px;margin:16px auto 0;background:#fff;border-radius:14px;padding:14px 18px;font:14px/1.6 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:#1B1F1A}.notes4 b{color:#163D20}.notes4 ul{margin:6px 0 0;padding-left:20px}
