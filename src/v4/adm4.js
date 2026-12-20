@@ -472,7 +472,7 @@ const DROWS = {
 const detailDlg = (cur = 0, o = {}) => {
   const [heads, rows] = DROWS[cur] || DROWS[0];
   const body = o.err ? `<div class="aderr">${errBox("지울 기록을 불러오지 못했어요", "메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.", btn("다시 불러오기", "s", { icon: "refresh", fo: 1 }))}</div>` : `<div class="adtw">${table(heads, rows.map((r, n) => tr(r.map((c) => `<span class="nw">${c}</span>`), n === 0 ? "hov" : "")), `<span class="muted hint">${kb("←", "→")} 종류 옮기기 · ${kb("↑", "↓")} 줄 옮기기</span><span class="rw c" style="gap:14px"><span class="muted">${o.count || "5명"}</span>${o.pages ? pager(1, o.pages) : ""}</span>`)}</div>`;
-  return `<div style="position:relative">${at(o.mk)}${dialog("2023. 12. 18. 이전 기록 1,284건 · 고객 5명", `<p>‘기록 정리’를 누르면 아래 기록과 고객이 함께 지워져요. 여기서는 보기만 해요.</p>${sp(o.mkT, seg(DTABS, cur))}${body}`, btn("닫기", "s", { kb: ["Esc"], fo: 1 }), { w: 1180, x: 1 })}</div>`;
+  return `<div style="position:relative">${at(o.mk)}${dialog("2023. 12. 18. 이전 기록 1,284건 · 고객 5명", `<p>‘기록 정리’를 누르면 아래 기록과 고객이 함께 지워져요. 여기서는 보기만 해요.</p>${sp(o.mkT, seg(DTABS, cur))}${body}`, btn("닫기", "s", { kb: ["Esc"], fo: !o.err }), { w: 1180, x: 1 })}</div>`;
 };
 SCR["AD-14"] = {
   name: "데이터 관리", path: "/admin/data", who: "책임자", enter: "관리의 ‘데이터 관리’ 탭. 알림 탭의 ‘데이터 관리로’",
