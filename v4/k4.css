@@ -144,6 +144,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .sw6 i{display:block;height:46px}.k4 .sw6 div{padding:7px 9px}.k4 .sw6 b{display:block;font-size:13px}
 
 
+.k4 .ccol>div:last-child{flex:1;min-height:0;display:flex;flex-direction:column}.k4 .ccol>div:last-child>.tw{flex:1;min-height:0;display:flex;flex-direction:column}.k4 .ccol>div:last-child>.tw>.tf{margin-top:auto}
 .spec4>.snav,.spec4>.k4.smeta,.spec4>.k4.sbody{width:1280px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 .k4.sx .cap{margin:0}
 
