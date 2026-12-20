@@ -322,7 +322,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .chg.k{background:#EEF1EA;color:var(--mut)}
 .k4 .ok4{color:var(--pine);font-weight:600;display:inline-flex;align-items:center;gap:6px}.k4 .wn4{color:var(--warn);font-weight:600;display:inline-flex;align-items:center;gap:6px}.k4 .er4 .ic,.k4 .wn4 .ic{flex:none}
 .k4 .er4{display:inline-flex;align-items:center;gap:6px}
-.k4 .t tr.erw td{background:#FDF3F0}
+.k4 .t tr.erw td{background:#FDF3F0}.k4 .t tr.erw.sel td{background:#FBE6E0}.k4 .t tr.erw.sel td:first-child{box-shadow:inset 3px 0 0 var(--red)}
 .k4 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:16px}
 
 .notes4{width:1280px;margin:16px auto 0;background:#fff;border-radius:14px;padding:14px 18px;font:14px/1.6 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:#1B1F1A}.notes4 b{color:#163D20}.notes4 ul{margin:6px 0 0;padding-left:20px}
