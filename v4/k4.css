@@ -198,6 +198,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .otk{width:3px;height:16px;border-radius:2px;background:var(--ink)}
 .k4.sx{width:1280px;margin:16px auto 0;background:#fff;border-radius:16px;padding:18px 24px 22px}.k4.sx h3{margin:0 0 14px;font-size:16px;font-weight:800;color:var(--forest)}
 .k4 .sxr{display:flex;gap:28px;align-items:flex-start}.k4 .sxc{width:420px;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;background:var(--ground)}.k4 .sxc .cap{margin:4px 0 0}
+.k4 .cbb{display:flex;flex-direction:column;gap:8px;margin-top:2px}.k4 .cbb .b{width:100%;justify-content:space-between}
 /* 설계서 */
 .spec4{width:1280px;margin:0 auto;font:15px/1.6 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:#1B1F1A}
 .snav{display:flex;justify-content:space-between;margin:0 0 14px;font-size:14px}.snav a{color:#163D20;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:9px;background:#fff}
