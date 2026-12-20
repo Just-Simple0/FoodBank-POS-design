@@ -1,0 +1,1 @@
+var e=e=>e.toLowerCase().replace(/[\s()[\]{}\-_:.·/]/g,``);function t(e,t,n){let r={};for(let i of Object.keys(t))for(let a of t[i]){let t=e.findIndex((e,t)=>e===a&&!n.has(t));if(t>=0){r[i]=t,n.add(t);break}}return r}export{e as n,t};
