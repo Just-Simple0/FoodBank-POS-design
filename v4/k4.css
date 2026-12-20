@@ -502,8 +502,8 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{margin:0;bac
 .k4 .tdht{display:inline-flex;align-items:center;gap:8px;margin-left:-12px}.k4 .tdgrip{display:inline-flex;width:14px;justify-content:center;fill:var(--mut2);opacity:.7}.k4 .tdx .tdht{gap:6px}
 .k4 .tdslot{position:relative;min-height:0;display:flex}.k4 .tdslot>.tdc{flex:1}
 .k4 .tdtgt>.tdc{box-shadow:none;background:var(--mint2)}.k4 .tdtgt>.tdc>*{opacity:.35}.k4 .tdtgt::after{content:"";position:absolute;inset:0;border-radius:16px;border:2.5px dashed var(--pine);pointer-events:none}
-.k4 .tdtl{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:10px;background:var(--forest);color:var(--on);font-size:14px;font-weight:700;white-space:nowrap}
-.k4 .tdlift{inset:0;z-index:5;display:flex;transform:translate(-46px,-58px) rotate(-1.5deg);height:78%}.k4 .tdlift>.tdc{flex:1;overflow:hidden;box-shadow:0 22px 48px var(--shadow4),0 0 0 2px var(--pine)}.k4 .tdlift .tdgrip{fill:var(--pine);opacity:1}
+.k4 .tdtl{position:absolute;left:50%;top:74px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:10px;background:var(--forest);color:var(--on);font-size:14px;font-weight:700;white-space:nowrap}
+.k4 .tdlift{inset:0;z-index:5;display:flex;transform:translate(-30px,128px) rotate(-1.5deg);height:72%}.k4 .tdlift>.tdc{flex:1;overflow:hidden;box-shadow:0 22px 48px var(--shadow4),0 0 0 2px var(--pine)}.k4 .tdlift .tdgrip{fill:var(--pine);opacity:1}
 .k4 .tdcur{position:absolute;left:4px;top:22px;fill:var(--ink);stroke:var(--surface);stroke-width:1.6;stroke-linejoin:round}
 .k4 .tdhole{border-radius:16px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mut2)}
 .k4 .tdord{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 14px;border-radius:11px;background:var(--surface2);font-size:14px;color:var(--ink2)}

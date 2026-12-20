@@ -59,7 +59,7 @@ const card = (k, o, row) => ({
 const slot = (k, o, n) => {
   const d = o.drag;
   if (d && k === d.from) return `<div class="tdhole"><span>원래 자리</span></div>`;
-  if (d && k === d.to) return `<div class="tdslot tdtgt">${card(k, o, SLOTROW[n])}<span class="tdtl" style="position:relative">${o.mDrag ? mk(2, "left:-34px;top:2px") : ""}${i("sort", 15)}놓으면 이 카드와 자리를 바꿔요</span><div class="tdlift" style="position:absolute">${o.mDrag ? mk(1, "left:-14px;top:-14px") : ""}${card(d.from, o, SLOTROW[(o.order || DEF).indexOf(d.from)])}<svg class="tdcur" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></div></div>`;
+  if (d && k === d.to) return `<div class="tdslot tdtgt">${card(k, o, SLOTROW[n])}<span class="tdtl">${o.mDrag ? mk(2, "left:-34px;top:2px") : ""}${i("sort", 15)}놓으면 이 카드와 자리를 바꿔요</span><div class="tdlift" style="position:absolute">${o.mDrag ? mk(1, "left:-14px;top:-14px") : ""}${card(d.from, o, SLOTROW[(o.order || DEF).indexOf(d.from)])}<svg class="tdcur" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></div></div>`;
   return card(k, o, SLOTROW[n]);
 };
 const grid = (o = {}) => `<div class="tdgrid${o.x ? " withx" : ""}${o.drag ? " dragging" : ""}">${(o.order || DEF).map((k, n) => slot(k, o, n)).join("")}</div>${o.x ? strip(o.x) : ""}${foot(o)}`;
@@ -284,8 +284,8 @@ const CSS = `
 .k4 .tdht{display:inline-flex;align-items:center;gap:8px;margin-left:-12px}.k4 .tdgrip{display:inline-flex;width:14px;justify-content:center;fill:var(--mut2);opacity:.7}.k4 .tdx .tdht{gap:6px}
 .k4 .tdslot{position:relative;min-height:0;display:flex}.k4 .tdslot>.tdc{flex:1}
 .k4 .tdtgt>.tdc{box-shadow:none;background:var(--mint2)}.k4 .tdtgt>.tdc>*{opacity:.35}.k4 .tdtgt::after{content:"";position:absolute;inset:0;border-radius:16px;border:2.5px dashed var(--pine);pointer-events:none}
-.k4 .tdtl{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:10px;background:var(--forest);color:var(--on);font-size:14px;font-weight:700;white-space:nowrap}
-.k4 .tdlift{inset:0;z-index:5;display:flex;transform:translate(-46px,-58px) rotate(-1.5deg);height:78%}.k4 .tdlift>.tdc{flex:1;overflow:hidden;box-shadow:0 22px 48px var(--shadow4),0 0 0 2px var(--pine)}.k4 .tdlift .tdgrip{fill:var(--pine);opacity:1}
+.k4 .tdtl{position:absolute;left:50%;top:74px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:10px;background:var(--forest);color:var(--on);font-size:14px;font-weight:700;white-space:nowrap}
+.k4 .tdlift{inset:0;z-index:5;display:flex;transform:translate(-30px,128px) rotate(-1.5deg);height:72%}.k4 .tdlift>.tdc{flex:1;overflow:hidden;box-shadow:0 22px 48px var(--shadow4),0 0 0 2px var(--pine)}.k4 .tdlift .tdgrip{fill:var(--pine);opacity:1}
 .k4 .tdcur{position:absolute;left:4px;top:22px;fill:var(--ink);stroke:var(--surface);stroke-width:1.6;stroke-linejoin:round}
 .k4 .tdhole{border-radius:16px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mut2)}
 .k4 .tdord{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 14px;border-radius:11px;background:var(--surface2);font-size:14px;color:var(--ink2)}
