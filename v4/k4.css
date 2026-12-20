@@ -56,11 +56,6 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .b.sm{height:34px;padding:0 12px;font-size:13.5px;border-radius:9px}
 .k4 .b.lg{height:58px;padding:0 24px;font-size:17px;border-radius:14px}
 .k4 .b.off{background:#E9ECE6;color:#8C9188;box-shadow:none}
-/* 키보드 초점 두 안: A 바탕색 바꾸기, B 원래 테두리 빼기 */
-.k4 .b.s.fa{background:var(--mint);box-shadow:inset 0 0 0 2px var(--pine)}.k4 .b.d.fa{background:var(--redbg);box-shadow:inset 0 0 0 2px var(--red)}.k4 .b.p.fa{background:var(--pine)}
-.k4 .b.s.fb{box-shadow:0 0 0 2px var(--pine),0 0 0 5px rgba(64,173,73,.2)}.k4 .b.d.fb{box-shadow:0 0 0 2px var(--red),0 0 0 5px rgba(179,58,18,.16)}.k4 .b.p.fb{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pine),0 0 0 7px rgba(64,173,73,.2)}
-.k4 .fcmp{display:grid;grid-template-columns:150px repeat(3,auto);gap:14px 26px;align-items:center;justify-content:start;margin-top:14px;padding:16px 18px;background:#fff;border-radius:14px}
-.k4 .fcmp>b{font-size:13px;color:var(--mut);font-weight:700}
 .k4 .b.fo,.k4 .ib.fo{box-shadow:0 0 0 2px var(--ground),0 0 0 4.5px var(--pine)}.k4 .b.s.fo{box-shadow:inset 0 0 0 1.5px var(--under),0 0 0 2px #fff,0 0 0 4.5px var(--pine)}
 .k4 .spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent}
 .k4 .bk{display:inline-flex;margin-left:2px}
