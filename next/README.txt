@@ -1,4 +1,4 @@
-FoodBank-POS feat/20-common-ui(공통 조각) 화면의 시안 비교용 빌드. API 대신 시험용 합성 데이터로 미리 받아 둔 응답(current/fakeapi.js를 고친 fakeapi.js)만 씁니다. 실제 서버·고객 데이터 없음.
+FoodBank-POS feat/54-side-and-find(열린 옆 줄 · 전체 찾기) 화면의 시안 비교용 빌드. API 대신 시험용 합성 데이터로 미리 받아 둔 응답(current/fakeapi.js를 고친 fakeapi.js)만 씁니다. 실제 서버·고객 데이터 없음.
 
 다시 만들기(앱 저장소 브랜치를 바꾼 뒤):
   cd <FoodBank-POS>/web
