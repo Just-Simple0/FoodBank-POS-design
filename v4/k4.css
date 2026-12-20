@@ -423,5 +423,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .mpin{display:flex;flex-direction:column;gap:12px}.k4 .mpf{display:flex;align-items:center;justify-content:space-between;gap:12px}.k4 .mpf .rhint{max-width:290px}
 .k4 .mnone{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:11px;background:#F4F7F1;color:#3A4237;font-size:14.5px;line-height:1.55}.k4 .mnone .ic{flex:none;color:var(--pine);margin-top:2px}
 .k4 .mcard .nt{margin:0}
+.k4 .zin{width:1706.67px;zoom:1.125}
+.k4 .mfs{margin-top:6px}.k4 .mfl{font-size:15px;font-weight:600}.k4 .mfs .seg span{min-width:72px;text-align:center}
 
 .notes4{width:1280px;margin:16px auto 0;background:#fff;border-radius:14px;padding:14px 18px;font:14px/1.6 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:#1B1F1A}.notes4 b{color:#163D20}.notes4 ul{margin:6px 0 0;padding-left:20px}
