@@ -254,12 +254,12 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .tfill>.tw{flex:1;min-height:0;display:flex;flex-direction:column}
 .k4 .tsc{flex:1;min-height:0;overflow:hidden}
 .k4 .scard{align-items:center;justify-content:center}.k4 .scard .empty{max-width:520px}.k4 .scard .empty .nt{text-align:left}
-.k4 .csplit{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:20px;flex:1;min-height:0}
+.k4 .csplit{display:grid;grid-template-columns:minmax(0,1fr) 600px;grid-template-rows:minmax(0,1fr);gap:20px;flex:1;min-height:0}
 .k4 .ccol2{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
 .k4 .cpan{position:relative;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(20,40,20,.06);display:flex;flex-direction:column;min-height:0}
 .k4 .cph{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px 6px 24px}.k4 .cph h3{margin:0;font-size:20px;font-weight:800;color:var(--forest)}.k4 .cph p{margin:3px 0 0;font-size:13.5px;color:var(--mut)}
 .k4 .ptop{margin:8px 20px 0 24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.k4 .cpb{padding:12px 24px 8px;display:flex;flex-direction:column;gap:16px;flex:1}
+.k4 .cpb{padding:12px 24px 8px;display:flex;flex-direction:column;gap:16px;flex:1 1 auto;min-height:0;overflow:hidden}.k4 .cpan>*:not(.cpb):not(.clist){flex:none}.k4 .cpan:has(.pbar) .cpb{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 .k4 .frow{display:flex;gap:14px}
 .k4 .frow .seg{width:100%}.k4 .frow .seg span{flex:1;text-align:center;padding:9px 0}
 .k4 .addf{flex:0 0 auto}.k4 .addf .b{height:46px;align-self:flex-start}
