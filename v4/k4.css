@@ -371,7 +371,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .rcu{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:11px;background:#F4F7F1;font-size:14.5px}.k4 .rcu b{font-size:16px;color:var(--forest)}
 .k4 .rcu.was{opacity:.5}.k4 .rcu.was b{text-decoration:line-through}
 .k4 .rcu.to{background:#EEF7E6}.k4 .rcu.to .chg{margin:0}.k4 .rcu.to .b{margin-left:auto}
-.k4 .rit .tw{box-shadow:inset 0 0 0 1px var(--line)}.k4 .rit .t td{height:40px}.k4 .rit .t tr.subr td{background:#F4F7F1}
+.k4 .rblk .in .v{flex:1}.k4 .rit .tw{box-shadow:inset 0 0 0 1px var(--line)}.k4 .rit .t th{height:34px}.k4 .rit .t td{height:34px}.k4 .rit .t tr.subr td{background:#F4F7F1}
 .k4 .cal4{display:flex;padding:8px;width:760px;top:54px;left:0}
 .k4 .cal4 .cq{display:flex;flex-direction:column;gap:2px;padding:6px 8px 6px 4px;border-right:1px solid var(--line);margin-right:10px;width:110px}
 .k4 .cal4 .cq span{padding:9px 12px;border-radius:9px;font-weight:600;color:var(--mut)}.k4 .cal4 .cq span.on{background:var(--mint);color:var(--forest);font-weight:800}
@@ -387,7 +387,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .cal4 .of{display:flex;gap:18px;font-size:12px;color:var(--mut);padding:8px 4px 2px;border-top:1px solid #EDF1E9;margin-top:6px}
 .k4 .mrow{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}.k4 .mrow b{font-size:17px;color:var(--forest)}
 .k4 .mrow .b.off{opacity:.4}
-.k4 .mtb .tw{box-shadow:inset 0 0 0 1px var(--line)}.k4 .mtb .t td{height:34px}.k4 .mtb .t tr.subr td{background:#F4F7F1;height:40px}
+.k4 .mtb .tw{box-shadow:inset 0 0 0 1px var(--line)}.k4 .mtb .tw .t{display:block;overflow:hidden}.k4 .mtb .t thead,.k4 .mtb .t tbody,.k4 .mtb .t tr{display:table;width:100%;table-layout:fixed}.k4 .mtb .t tbody{display:block;max-height:476px;overflow:hidden;mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}.k4 .mtot{display:flex;justify-content:space-between;padding:10px 12px 0 16px;color:var(--forest);font-size:15px}.k4 .mtb .t td{height:34px}.k4 .mtb .t tr.subr td{background:#F4F7F1;height:40px}
 .k4 .merr .errb{margin:6px 0}
 .k4 .dch{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}.k4 .dch span{padding:3px 9px;border-radius:7px;background:#EEF2EA;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .k4 td:has(.dch){padding-top:8px;padding-bottom:8px;height:auto}
