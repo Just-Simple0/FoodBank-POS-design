@@ -276,6 +276,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .inum.m b{color:#8C9188}.k4 .inum.o{background:var(--carrotbg)}.k4 .inum.o b{color:var(--carrotink)}
 .k4 .itabs{border-bottom:1px solid var(--line)}
 .k4 .ifoot{display:flex;justify-content:space-between;align-items:center;gap:16px}.k4 .ifoot .nt{flex:1}
+.k4 .irow{display:flex;justify-content:space-between;align-items:center;gap:12px}.k4 .irow .muted{font-size:13.5px}
 .k4 .er4{color:var(--red);font-weight:600}
 
 .notes4{width:1280px;margin:16px auto 0;background:#fff;border-radius:14px;padding:14px 18px;font:14px/1.6 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:#1B1F1A}.notes4 b{color:#163D20}.notes4 ul{margin:6px 0 0;padding-left:20px}
