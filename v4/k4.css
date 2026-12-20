@@ -32,7 +32,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .tabs{display:flex;gap:4px;padding:4px;background:#fff;border-radius:12px;width:max-content;box-shadow:0 1px 2px rgba(20,40,20,.06)}
 .k4 .tabs span{padding:8px 16px;border-radius:9px;font-weight:600;color:var(--mut)}.k4 .tabs span.on{background:var(--mint);color:var(--forest);font-weight:800}
 /* 옆 줄(레일) */
-.k4 .shellx{display:flex;height:430px;border-radius:16px;overflow:hidden;background:var(--ground);box-shadow:0 1px 2px rgba(20,40,20,.06),0 0 0 1px var(--line)}
+.k4 .shellx{display:flex;height:560px;border-radius:16px;overflow:hidden;background:var(--ground);box-shadow:0 1px 2px rgba(20,40,20,.06),0 0 0 1px var(--line)}
 .k4 .rail{width:84px;flex:none;background:var(--forest);color:#fff;display:flex;flex-direction:column;align-items:center;padding:14px 0 12px;gap:4px}
 .k4 .rail .rl{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:13px;color:rgba(255,255,255,.74);font-size:12.5px;font-weight:600;position:relative}
 .k4 .rail .rl.on{background:var(--forest2);color:#fff;font-weight:800}.k4 .rail .rl.on .ic{color:var(--leaf)}
@@ -68,7 +68,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .in.fo{background:#fff;box-shadow:inset 0 -2.5px 0 var(--pine),0 0 0 3px rgba(64,173,73,.28)}
 .k4 .in.fo .v{flex:none}.k4 .caret{width:1.5px;height:20px;background:var(--ink);margin-left:-8px}
 .k4 .in.bad{background:#FFF4EF;box-shadow:inset 0 -2.5px 0 var(--red)}
-.k4 .in.ro{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut)}
+.k4 .in.ro{background:transparent;box-shadow:none;padding-left:0;color:var(--mut)}
 .k4 .in.off{background:#F1F3EF;box-shadow:none;color:#8C9188}
 .k4 .in.big{height:64px;font-size:22px;border-radius:15px;padding:0 18px;gap:14px;background:#fff;box-shadow:inset 0 -3px 0 var(--forest),0 0 0 4px rgba(64,173,73,.22)}
 .k4 .in.big.ph .v{font-size:19px;font-weight:500}.k4 .in.big .lead{color:var(--forest)}
