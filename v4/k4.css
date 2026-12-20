@@ -527,5 +527,10 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{margin:0;bac
 .k4 .tdkey{margin-left:auto;display:inline-flex;align-items:center;gap:5px}
 .k4 .tdemp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.k4 .tdemp p{margin:0;max-width:380px;font-size:14.5px;color:var(--mut);line-height:1.55}
 .k4 .tdsk{display:block;border-radius:8px;background:var(--surface2)}
+.k4.tdhid{width:1280px;margin:16px auto 0;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;background:var(--warnbg);color:var(--warn2);font-size:15px}.k4.tdhid b{font-weight:800}
+.k4 .tdcrow{display:flex;align-items:flex-start;gap:10px}.k4 .tdcrow .b{height:46px;margin-top:25.5px}
+.k4 .tdcr{margin:0}.k4 .tdcr div{padding:10px 16px}
+.k4 .tdcc{display:flex;flex-direction:column;gap:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.k4 .tdct{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;color:var(--forest)}
 
 .notes4{width:1280px;margin:16px auto 0;background:var(--surface);border-radius:14px;padding:14px 18px;font:14px/1.6 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:var(--ink)}.notes4 b{color:var(--forest)}.notes4 ul{margin:6px 0 0;padding-left:20px}

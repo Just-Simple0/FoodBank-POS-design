@@ -1,6 +1,6 @@
 /* 4판 화면: 오늘 탭(예전 · 지금 앱의 대시보드). FHD(1920 폭) 기준. 흐름과 문구는 지금 앱(DashboardPage)과 문서로 맞춤. 날짜 계산기는 #28대로 막아 둠. 숫자 · 상품 이름은 모두 지어낸 값 */
 const T4 = (() => {
-const { i, kb, btn, errBox } = K4;
+const { i, kb, btn, errBox, fld, dialog } = K4;
 const giftbox = K4.giftbox;
 const mk = (n, pos) => (n == null ? "" : `<b class="mk" style="${pos}">${n}</b>`);
 const altHead = (cap) => `<div class="k4 sx"><h3>같은 자리의 다른 모습</h3><p class="cap">${cap}</p></div>`;
@@ -8,7 +8,7 @@ const alt = (cap, html) => altHead(cap) + html;
 
 const railItems = [["home", "오늘"], ["scan", "창구"], ["user", "고객"], ["box", "상품"], ["chart", "기록"], ["gear", "관리"]];
 const rail = (o = {}) => `<nav class="rail">${giftbox(30)}<span style="height:10px"></span>${railItems.filter(([, t]) => !(o.staff && t === "관리")).map(([ic, t]) => `<span class="rl${t === "오늘" ? " on" : ""}">${i(ic, 22)}${t}${t === "관리" ? "<em>12</em>" : ""}</span>`).join("")}<span class="sp"></span><span class="rl">${i("lock", 20)}잠금</span><span class="av">${o.staff ? "이" : "박"}</span></nav>`;
-const shell = (body, o = {}) => `<div class="k4 scr"><div class="shellx" style="height:950px;position:relative">${rail(o)}<div class="pmain"><div class="phd" style="position:relative"><h2>오늘</h2>${o.mkDay ? mk(o.mkDay, "right:178px;top:4px") : ""}<span class="tdday">기준일 <b>12월 18일 (금)</b></span></div>${body}</div></div></div>`;
+const shell = (body, o = {}) => `<div class="k4 scr"><div class="shellx" style="height:950px;position:relative">${rail(o)}<div class="pmain"><div class="phd" style="position:relative"><h2>오늘</h2>${o.mkDay ? mk(o.mkDay, "right:178px;top:4px") : ""}<span class="tdday">기준일 <b>12월 18일 (금)</b></span></div>${body}</div>${o.overlay ? `<div class="ovl">${o.overlay}</div>` : ""}</div></div>`;
 
 /* 지어낸 숫자: 최근 10영업일 방문 인원(12. 7.~12. 18.) */
 const VIS = [["12. 7.", 49], ["12. 8.", 55], ["12. 9.", 40], ["12. 10.", 63], ["12. 11.", 58], ["12. 14.", 44], ["12. 15.", 61], ["12. 16.", 47], ["12. 17.", 52], ["12. 18.", 57]];
@@ -40,11 +40,11 @@ const giveCard = (o = {}) => `<section class="tdc tdg">${cardHead("오늘 제공
 <div class="tdtopw" style="position:relative">${o.m ? mk(5, "left:-34px;top:6px") : ""}<p class="tdsub">많이 나간 품목</p><ol class="tdtop">${TOP.map(([n, c], k) => `<li><span class="tdr">${k + 1}</span><b>${n}</b><span class="tdbar"><i style="width:${(c / TOP[0][1]) * 100}%"></i></span><span class="tdn">${c}개</span></li>`).join("")}</ol></div></section>`;
 const recentCard = (o = {}) => `<section class="tdc">${cardHead("최근 상품 내역", "상품 탭으로", o.m ? 6 : null)}
 <p class="tdsub">최근 추가하거나 고친 상품</p><ul class="tdrec">${RECENT.map(([n, d]) => `<li><b>${n}</b><span class="muted">${d}</span></li>`).join("")}</ul></section>`;
-const expCard = (o = {}) => `<section class="tdc tde">${`<div class="tdh" style="position:relative">${o.m ? mk(7, "left:-34px;top:0") : ""}<h3>임박 기준일</h3></div>`}
+const expCard = (o = {}) => `<section class="tdc tde${o.fo ? " fo" : ""}">${`<div class="tdh" style="position:relative">${o.m ? mk(7, "left:-34px;top:0") : ""}<h3>임박 기준일</h3>${o.calc ? `<span class="tdgo">날짜 계산기${i("right", 16)}</span>` : ""}</div>`}
 <dl class="tdexp"><div><dt>오늘</dt><dd>2026. 12. 18. (금)</dd></div><div><dt>제과류 · 음료수 <small>+20일</small></dt><dd class="hi">2027. 1. 7. (목)</dd></div><div><dt>식료품 · 생필품 <small>+30일</small></dt><dd class="hi">2027. 1. 17. (일)</dd></div></dl>
-<p class="tdsub">오늘에서 20일, 30일 뒤예요.</p></section>`;
+<p class="tdsub">오늘에서 20일, 30일 뒤예요.${o.calc ? " 누르면 다른 날로 계산할 수 있어요." : ""}</p></section>`;
 const foot = (o = {}) => `<p class="tdnote" style="position:relative">${o.m ? mk(8, "left:-34px;top:-2px") : ""}${i("info", 16)}<span>기준일 12월 18일 (금), 견준 날 12월 17일 (목). 주말 · 공휴일은 건너뛰어요.${o.noHoliday ? " 공휴일 목록을 받아오지 못해 이번에는 주말과 근로자의 날만 건너뛰었어요." : ""}</span><span class="tdkey">${kb("Tab")}으로 카드를 옮기고 ${kb("Enter")}로 열어요</span></p>`;
-const grid = (o = {}) => `<div class="tdgrid">${visitCard(o)}${giveCard(o)}${recentCard(o)}${expCard(o)}</div>${foot(o)}`;
+const grid = (o = {}) => `<div class="tdgrid">${visitCard(o)}${giveCard(o)}${recentCard(o)}${expCard(o.exp || { m: o.m })}</div>${foot(o)}`;
 
 /* 빈 상태 */
 const emptyLine = (t) => `<div class="tdemp">${giftbox(36, true)}<p>${t}</p></div>`;
@@ -60,6 +60,19 @@ const loadGrid = () => `<div class="tdgrid">
 <section class="tdc tdg">${cardHead("오늘 제공된 물품", "기록 탭으로")}${sk("160px", 48)}${sk("100%", 28)}${sk("100%", 28)}${sk("100%", 28)}</section>
 <section class="tdc">${cardHead("최근 상품 내역", "상품 탭으로")}${[1, 2, 3, 4, 5, 6].map(() => sk("100%", 22)).join("")}</section>
 ${expCard()}</div>`;
+
+
+/* 날짜 계산기(지금은 주석으로 숨김, #28). 살리면 임박 기준일 카드를 누를 때 열려요 */
+const hidden = `<div class="k4 tdhid">${i("info", 18)}<span><b>지금은 주석으로 숨겨 둔 화면이에요(#28).</b> 살리면 오늘 화면의 임박 기준일 카드가 눌리고, 누르면 이렇게 열려요.</span></div>`;
+const calcRes = (rows) => `<dl class="tdexp tdcr">${rows.map(([t, d, hi]) => `<div><dt>${t}</dt><dd class="${hi ? "hi" : ""}">${d}</dd></div>`).join("")}</dl>`;
+const calcDlg = (o = {}) => {
+  const base = o.noBase ? "" : "2026. 12. 18. (금)";
+  const res = o.noBase ? [["제과/음료 <small>+20일</small>", "-"], ["식료/생필 <small>+30일</small>", "-"]] : [["제과/음료 <small>+20일</small>", "2027. 1. 7. (목)", 1], ["식료/생필 <small>+30일</small>", "2027. 1. 17. (일)", 1]];
+  const custom = o.open
+    ? `<div class="tdcc"><span class="tdct">${i("up", 16)}사용자 지정 계산</span><div class="tdcrow">${fld("더할 일수", o.days ?? "", { ph: "예: 45…", err: o.errDays, fo: o.foDays, w: 1 })}${btn("계산", "p", { kb: ["Enter"] })}</div>${o.result ? calcRes([[`${o.days}일 뒤`, o.result, 1]]) : ""}</div>`
+    : `<div class="tdcc"><span class="tdct">${i("down", 16)}사용자 지정 계산</span></div>`;
+  return `<div style="position:relative">${o.m ? mk(1, "left:-12px;top:-10px") : ""}${dialog("날짜 계산기", `<p>기준 날짜를 골라 며칠 뒤가 언제인지 계산해요.</p><div class="tdcrow" style="position:relative">${o.m ? mk(2, "left:-46px;top:30px") : ""}${fld("기준 날짜", base, { ph: "날짜 고르기", lead: "cal", err: o.errBase, fo: o.foBase, w: 1 })}${btn("오늘", "s")}</div><div style="position:relative">${o.m ? mk(3, "left:-46px;top:8px") : ""}${calcRes(res)}</div><div style="position:relative">${o.m ? mk(4, "left:-46px;top:4px") : ""}${custom}</div>`, btn("닫기", "s", { kb: ["Esc"], fo: !o.foBase && !o.foDays }), { x: 1, w: 560 })}</div>`;
+};
 
 const SCR = {};
 SCR["TD-01"] = {
@@ -120,7 +133,28 @@ SCR["TD-03"] = {
   flow: "예전 앱: ‘표시할 방문 데이터가 없습니다’ 등 합쇼체. 지금 앱: 세 빈 문구, 회색 깜빡이는 자리, 위 상자 ‘대시보드 숫자를 불러오지 못했어요.’ + ‘다시 불러오기’. 실패는 4판 공통 빨간 상자로, 이름은 ‘오늘’로 맞췄어요.",
 };
 
-const ORDER = ["TD-01", "TD-02", "TD-03"];
+SCR["TD-04"] = {
+  name: "날짜 계산기(숨김)", path: "/", who: "책임자 · 담당자", enter: "지금은 없음(#28에서 주석으로 숨김). 살리면 TD-01 임박 기준일 카드를 누를 때",
+  html: () => hidden + shell(grid({ hover: -1, exp: { calc: 1, fo: 1 } }), { overlay: calcDlg({ m: 1 }) }),
+  extra: () => alt("사용자 지정 계산을 펼치고 계산했을 때", shell(grid({ hover: -1, exp: { calc: 1 } }), { overlay: calcDlg({ open: 1, days: "45", result: "2027. 2. 1. (월)" }) }))
+    + alt("더할 일수가 맞지 않을 때", shell(grid({ hover: -1, exp: { calc: 1 } }), { overlay: calcDlg({ open: 1, days: "5000", errDays: "더할 일수를 0에서 3,650 사이의 정수로 적어 주세요.", foDays: 1 }) }))
+    + alt("기준 날짜를 비웠을 때", shell(grid({ hover: -1, exp: { calc: 1 } }), { overlay: calcDlg({ noBase: 1, open: 1, days: "45", errBase: "기준 날짜를 골라 주세요.", foBase: 1 }) })),
+  items: [
+    ["계산기 창", "제목과 한 줄 설명, 오른쪽 위 닫기. 열 때마다 기준 날짜가 오늘로 돌아가요."],
+    ["기준 날짜", "날짜 칸(4판 공통 달력)과 ‘오늘’ 단추."],
+    ["바로 계산", "제과/음료 +20일, 식료/생필 +30일. 기준 날짜가 잘못되면 ‘-’."],
+    ["사용자 지정 계산", "접어 둔 칸. 펼치면 ‘더할 일수’(0~3,650)와 ‘계산’(Enter), 아래에 결과 날짜."],
+  ],
+  states: [
+    "오류: ‘기준 날짜를 골라 주세요.’ ‘더할 일수를 0에서 3,650 사이의 정수로 적어 주세요.’(그 칸 아래 빨간 글)",
+    "닫기: ‘닫기’ 단추나 Esc. 닫으면 초점이 임박 기준일 카드로 돌아가요.",
+    "살리는 법: #28에서 남긴 주석을 풀면 카드가 다시 눌리고 이 창이 열려요. 카드 제목 옆에 ‘날짜 계산기 >’, 아래 문구에 ‘누르면 다른 날로 계산할 수 있어요.’가 다시 붙어요.",
+  ],
+  why: "쓰는 사람이 드물어 숨기기로 했지만, 다시 필요하면 바로 살릴 수 있게 4판 모양으로 미리 그려 뒀어요. 다른 창과 같은 칸 · 단추 모양이에요.",
+  flow: "예전 앱: 날짜 계산기 창(기준 날짜 달력 + 오늘, +20 · +30일, 사용자 지정 계산, 닫기 · 바깥 클릭 · Esc). 지금 앱: 같은 내용, 해요체 문구와 오류 문구, 닫으면 카드로 초점. 그대로 따랐고, #28대로 지금은 숨겨요.",
+};
+
+const ORDER = ["TD-01", "TD-02", "TD-03", "TD-04"];
 function page(id) {
   const s = SCR[id];
   const k = ORDER.indexOf(id);
@@ -173,6 +207,11 @@ const CSS = `
 .k4 .tdkey{margin-left:auto;display:inline-flex;align-items:center;gap:5px}
 .k4 .tdemp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.k4 .tdemp p{margin:0;max-width:380px;font-size:14.5px;color:var(--mut);line-height:1.55}
 .k4 .tdsk{display:block;border-radius:8px;background:var(--surface2)}
+.k4.tdhid{width:1280px;margin:16px auto 0;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;background:var(--warnbg);color:var(--warn2);font-size:15px}.k4.tdhid b{font-weight:800}
+.k4 .tdcrow{display:flex;align-items:flex-start;gap:10px}.k4 .tdcrow .b{height:46px;margin-top:25.5px}
+.k4 .tdcr{margin:0}.k4 .tdcr div{padding:10px 16px}
+.k4 .tdcc{display:flex;flex-direction:column;gap:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.k4 .tdct{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;color:var(--forest)}
 `;
 return { SCR, ORDER, page, index, CSS };
 })();
