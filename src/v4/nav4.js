@@ -20,6 +20,15 @@ const tools = (o = {}, open = true) => {
   t.push([open ? (o.ic === "a" ? "aclose" : "pclose") : (o.ic === "a" ? "aopen" : "popen"), open ? "옆 줄 접기" : "옆 줄 펴기", m.fold, o.hov === "fold"]);
   return `<div class="${open ? "stools" : "rtools"}">${t.map(([ic, label, mm, h]) => `<span class="tb${h ? " hov" : ""}" title="${label}" aria-label="${label}" style="position:relative">${mk(mm, "right:-10px;top:-10px")}${ic === "lock" ? i("lock", 19) : ni(ic, 19)}${h ? tip(label) : ""}</span>`).join("")}</div>`;
 };
+/* 대안 A: 다크 모드는 내 정보 › 이 PC로 옮기고, 잠금 · 접기만 사용자 줄 오른쪽에 둠. 접히면 접기 → 잠금 → 사용자 순으로 세로 */
+const ub = (ic, label, h, mm) => `<span class="ub${h ? " hov" : ""}" title="${label}" aria-label="${label}"${ic === "pclose" ? ' aria-expanded="true"' : ic === "popen" ? ' aria-expanded="false"' : ""} style="position:relative">${mk(mm, "right:-10px;top:-10px")}${ic === "lock" ? i("lock", 18) : ni(ic, 18)}${h ? tip(label) : ""}</span>`;
+const altRow = (o = {}, open = true) => {
+  const m = o.mk || {};
+  const lock = o.pin !== false ? ub("lock", "잠금", o.hov === "lock", m.lock) : "";
+  const fold = ub(open ? "pclose" : "popen", open ? "옆 줄 접기 · Ctrl+\\" : "옆 줄 펴기 · Ctrl+\\", o.hov === "fold", m.fold);
+  if (!open) return `<div class="rtools2">${fold}${lock}</div><span class="av">${o.av || "박"}</span>`;
+  return `<div class="sdu sdu2" style="position:relative">${mk(m.me, "left:-10px;top:-10px")}<span class="av">${o.av || "박"}</span><span class="who2"><b>${o.name || "박하늘"}</b><small>${o.staff ? "담당자" : "책임자"}${o.pin === false ? "" : " · 메인 PC"}</small></span><span class="uba">${lock}${fold}</span></div>`;
+};
 const ITEMS = [["home", "오늘"], ["scan", "창구"], ["user", "고객"], ["box", "상품"], ["chart", "기록"], ["gear", "관리"]];
 
 /* 열린 옆 줄(기본). o: cur, staff, av, name, badge, pin, mk */
@@ -31,15 +40,15 @@ const side = (o = {}) => {
 <span class="sq${o.qfo ? " fo" : ""}" style="position:relative">${mk(m.q, "right:-10px;top:-10px")}${i("search", 18)}<span>찾기</span><span class="sk">${kb("Ctrl", "K")}</span></span>
 <div class="sdn" style="position:relative">${mk(m.nav, "right:-10px;top:-10px")}${items.map(([ic, t]) => `<span class="si${t === o.cur ? " on" : ""}" style="position:relative">${i(ic, 20)}<span>${t}</span>${t === "관리" && (o.badge ?? 12) ? `<em>${o.badge ?? 12}</em>${t === "관리" ? mk(m.badge, "right:-10px;top:-8px") : ""}` : ""}</span>`).join("")}</div>
 <span class="sp"></span>
-${tools(o, true)}
-<div class="sdu" style="position:relative">${mk(m.me, "left:-10px;top:-10px")}<span class="av">${o.av || "박"}</span><span class="who2"><b>${o.name || "박하늘"}</b><small>${o.staff ? "담당자" : "책임자"}${o.pin === false ? "" : " · 메인 PC"}</small></span></div>
+${o.alt ? altRow(o, true) : `${tools(o, true)}
+<div class="sdu" style="position:relative">${mk(m.me, "left:-10px;top:-10px")}<span class="av">${o.av || "박"}</span><span class="who2"><b>${o.name || "박하늘"}</b><small>${o.staff ? "담당자" : "책임자"}${o.pin === false ? "" : " · 메인 PC"}</small></span></div>`}
 </nav>`;
 };
 /* 접힌 옆 줄: 지금의 좁은 줄 + 위에 찾기, 아래에 펴기 */
 const rail = (o = {}) => {
   const m = o.mk || {};
   const items = ITEMS.filter(([, t]) => !(o.staff && t === "관리"));
-  return `<nav class="rail">${giftbox(30)}<span style="height:6px"></span><span class="rl rq2" style="position:relative">${mk(m.q, "right:-6px;top:-6px")}${i("search", 22)}찾기</span><span class="rdiv"></span>${items.map(([ic, t]) => `<span class="rl${t === o.cur ? " on" : ""}">${i(ic, 22)}${t}${t === "관리" ? "<em>12</em>" : ""}</span>`).join("")}<span class="sp"></span>${tools(o, false)}<span class="av">${o.av || "박"}</span></nav>`;
+  return `<nav class="rail">${giftbox(30)}<span style="height:6px"></span><span class="rl rq2" style="position:relative">${mk(m.q, "right:-6px;top:-6px")}${i("search", 22)}찾기</span><span class="rdiv"></span>${items.map(([ic, t]) => `<span class="rl${t === o.cur ? " on" : ""}">${i(ic, 22)}${t}${t === "관리" ? "<em>12</em>" : ""}</span>`).join("")}<span class="sp"></span>${o.alt ? altRow(o, false) : `${tools(o, false)}<span class="av">${o.av || "박"}</span>`}</nav>`;
 };
 
 /* 다른 탭 시안의 첫 화면을 가져와 옆 줄만 바꿔 끼우고, 그 화면의 설명 번호는 지움 */
@@ -54,7 +63,7 @@ const swap = (html, o = {}) => html
     const cur = (r.match(/<span class="rl on">(?:<svg[\s\S]*?<\/svg>)([^<]+)/) || [])[1];
     const staff = !/관리/.test(r);
     const av = (r.match(/<span class="av">([^<]*)<\/span>/) || [])[1] || "박";
-    return o.fold ? rail({ cur, staff, av }) : side({ cur, staff, av, name: staff ? "이솔" : "박하늘", ...o.side });
+    return o.fold ? rail({ cur, staff, av, ...o.side }) : side({ cur, staff, av, name: staff ? "이솔" : "박하늘", ...o.side });
   });
 
 /* 찾기 창 */
@@ -108,6 +117,10 @@ const icDemo = (o, name, why) => `<div class="card"><h4>${name}</h4><p class="ca
 <div><p class="cap">열린 옆 줄 맨 아래</p><div class="mini2 side" style="width:232px;box-sizing:border-box;padding:12px">${tools(o, true)}<div class="sdu" style="padding:10px 4px 0 8px"><span class="av">박</span><span class="who2"><b>박하늘</b><small>책임자${o.pin === false ? "" : " · 메인 PC"}</small></span></div></div></div>
 <div><p class="cap">접힌 줄 맨 아래</p><div class="mini2 rail" style="width:84px;box-sizing:border-box;padding:12px 0">${tools(o, false)}<span class="av">박</span></div></div>
 </div></div>`;
+const altDemo = (o, name, why) => `<div class="card"><h4>${name}</h4><p class="cap" style="margin:0">${why}</p><div class="row">
+<div><p class="cap">열린 옆 줄 맨 아래</p><div class="mini2 side" style="width:232px;box-sizing:border-box;padding:12px">${altRow(o, true)}</div></div>
+<div><p class="cap">접힌 줄 맨 아래</p><div class="mini2 rail" style="width:84px;box-sizing:border-box;padding:12px 0">${altRow(o, false)}</div></div>
+</div></div>`;
 const over = (screen, p, o = {}) => `<div class="k4 palw">${screen}<div class="palo${o.fold ? " fold" : ""}"><div class="palp">${p}</div></div></div>`;
 const head = (t, cap) => `<div class="k4 sx" id="s${t.split(".")[0]}"><h3>${t}</h3><p class="cap">${cap}</p></div>`;
 
@@ -138,6 +151,12 @@ ${swap(prv, { fold: 1 })}
 
 <div class="k4 sx" id="sic"><h3>아래쪽 단추 모음</h3><p class="cap">잠금 · 다크 모드 · 옆 줄 접기를 아이콘 단추로 모아, 열리면 사용자 칸 바로 위에 가로 한 줄, 접히면 사용자 바로 위에 세로 한 줄로 둬요. 사용자는 늘 맨 아래예요. 마우스를 올리면 이름이 떠요. 1, 2번 화면은 후보 1로 그렸어요.</p></div>
 <div class="k4 icmp">${icDemo({ hov: "fold" }, "후보 1 · 옆 판 열고 닫기(추천)", "네모 안 왼쪽 판과 화살표. 옆 줄을 접고 편다는 뜻이 바로 보이고 다른 앱에서도 흔히 써요. 접기와 펴기는 화살표 방향만 바뀌어요.")}${icDemo({ hov: "fold", ic: "a" }, "후보 2 · 벽으로 가는 화살표", "세로 선 쪽으로 가는 화살표. 더 단순하지만 ‘뒤로 가기’와 헷갈릴 수 있어요.")}${icDemo({ dark: false, hov: "lock" }, "지금 구현할 때(다크 모드 넣기 전)", "다크 모드 단추는 #42에서 다크 모드를 넣을 때 함께 보이게 하고, 그 전엔 숨겨요. 눌러도 아무 일 없는 단추는 현장에서 헷갈려서예요.")}${icDemo({ pin: false, hov: "moon" }, "메인 PC가 아닐 때", "잠금은 메인 PC에서만 있어서, 다른 PC에선 다크 모드와 옆 줄 접기만 남아요.")}</div>
+
+<div class="k4 sx" id="salt"><h3>대안 A · 사용자 줄 하나로 (디자인 점검 뒤 추천)</h3><p class="cap">다크 모드는 글자 크기 · 알림음이 이미 있는 내 정보 › ‘이 PC’ 카드로 옮기고, 옆 줄에는 자주 쓰는 잠금과 접기만 사용자 줄 오른쪽에 둬요. 아래 자리가 두 줄에서 한 줄이 되고, 접기는 Ctrl+\\로도 돼요. 접힌 줄은 펴기 → 잠금 → 사용자 순이에요.</p></div>
+${swap(prv, { side: { alt: 1, mk: { me: "A1", lock: "A2", fold: "A3" } } })}
+<div class="k4 sx"><h3>대안 A · 접힌 옆 줄</h3><p class="cap">사용자 바로 위에 잠금, 그 위에 펴기. 단추 둘만 남아 지금 앱의 좁은 줄과 거의 같아요.</p></div>
+${swap(prv, { fold: 1, side: { alt: 1 } })}
+<div class="k4 icmp">${altDemo({ hov: "lock" }, "대안 A · 잠금에 마우스", "잠금은 사용자 바로 옆이라 ‘내 자리 잠그기’로 읽혀요. 하루에 여러 번 누르는 단추라 손이 가장 먼저 가는 자리예요.")}${altDemo({ hov: "fold" }, "대안 A · 접기에 마우스", "접기는 옆 줄 오른쪽 끝, 본문과 닿는 쪽이라 ‘이쪽을 접는다’는 뜻이 맞아요. 이름에 단축키를 같이 보여요.")}${altDemo({ pin: false, hov: "fold" }, "대안 A · 메인 PC가 아닐 때", "잠금이 없어 접기 하나만 남아요.")}${altDemo({ staff: 1, av: "이", name: "이솔", hov: "" }, "대안 A · 담당자", "담당자도 같은 줄이에요. 이름 칸을 누르면 지금처럼 내 정보로 가요.")}</div>
 
 ${head("3. 전체 찾기 · 고객 이름", "‘박구’를 쳤을 때. 고객은 생년월일·전화로 같은 이름을 가려 보고, 오른쪽에 고른 분의 주소·최근 방문·비고가 보여요. Enter는 고객 정보 창을 열어요. 창구에서 대기에 넣는 일은 지금처럼 창구의 고객 찾기 칸에서 해요.")}
 ${over(swap(cus), palCus())}
@@ -193,6 +212,10 @@ const CSS = `
 .k4 .stools .ntip{left:50%;top:auto;bottom:calc(100% + 8px);transform:translateX(-50%)}.k4 .tb.hov{background:var(--forest3);color:var(--on);box-shadow:inset 0 0 0 1px var(--on-line)}
 .k4 .ntip.st{position:static;transform:none;display:inline-block}.k4 .ntip{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:var(--on);font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:7px;z-index:10}
 .k4.icmp{width:1280px;margin:0 auto 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.k4.icmp .card{display:flex;flex-direction:column;gap:12px}.k4.icmp .row{display:flex;gap:20px;align-items:flex-start}.k4.icmp .mini2{background:var(--forest);color:var(--on);border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.k4 .sdu2{gap:9px;padding-right:0}.k4 .sdu2 .who2{flex:1}.k4 .uba{display:flex;gap:4px;flex:none}
+.k4 .ub{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--on-soft);background:var(--forest2)}.k4 .ub.hov{background:var(--forest3);color:var(--on);box-shadow:inset 0 0 0 1px var(--on-line)}
+.k4 .uba .ntip{left:auto;right:0;top:auto;bottom:calc(100% + 8px);transform:none}
+.k4 .rtools2{display:flex;flex-direction:column;gap:6px;align-items:center;margin:0 0 6px}.k4 .rtools2 .ub{width:40px;height:36px;border-radius:10px}
 .k4.palw{position:relative;width:1920px;margin:0 auto}
 .k4 .palo{position:absolute;inset:0;background:var(--scrim);z-index:9}
 .k4 .palp{position:absolute;top:92px;left:calc(232px + (100% - 232px) / 2);transform:translateX(-50%)}.k4 .palo.fold .palp{left:calc(84px + (100% - 84px) / 2)}
