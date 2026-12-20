@@ -2,6 +2,14 @@
 const N4 = (() => {
 const { i, kb, btn, ib, tag, giftbox } = K4;
 const mk = (n, pos) => (n == null ? "" : `<b class="mk" style="${pos}">${n}</b>`);
+const NP = {
+  pclose: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M16 15l-3-3 3-3"/>',
+  popen: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M14 9l3 3-3 3"/>',
+  aclose: '<path d="M4 5v14M20 12H9M13 7l-5 5 5 5"/>',
+  aopen: '<path d="M20 5v14M4 12h11M11 7l5 5-5 5"/>',
+};
+const ni = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NP[n]}</svg>`;
+const tip = (t) => `<span class="ntip">${t}</span>`;
 const ITEMS = [["home", "오늘"], ["scan", "창구"], ["user", "고객"], ["box", "상품"], ["chart", "기록"], ["gear", "관리"]];
 
 /* 열린 옆 줄(기본). o: cur, staff, av, name, badge, pin, mk */
@@ -9,20 +17,19 @@ const side = (o = {}) => {
   const m = o.mk || {};
   const items = ITEMS.filter(([, t]) => !(o.staff && t === "관리"));
   return `<nav class="side" style="position:relative">
-<div class="sdl">${giftbox(30)}<b>FoodBank POS</b></div>
+<div class="sdl">${giftbox(30)}<b>FoodBank POS</b><span class="sdc${o.cfo ? " fo" : ""}" title="옆 줄 접기" aria-label="옆 줄 접기" style="position:relative">${mk(m.fold, "right:-12px;top:-12px")}${ni(o.ic === "a" ? "aclose" : "pclose")}${o.tip ? tip("옆 줄 접기") : ""}</span></div>
 <span class="sq${o.qfo ? " fo" : ""}" style="position:relative">${mk(m.q, "right:-10px;top:-10px")}${i("search", 18)}<span>찾기</span><span class="sk">${kb("Ctrl", "K")}</span></span>
 <div class="sdn" style="position:relative">${mk(m.nav, "right:-10px;top:-10px")}${items.map(([ic, t]) => `<span class="si${t === o.cur ? " on" : ""}" style="position:relative">${i(ic, 20)}<span>${t}</span>${t === "관리" && (o.badge ?? 12) ? `<em>${o.badge ?? 12}</em>${t === "관리" ? mk(m.badge, "right:-10px;top:-8px") : ""}` : ""}</span>`).join("")}</div>
 <span class="sp"></span>
 ${o.pin === false ? "" : `<span class="si" style="position:relative">${mk(m.lock, "right:-10px;top:-8px")}${i("lock", 20)}<span>잠금</span></span>`}
 <div class="sdu" style="position:relative">${mk(m.me, "left:-10px;top:-10px")}<span class="av">${o.av || "박"}</span><span class="who2"><b>${o.name || "박하늘"}</b><small>${o.staff ? "담당자" : "책임자"}${o.pin === false ? "" : " · 메인 PC"}</small></span></div>
-<span class="si sfold${o.cfo ? " fo" : ""}" style="position:relative">${mk(m.fold, "right:-10px;top:-8px")}${i("first", 20)}<span>옆 줄 접기</span></span>
 </nav>`;
 };
 /* 접힌 옆 줄: 지금의 좁은 줄 + 위에 찾기, 아래에 펴기 */
 const rail = (o = {}) => {
   const m = o.mk || {};
   const items = ITEMS.filter(([, t]) => !(o.staff && t === "관리"));
-  return `<nav class="rail">${giftbox(30)}<span style="height:6px"></span><span class="rl rq2" style="position:relative">${mk(m.q, "right:-6px;top:-6px")}${i("search", 22)}찾기</span><span class="rdiv"></span>${items.map(([ic, t]) => `<span class="rl${t === o.cur ? " on" : ""}">${i(ic, 22)}${t}${t === "관리" ? "<em>12</em>" : ""}</span>`).join("")}<span class="sp"></span><span class="rl">${i("lock", 20)}잠금</span><span class="av">${o.av || "박"}</span><span class="rl rex${o.efo ? " fo" : ""}" style="position:relative">${mk(m.open, "right:-6px;top:-6px")}${i("last", 20)}펴기</span></nav>`;
+  return `<nav class="rail">${giftbox(30)}<span class="rex${o.efo ? " fo" : ""}" title="옆 줄 펴기" aria-label="옆 줄 펴기" style="position:relative">${mk(m.open, "right:-10px;top:-8px")}${ni(o.ic === "a" ? "aopen" : "popen")}${o.tip ? tip("옆 줄 펴기") : ""}</span><span class="rl rq2" style="position:relative">${mk(m.q, "right:-6px;top:-6px")}${i("search", 22)}찾기</span><span class="rdiv"></span>${items.map(([ic, t]) => `<span class="rl${t === o.cur ? " on" : ""}">${i(ic, 22)}${t}${t === "관리" ? "<em>12</em>" : ""}</span>`).join("")}<span class="sp"></span><span class="rl">${i("lock", 20)}잠금</span><span class="av">${o.av || "박"}</span></nav>`;
 };
 
 /* 다른 탭 시안의 첫 화면을 가져와 옆 줄만 바꿔 끼우고, 그 화면의 설명 번호는 지움 */
@@ -86,6 +93,11 @@ const palStaff = () => pal({
     + gh("고객", 0) + `<div class="none">‘기록’이 이름에 든 고객은 없어요</div>`,
 });
 
+
+const icDemo = (ic, name, why) => `<div class="card"><h4>${name}</h4><p class="cap" style="margin:0">${why}</p><div class="row">
+<div><p class="cap">열린 옆 줄 맨 위 · 올렸을 때</p><div class="mini2" style="width:232px;box-sizing:border-box"><div class="sdl" style="padding:0 0 0 4px">${giftbox(30)}<b>FoodBank POS</b><span class="sdc hov" style="position:relative">${ni(ic === "a" ? "aclose" : "pclose")}</span></div></div><p class="cap" style="margin-top:8px">${tip("옆 줄 접기").replace("ntip", "ntip st")}</p></div>
+<div><p class="cap">접힌 줄 맨 위 · 올렸을 때</p><div class="mini2" style="width:84px;box-sizing:border-box;align-items:center">${giftbox(30)}<span class="rex hov" style="display:flex;width:44px;height:34px;border-radius:9px;align-items:center;justify-content:center">${ni(ic === "a" ? "aopen" : "popen")}</span></div><p class="cap" style="margin-top:8px">${tip("옆 줄 펴기").replace("ntip", "ntip st")}</p></div>
+</div></div>`;
 const over = (screen, p, o = {}) => `<div class="k4 palw">${screen}<div class="palo${o.fold ? " fold" : ""}"><div class="palp">${p}</div></div></div>`;
 const head = (t, cap) => `<div class="k4 sx" id="s${t.split(".")[0]}"><h3>${t}</h3><p class="cap">${cap}</p></div>`;
 
@@ -102,7 +114,7 @@ function page() {
     ["처리할 일 수", "책임자의 관리 옆 당근색 숫자(승인 대기 수). 지금과 같아요."],
     ["잠금", "메인 PC에서만 보여요. 지금과 같아요."],
     ["사용자", "이름·역할·메인 PC 여부. 눌러서 내 정보로 가요."],
-    ["옆 줄 접기", "맨 아래 줄. 누르면 지금의 좁은 줄로 접혀요. 접힌 줄에서도 같은 자리(맨 아래)의 ‘펴기’로 다시 열어요."],
+    ["옆 줄 접기", "맨 위 FoodBank POS 오른쪽 아이콘. 마우스를 올리면 ‘옆 줄 접기’가 떠요. 누르면 지금의 좁은 줄로 접히고, 접힌 줄에서는 같은 위쪽(로고 아래)의 아이콘으로 다시 펴요."],
   ];
   return `<div class="spec4"><div class="snav"><a href="components.html">← 공통 조각</a><span></span><a href="prv.html">창구 목차 →</a></div>
 <div class="k4 smeta"><div><span class="sid">공통</span><h1>열린 옆 줄과 전체 찾기</h1></div><dl><div><dt>바뀌는 곳</dt><dd>모든 탭의 왼쪽 옆 줄. 기본은 넓게 열고, 접기 단추로 지금의 좁은 줄이 돼요</dd></div><div><dt>새로 넣는 것</dt><dd>C안의 전체 찾기(Ctrl+K): 고객 · 상품 · 화면을 한 칸에서 찾아 바로 가요</dd></div><div><dt>본문 폭</dt><dd>옆 줄 84 → 232. FHD에서 본문이 1836에서 1688로 148 줄어요</dd></div></dl></div>
@@ -110,8 +122,11 @@ function page() {
 ${head("1. 열린 옆 줄 (기본) · 창구", "책임자, 메인 PC. 숫자는 아래 항목 설명 번호예요.")}
 ${swap(prv, { side: { mk: { q: 1, nav: 2, badge: 3, lock: 4, me: 5, fold: 6 } } })}
 
-${head("2. 접힌 옆 줄 · 창구", "접기를 누른 뒤. 지금 앱과 같은 좁은 줄에 위쪽 ‘찾기’, 맨 아래 ‘펴기’만 더했어요. 접혀 있어도 Ctrl+K는 그대로예요.")}
+${head("2. 접힌 옆 줄 · 창구", "접기를 누른 뒤. 지금 앱과 같은 좁은 줄에 위쪽 펴기 아이콘(로고 바로 아래)과 ‘찾기’만 더했어요. 접혀 있어도 Ctrl+K는 그대로예요.")}
 ${swap(prv, { fold: 1 })}
+
+<div class="k4 sx" id="sic"><h3>접기 · 펴기 아이콘 후보</h3><p class="cap">둘 다 같은 자리(위쪽)예요. 1, 2번 화면은 첫째 후보로 그렸어요. 접기와 펴기는 같은 모양에 화살표 방향만 바뀌어요.</p></div>
+<div class="k4 icmp">${icDemo("p", "후보 1 · 옆 판 닫기(추천)", "네모 안 왼쪽 판과 화살표. 옆 줄을 접고 편다는 뜻이 바로 보이고, 다른 앱에서도 흔히 써요.")}${icDemo("a", "후보 2 · 벽으로 가는 화살표", "세로 선 쪽으로 가는 화살표. 더 단순하지만 ‘뒤로 가기’와 헷갈릴 수 있어요.")}</div>
 
 ${head("3. 전체 찾기 · 고객 이름", "‘박구’를 쳤을 때. 고객은 생년월일·전화로 같은 이름을 가려 보고, 오른쪽에 고른 분의 주소·최근 방문·비고가 보여요. Enter는 고객 정보 창을 열어요. 창구에서 대기에 넣는 일은 지금처럼 창구의 고객 찾기 칸에서 해요.")}
 ${over(swap(cus), palCus())}
@@ -160,9 +175,13 @@ const CSS = `
 .k4 .si em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;min-width:20px;height:20px;border-radius:10px;background:var(--carrot);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 .k4 .sdu{display:flex;align-items:center;gap:10px;padding:10px 4px 0 8px;margin-top:6px;border-top:1px solid var(--on-line2,rgba(255,255,255,.14))}
 .k4 .sdu .av{margin:0;flex:none}.k4 .who2{display:flex;flex-direction:column;min-width:0;font-size:14px}.k4 .who2 small{color:var(--on-soft);font-size:12px}
-.k4 .side .sp{flex:1}.k4 .side .sfold{height:40px;margin-top:4px;font-size:14px}
+.k4 .side .sp{flex:1}
 .k4 .rail .rdiv{width:40px;height:1px;background:rgba(255,255,255,.14);margin:4px 0}
-.k4 .rail .rex{margin-top:6px}
+.k4 .sdc{margin-left:auto;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--on-soft)}
+.k4 .rail .rex{width:44px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--on-soft);margin:6px 0 2px}
+.k4 .sdc.hov,.k4 .rail .rex.hov{background:var(--forest2);color:var(--on)}
+.k4 .ntip.st{position:static;transform:none;display:inline-block}.k4 .ntip{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:var(--on);font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:7px;z-index:10}
+.k4 .icmp{width:1280px;margin:0 auto 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.k4 .icmp .card{display:flex;flex-direction:column;gap:12px}.k4 .icmp .row{display:flex;gap:20px;align-items:flex-start}.k4 .icmp .mini2{background:var(--forest);color:var(--on);border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
 .k4.palw{position:relative;width:1920px;margin:0 auto}
 .k4 .palo{position:absolute;inset:0;background:var(--scrim);z-index:9}
 .k4 .palp{position:absolute;top:92px;left:calc(232px + (100% - 232px) / 2);transform:translateX(-50%)}.k4 .palo.fold .palp{left:calc(84px + (100% - 84px) / 2)}
