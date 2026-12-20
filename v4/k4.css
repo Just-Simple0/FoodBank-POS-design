@@ -115,6 +115,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .toast{display:inline-flex;gap:10px;align-items:center;padding:11px 12px 11px 16px;border-radius:13px;background:var(--forest);color:#fff;font-weight:600;box-shadow:0 12px 32px rgba(10,30,14,.24);white-space:nowrap}
 .k4 .toast.r{background:var(--red)}.k4 .toast .ib.tx{width:28px;height:28px;color:#fff;margin-left:4px}
 .k4 .toast:not(:has(.tx)){padding-right:18px}
+.k4 .errb{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;width:440px;box-sizing:border-box;padding:30px 32px 26px;border-radius:16px;background:var(--redbg)}.k4 .errb .eic{width:56px;height:56px;border-radius:28px;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;margin-bottom:4px}.k4 .errb b{font-size:17px;color:var(--red)}.k4 .errb p{margin:0 0 8px;color:#8A3B24;font-size:14px}.k4 .errb .b{background:#fff}
 .k4 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:34px 24px}.k4 .empty b{font-size:17px;color:var(--forest)}.k4 .empty p{margin:0;color:var(--mut);font-size:14px;max-width:340px}
 /* 점수 상자 */
 .k4 .score{display:flex;flex-direction:column;gap:12px;width:330px}
@@ -306,5 +307,15 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .t tr.out4 td:not(:last-child){opacity:.4}
 .k4 .psave{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 12px 20px;border-radius:14px;background:#fff;box-shadow:0 -1px 0 var(--line),0 4px 16px rgba(20,40,20,.08)}
 .k4 .psave b{color:var(--forest)}
+.k4 .bpgrid{display:grid;grid-template-columns:460px minmax(0,1fr);gap:20px;flex:1;min-height:0}
+.k4 .bcol{display:flex;flex-direction:column;gap:12px;min-height:0}
+.k4 .blist{display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.k4 .brow{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px}.k4 .brow.on{background:var(--ground)}.k4 .brow.kf{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--pine)}
+.k4 .brow b{display:block;font-weight:700;font-size:14px}.k4 .brow small{display:block;color:var(--mut);font-size:12.5px}
+.k4 .bprev{display:flex;flex-direction:column;gap:14px;min-height:0}
+.k4 .a4wrap{flex:1;min-height:0;border-radius:16px;background:#E4E9DF;display:flex;align-items:center;justify-content:center}
+.k4 .a4{width:510px;height:676px;background:#fff;box-shadow:0 2px 10px rgba(20,40,20,.12);padding:20px 16px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(8,1fr);gap:4px}
+.k4 .lab{border:1px dashed #D5DCCF;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden}.k4 .lab b{font-size:10.5px;font-weight:700;color:#1B1F1A;white-space:nowrap}.k4 .lab small{font-size:9.5px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#1B1F1A}.k4 .lab .ean{fill:#111}.k4 .lab.nil{border-color:#EEF1EA}
+.k4 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:16px}
 
 .notes4{width:1280px;margin:16px auto 0;background:#fff;border-radius:14px;padding:14px 18px;font:14px/1.6 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:#1B1F1A}.notes4 b{color:#163D20}.notes4 ul{margin:6px 0 0;padding-left:20px}
