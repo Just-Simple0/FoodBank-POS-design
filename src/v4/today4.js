@@ -44,22 +44,38 @@ const expCard = (o = {}) => `<section class="tdc tde${o.fo ? " fo" : ""}">${`<di
 <dl class="tdexp"><div><dt>오늘</dt><dd>2026. 12. 18. (금)</dd></div><div><dt>제과류 · 음료수 <small>+20일</small></dt><dd class="hi">2027. 1. 7. (목)</dd></div><div><dt>식료품 · 생필품 <small>+30일</small></dt><dd class="hi">2027. 1. 17. (일)</dd></div></dl>
 <p class="tdsub">오늘에서 20일, 30일 뒤예요.${o.calc ? " 누르면 다른 날로 계산할 수 있어요." : ""}</p></section>`;
 const foot = (o = {}) => `<p class="tdnote" style="position:relative">${o.m ? mk(8, "left:-34px;top:-2px") : ""}${i("info", 16)}<span>기준일 12월 18일 (금), 견준 날 12월 17일 (목). 주말 · 공휴일은 건너뛰어요.${o.noHoliday ? " 공휴일 목록을 받아오지 못해 이번에는 주말과 근로자의 날만 건너뛰었어요." : ""}</span><span class="tdkey">${kb("Tab")}으로 카드를 옮기고 ${kb("Enter")}로 열어요</span></p>`;
-const grid = (o = {}) => `<div class="tdgrid">${visitCard(o)}${giveCard(o)}${recentCard(o)}${expCard(o.exp || { m: o.m })}</div>${foot(o)}`;
+const grid = (o = {}) => `<div class="tdgrid">${visitCard(o)}${giveCard(o)}${reqCard({ staff: o.staff, m: o.m ? 10 : null })}${recentCard(o)}${expCard(o.exp || { m: o.m })}${notiCard({ staff: o.staff, m: o.m ? 11 : null, backupFail: o.backupFail })}</div>${foot(o)}`;
+
+
+/* 역할에 따라 바뀌는 요청 카드: 책임자는 처리할 승인 요청, 담당자는 기다리는 내 요청 */
+const reqLine = (at, type, tone, who) => `<li><span class="nw">${at}</span><span class="tg ${tone}">${type}</span><b>${who}</b></li>`;
+const reqCard = (o = {}) => o.staff
+  ? `<section class="tdc">${cardHead("내 요청", "내 정보로", o.m)}<div class="tdbig"><b>5</b><span>건</span><span class="tdvs y">책임자 확인 기다림</span></div><p class="tdsub">오래 기다린 요청</p><ul class="tdrq">${reqLine("12. 18. 14:20", "고객 등록", "g", "문가을 외 2명")}${reqLine("12. 18. 15:58", "제공 내역 수정", "", "박구름")}${reqLine("12. 18. 16:05", "고객 수정", "", "한여름")}</ul></section>`
+  : `<section class="tdc">${cardHead("승인 요청", "관리 탭으로", o.m)}<div class="tdbig"><b>11</b><span>건</span><span class="tdvs y">처리할 요청</span></div><p class="tdsub">오래 기다린 요청</p><ul class="tdrq">${reqLine("12. 17. 14:00", "고객 삭제", "r", "정다솜 · 유바다")}${reqLine("12. 17. 15:10", "제공 내역 삭제", "r", "이수아 · 한가람")}${reqLine("12. 17. 16:30", "생명사랑 취소", "r", "최도윤 · 오하늘")}</ul></section>`;
+/* 알림 카드: 책임자는 확인 안 한 알림과 지난밤 자동 백업, 담당자는 내 요청 승인 · 거부 소식(#47) */
+const backupLine = (fail) => fail
+  ? `<p class="tdbk bad">${i("alert", 16)}<span>지난밤 자동 백업이 실패했어요. 백업 폴더를 찾지 못했어요. 외장 디스크가 꽂혀 있는지 확인하세요.</span></p>`
+  : `<p class="tdbk">${i("check", 16)}<span>지난밤 자동 백업 됐어요 · 12. 18. 02:00 · 48 MB</span></p>`;
+const notiCard = (o = {}) => o.staff
+  ? `<section class="tdc">${cardHead("알림", "내 요청으로", o.m)}<div class="tdbig sm"><b>2</b><span>건</span><span class="tdvs">확인 안 함</span></div><ul class="tdal"><li><span class="tg g">승인</span><span>고객 수정(노은별) 요청이 승인됐어요.</span><span class="muted">12. 17.</span></li><li><span class="tg r">거부</span><span>고객 엑셀 올리기 요청이 거부됐어요. 사유를 확인하세요.</span><span class="muted">12. 16.</span></li></ul></section>`
+  : `<section class="tdc">${cardHead("알림", "알림 탭으로", o.m)}<div class="tdbig sm"><b>15</b><span>건</span><span class="tdvs">확인 안 함</span></div><ul class="tdal"><li><span class="tg r">PIN 잠김</span><span>최도윤이 PIN을 여러 번 틀려 잠겼어요.</span><span class="muted">12. 18.</span></li><li><span class="tg y">승인 대기 계정</span><span>윤서진이 처음 접속해 승인을 기다려요.</span><span class="muted">12. 18.</span></li></ul>${backupLine(o.backupFail)}</section>`;
 
 /* 빈 상태 */
 const emptyLine = (t) => `<div class="tdemp">${giftbox(36, true)}<p>${t}</p></div>`;
 const emptyGrid = () => `<div class="tdgrid">
 <section class="tdc tdv">${cardHead("이용 고객 수", "기록 탭으로")}<div class="tdbig"><b>0</b><span>명</span><span class="tdvs">변동 없음</span></div><div class="tdchw">${emptyLine("표시할 방문 기록이 없어요.")}</div><div class="tdft"><span class="muted">최근 10영업일 방문 인원</span></div></section>
 <section class="tdc tdg">${cardHead("오늘 제공된 물품", "기록 탭으로")}<div class="tdbig"><b>0</b><span>개</span><span class="tdvs">변동 없음</span></div>${emptyLine("기준일에 제공한 물품이 없어요. 제공을 등록하면 많이 나간 품목 3개가 보여요.")}</section>
+<section class="tdc">${cardHead("승인 요청", "관리 탭으로")}${emptyLine("기다리는 승인 요청이 없어요.")}</section>
 <section class="tdc">${cardHead("최근 상품 내역", "상품 탭으로")}${emptyLine("최근 추가하거나 고친 상품이 없어요. 상품을 등록하면 최근 6개가 여기에 보여요.")}</section>
-${expCard()}</div>${foot()}`;
+${expCard()}<section class="tdc">${cardHead("알림", "알림 탭으로")}${emptyLine("확인할 알림이 없어요.")}${backupLine()}</section></div>${foot()}`;
 /* 불러오는 중: 회색 자리 */
 const sk = (w, h = 18) => `<i class="tdsk" style="width:${w};height:${h}px"></i>`;
 const loadGrid = () => `<div class="tdgrid">
 <section class="tdc tdv">${cardHead("이용 고객 수", "기록 탭으로")}${sk("180px", 48)}<div class="tdchw">${sk("100%", 200)}</div></section>
 <section class="tdc tdg">${cardHead("오늘 제공된 물품", "기록 탭으로")}${sk("160px", 48)}${sk("100%", 28)}${sk("100%", 28)}${sk("100%", 28)}</section>
+<section class="tdc">${cardHead("승인 요청", "관리 탭으로")}${sk("120px", 48)}${sk("100%", 26)}${sk("100%", 26)}${sk("100%", 26)}</section>
 <section class="tdc">${cardHead("최근 상품 내역", "상품 탭으로")}${[1, 2, 3, 4, 5, 6].map(() => sk("100%", 22)).join("")}</section>
-${expCard()}</div>`;
+${expCard()}<section class="tdc">${cardHead("알림", "알림 탭으로")}${sk("120px", 40)}${sk("100%", 24)}${sk("100%", 24)}</section></div>`;
 
 
 /* 날짜 계산기(지금은 주석으로 숨김, #28). 살리면 임박 기준일 카드를 누를 때 열려요 */
@@ -78,7 +94,8 @@ const SCR = {};
 SCR["TD-01"] = {
   name: "오늘", path: "/", who: "책임자 · 담당자", enter: "옆 줄 ‘오늘’. 앱을 열면 처음 보이는 화면",
   html: () => shell(grid({ m: 1 }), { mkDay: 9 }),
-  extra: () => alt("담당자로 들어왔을 때: 같은 화면(옆 줄에 ‘관리’만 없음)", shell(grid({ hover: -1 }), { staff: 1 }))
+  extra: () => alt("담당자로 들어왔을 때: 요청 카드는 내 요청, 알림 카드는 내 요청 승인 · 거부 소식(백업 줄 없음)", shell(grid({ hover: -1, staff: 1 }), { staff: 1 }))
+    + alt("지난밤 자동 백업이 실패했을 때(책임자)", shell(grid({ hover: -1, backupFail: 1 })))
     + alt("공휴일 목록을 받아오지 못했을 때: 맨 아래 한 줄 더", shell(grid({ hover: -1, noHoliday: 1 }))),
   items: [
     ["이용 고객 수", "기준일 방문 인원(큰 숫자)과 견준 날 대비. 카드 어디를 눌러도 기록 탭으로 가요."],
@@ -90,12 +107,15 @@ SCR["TD-01"] = {
     ["임박 기준일", "오늘, +20일(제과류 · 음료수), +30일(식료품 · 생필품). 누르는 곳은 없어요. 날짜 계산기는 #28대로 막아 뒀어요."],
     ["맨 아래 안내", "기준일 · 견준 날과 건너뛰는 날. 오른쪽에 손버릇."],
     ["기준일", "머리 줄 오른쪽에 한 번 더. 오늘이 영업일이 아니면 바로 앞 영업일이에요."],
+    ["요청 카드(새로, 역할마다)", "책임자: ‘승인 요청’ 처리할 수와 가장 오래 기다린 3건(시각 · 유형 · 요청자 · 대상), 누르면 관리 → 승인 요청. 담당자: ‘내 요청’ 기다리는 수와 가장 오래 기다린 3건, 누르면 내 정보 → 내 요청."],
+    ["알림 카드(새로, 역할마다)", "책임자: 확인 안 한 알림 수와 최근 2건, 아래에 지난밤 자동 백업 결과(됐으면 초록, 실패면 빨강과 다음 할 일). 누르면 관리 → 알림. 담당자: 내 요청이 승인되거나 거부된 소식(#47) 수와 최근 2건, 누르면 내 정보 → 내 요청. 백업 줄은 책임자만 봐요."],
   ],
   states: [
     "기준일: 오늘이 영업일이면 오늘, 아니면 바로 앞 영업일. 견준 날은 그 앞 영업일. 영업일은 주말 · 공휴일 · 5월 1일을 뺀 날이에요(토요일에 열면 금요일 숫자).",
     "대비: ‘이전 대비 {N}명({%}%) 늘었어요’ 초록 위 화살표, ‘… 줄었어요’ 빨간 아래 화살표, 같으면 ‘변동 없음’. 견준 날이 0이면 %는 빼요.",
     "공휴일 목록을 못 받으면 맨 아래에 ‘공휴일 목록을 받아오지 못해 이번에는 주말과 근로자의 날만 건너뛰었어요.’",
-    "역할에 따라 다른 것은 없어요. 담당자도 같은 숫자를 봐요.",
+    "역할에 따라 요청 카드와 알림 카드만 달라요. 숫자 카드 넷은 담당자도 같은 숫자를 봐요.",
+    "알림 카드의 승인 · 거부 소식은 담당자가 내 정보 → 내 요청에서 그 요청을 열면 확인한 것으로 바뀌어요(#47).",
     "날짜 계산기 창(지금 앱의 임박 기준일 카드를 누르면 열림)은 #28에서 주석으로 막아요. 다시 살리면 이 카드가 눌리게 돼요.",
   ],
   why: "선 채로 오가며 보는 화면이라 숫자 두 개(오늘 온 사람, 나간 물품)를 가장 크게 두고, 방문 추이는 FHD 폭을 살려 날짜까지 함께 보이게 넓혔어요. 순위는 메달 그림 대신 숫자와 막대로 바꿔 차이가 한눈에 보이게 했어요.",
@@ -175,7 +195,7 @@ function index() {
 
 const CSS = `
 .k4 .tdday{margin:0 0 12px;font-size:15px;color:var(--mut)}.k4 .tdday b{color:var(--ink);font-weight:700}
-.k4 .tdgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:minmax(0,1.45fr) minmax(0,1fr);gap:14px}
+.k4 .tdgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
 .k4 .tdc{position:relative;background:var(--surface);border-radius:16px;box-shadow:0 1px 2px var(--shadow);padding:20px 26px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
 .k4 .tdc.fo{box-shadow:0 0 0 2.5px var(--pine),0 0 0 6px var(--glow)}
 .k4 .tdh{display:flex;align-items:center;justify-content:space-between}.k4 .tdh h3{margin:0;font-size:18px;font-weight:800;color:var(--forest)}
@@ -192,7 +212,7 @@ const CSS = `
 .k4 .tdtb{flex:1;display:flex;align-items:center}.k4 .tdtb .t{width:100%}.k4 .tdtb th{font-size:13px}.k4 .tdtb td{font-size:16px;font-variant-numeric:tabular-nums}.k4 .tdtb td.last{font-weight:800;color:var(--forest)}
 .k4 .tdsub{margin:0;font-size:13.5px;color:var(--mut)}
 .k4 .tdtopw{flex:1;display:flex;flex-direction:column;justify-content:center}.k4 .tdtop{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:22px}
-.k4 .tdtop li{display:grid;grid-template-columns:32px 160px 1fr 64px;align-items:center;gap:14px;font-size:17px}
+.k4 .tdtop li{display:grid;grid-template-columns:30px 120px 1fr 56px;align-items:center;gap:12px;font-size:16.5px}
 .k4 .tdr{width:28px;height:28px;border-radius:8px;background:var(--forest);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 .k4 .tdtop li:nth-child(n+2) .tdr{background:var(--chip);color:var(--forest)}
 .k4 .tdbar{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}.k4 .tdbar i{display:block;height:100%;border-radius:5px;background:var(--leaf)}
@@ -206,6 +226,11 @@ const CSS = `
 .k4 .tdnote{margin:0;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut)}.k4 .tdnote .ic{flex:none;color:var(--pine)}
 .k4 .tdkey{margin-left:auto;display:inline-flex;align-items:center;gap:5px}
 .k4 .tdemp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.k4 .tdemp p{margin:0;max-width:380px;font-size:14.5px;color:var(--mut);line-height:1.55}
+.k4 .tdvs.y{background:var(--warnbg2);color:var(--warn)}
+.k4 .tdbig.sm b{font-size:40px}
+.k4 .tdrq{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}.k4 .tdrq li{display:grid;grid-template-columns:104px auto 1fr;align-items:center;gap:10px;height:46px;border-bottom:1px solid var(--line2);font-size:15px}.k4 .tdrq li .nw{font-size:13.5px;color:var(--mut)}.k4 .tdrq li b{font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k4 .tdal{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.k4 .tdal li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:14.5px;line-height:1.45}.k4 .tdal li .muted{font-size:13px;font-variant-numeric:tabular-nums}
+.k4 .tdbk{margin:auto 0 0;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:11px;background:var(--mint2);color:var(--pine);font-size:13.5px;line-height:1.45}.k4 .tdbk .ic{flex:none;margin-top:1px}.k4 .tdbk.bad{background:var(--redbg);color:var(--red)}
 .k4 .tdsk{display:block;border-radius:8px;background:var(--surface2)}
 .k4.tdhid{width:1280px;margin:16px auto 0;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;background:var(--warnbg);color:var(--warn2);font-size:15px}.k4.tdhid b{font-weight:800}
 .k4 .tdcrow{display:flex;align-items:flex-start;gap:10px}.k4 .tdcrow .b{height:46px;margin-top:25.5px}
