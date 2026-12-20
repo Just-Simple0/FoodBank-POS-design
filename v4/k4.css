@@ -108,7 +108,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{margin:0;bac
 .k4 .dlg{background:var(--surface);border-radius:18px;box-shadow:0 24px 60px var(--shadow4)}
 .k4 .dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 4px 24px}.k4 .dh h3{margin:0;font-size:19px;font-weight:800;color:var(--forest);letter-spacing:-.02em}
 .k4 .dlg.d .dh h3{color:var(--red)}
-.k4 .db{padding:8px 24px 20px;font-size:14.5px;line-height:1.6;color:var(--ink2);display:flex;flex-direction:column;gap:16px}.k4 .db>*{margin:0}.k4 .nb{white-space:nowrap}.k4 .db p{margin:0}
+.k4 .db{padding:8px 24px 20px;font-size:14.5px;line-height:1.6;color:var(--ink2);display:flex;flex-direction:column;gap:16px}.k4 .db>*{margin:0}.k4 .nb{white-space:nowrap}.k4 span.nb{display:inline!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;font:inherit!important;color:inherit!important}.k4 .db p{margin:0}
 .k4 .df{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px 18px}
 .k4 .stage{position:relative;border-radius:16px;padding:28px;background:var(--scrim);display:flex;justify-content:center;gap:24px;align-items:flex-start}
 /* 알림·빈 화면 */
