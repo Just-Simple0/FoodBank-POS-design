@@ -1,6 +1,6 @@
 /* 4판 화면: 오늘 탭(예전 · 지금 앱의 대시보드). FHD(1920 폭) 기준. 흐름과 문구는 지금 앱(DashboardPage)과 문서로 맞춤. 날짜 계산기는 #28대로 막아 둠. 숫자 · 상품 이름은 모두 지어낸 값 */
 const T4 = (() => {
-const { i, kb, btn, errBox, fld, dialog } = K4;
+const { i, kb, btn, errBox, fld, dialog, sw } = K4;
 const giftbox = K4.giftbox;
 const mk = (n, pos) => (n == null ? "" : `<b class="mk" style="${pos}">${n}</b>`);
 const altHead = (cap) => `<div class="k4 sx"><h3>같은 자리의 다른 모습</h3><p class="cap">${cap}</p></div>`;
@@ -8,7 +8,7 @@ const alt = (cap, html) => altHead(cap) + html;
 
 const railItems = [["home", "오늘"], ["scan", "창구"], ["user", "고객"], ["box", "상품"], ["chart", "기록"], ["gear", "관리"]];
 const rail = (o = {}) => `<nav class="rail">${giftbox(30)}<span style="height:10px"></span>${railItems.filter(([, t]) => !(o.staff && t === "관리")).map(([ic, t]) => `<span class="rl${t === "오늘" ? " on" : ""}">${i(ic, 22)}${t}${t === "관리" ? "<em>12</em>" : ""}</span>`).join("")}<span class="sp"></span><span class="rl">${i("lock", 20)}잠금</span><span class="av">${o.staff ? "이" : "박"}</span></nav>`;
-const shell = (body, o = {}) => `<div class="k4 scr"><div class="shellx" style="height:950px;position:relative">${rail(o)}<div class="pmain"><div class="phd" style="position:relative"><h2>오늘</h2>${o.mkDay ? mk(o.mkDay, "right:178px;top:4px") : ""}<span class="tdday">기준일 <b>12월 18일 (금)</b></span></div>${body}</div>${o.overlay ? `<div class="ovl">${o.overlay}</div>` : ""}</div></div>`;
+const shell = (body, o = {}) => `<div class="k4 scr"><div class="shellx" style="height:950px;position:relative">${rail(o)}<div class="pmain"><div class="phd" style="position:relative"><h2>오늘</h2><span class="tdhr"><span class="tdday" style="position:relative">${o.mkDay ? mk(o.mkDay, "left:-32px;top:-2px") : ""}기준일 <b>12월 18일 (금)</b></span><span style="position:relative">${o.mkSet ? mk(o.mkSet, "left:-14px;top:-12px") : ""}${btn("카드 고르기", "s", { sm: 1, icon: "gear", fo: o.setFo })}</span></span></div>${body}</div>${o.overlay ? `<div class="ovl">${o.overlay}</div>` : ""}</div></div>`;
 
 /* 지어낸 숫자: 최근 10영업일 방문 인원(12. 7.~12. 18.) */
 const VIS = [["12. 7.", 49], ["12. 8.", 55], ["12. 9.", 40], ["12. 10.", 63], ["12. 11.", 58], ["12. 14.", 44], ["12. 15.", 61], ["12. 16.", 47], ["12. 17.", 52], ["12. 18.", 57]];
@@ -17,19 +17,19 @@ const RECENT = [["떡 소분 1kg", "12. 18."], ["참치캔 150g", "12. 17."], ["
 
 const up = (t) => `<span class="tdvs up">${i("up", 14)}${t}</span>`;
 const chart = (o = {}) => {
-  const W = 1000, H = 260, padX = 30, top = 20, bot = 26;
+  const W = 1000, H = o.chartH || 260, padX = 30, top = 20, bot = 26;
   const max = 70, min = 30;
   const xs = VIS.map((_, k) => padX + (k * (W - padX * 2)) / (VIS.length - 1));
   const ys = VIS.map(([, v]) => top + ((max - v) / (max - min)) * (H - top - bot));
   const pts = xs.map((x, k) => `${x.toFixed(1)},${ys[k].toFixed(1)}`).join(" ");
   const area = `${xs[0]},${H - bot} ${pts} ${xs[xs.length - 1]},${H - bot}`;
   const hk = o.hover ?? 9;
-  return `<svg class="tdch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+  return `<svg class="tdch" style="height:${H}px" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
 <polygon points="${area}" class="tda"/><polyline points="${pts}" class="tdl"/>
 ${xs.map((x, k) => `<circle cx="${x}" cy="${ys[k]}" r="${k === hk ? 6 : 3.5}" class="${k === hk ? "tdp on" : "tdp"}"/>`).join("")}
 </svg><div class="tdx">${VIS.map(([d]) => `<span>${d}</span>`).join("")}</div>${hk >= 0 ? `<div class="tdtip" style="left:calc(${((xs[hk] / W) * 100).toFixed(2)}% - 52px);top:${Math.max(0, ys[hk] - 52)}px">${VIS[hk][0]} <b>${VIS[hk][1]}명</b></div>` : ""}`;
 };
-const cardHead = (title, go, m) => `<div class="tdh" style="position:relative">${m ? mk(m, "left:-34px;top:0") : ""}<h3>${title}</h3><span class="tdgo">${go}${i("right", 16)}</span></div>`;
+const cardHead = (title, go, m) => `<div class="tdh" style="position:relative">${m ? mk(m, "left:-34px;top:0") : ""}<h3>${title}</h3>${go ? `<span class="tdgo">${go}${i("right", 16)}</span>` : ""}</div>`;
 const visitCard = (o = {}) => `<section class="tdc tdv${o.fo ? " fo" : ""}">${cardHead("이용 고객 수", "기록 탭으로", o.m ? 1 : null)}
 <div class="tdbig"><b>57</b><span>명</span>${up("이전 대비 5명(9.6%) 늘었어요")}</div>
 <div class="tdchw" style="position:relative">${o.m ? mk(2, "left:-34px;top:0") : ""}${o.table ? visitTable() : chart(o)}</div>
@@ -44,7 +44,7 @@ const expCard = (o = {}) => `<section class="tdc tde${o.fo ? " fo" : ""}">${`<di
 <dl class="tdexp"><div><dt>오늘</dt><dd>2026. 12. 18. (금)</dd></div><div><dt>제과류 · 음료수 <small>+20일</small></dt><dd class="hi">2027. 1. 7. (목)</dd></div><div><dt>식료품 · 생필품 <small>+30일</small></dt><dd class="hi">2027. 1. 17. (일)</dd></div></dl>
 <p class="tdsub">오늘에서 20일, 30일 뒤예요.${o.calc ? " 누르면 다른 날로 계산할 수 있어요." : ""}</p></section>`;
 const foot = (o = {}) => `<p class="tdnote" style="position:relative">${o.m ? mk(8, "left:-34px;top:-2px") : ""}${i("info", 16)}<span>기준일 12월 18일 (금), 견준 날 12월 17일 (목). 주말 · 공휴일은 건너뛰어요.${o.noHoliday ? " 공휴일 목록을 받아오지 못해 이번에는 주말과 근로자의 날만 건너뛰었어요." : ""}</span><span class="tdkey">${kb("Tab")}으로 카드를 옮기고 ${kb("Enter")}로 열어요</span></p>`;
-const grid = (o = {}) => `<div class="tdgrid">${visitCard(o)}${giveCard(o)}${reqCard({ staff: o.staff, m: o.m ? 10 : null })}${recentCard(o)}${expCard(o.exp || { m: o.m })}${notiCard({ staff: o.staff, m: o.m ? 11 : null, backupFail: o.backupFail })}</div>${foot(o)}`;
+const grid = (o = {}) => `<div class="tdgrid${o.x ? " withx" : ""}">${visitCard(o.x ? { ...o, chartH: 150 } : o)}${giveCard(o)}${reqCard({ staff: o.staff, m: o.m ? 10 : null })}${recentCard(o)}${expCard(o.exp || { m: o.m })}${notiCard({ staff: o.staff, m: o.m ? 11 : null, backupFail: o.backupFail })}</div>${o.x ? strip(o.x) : ""}${foot(o)}`;
 
 
 /* 역할에 따라 바뀌는 요청 카드: 책임자는 처리할 승인 요청, 담당자는 기다리는 내 요청 */
@@ -59,6 +59,15 @@ const backupLine = (fail) => fail
 const notiCard = (o = {}) => o.staff
   ? `<section class="tdc">${cardHead("알림", "내 요청으로", o.m)}<div class="tdbig sm"><b>2</b><span>건</span><span class="tdvs">확인 안 함</span></div><ul class="tdal"><li><span class="tg g">승인</span><span>고객 수정(노은별) 요청이 승인됐어요.</span><span class="muted">12. 17.</span></li><li><span class="tg r">거부</span><span>고객 엑셀 올리기 요청이 거부됐어요. 사유를 확인하세요.</span><span class="muted">12. 16.</span></li></ul></section>`
   : `<section class="tdc">${cardHead("알림", "알림 탭으로", o.m)}<div class="tdbig sm"><b>15</b><span>건</span><span class="tdvs">확인 안 함</span></div><ul class="tdal"><li><span class="tg r">PIN 잠김</span><span>최도윤이 PIN을 여러 번 틀려 잠겼어요.</span><span class="muted">12. 18.</span></li><li><span class="tg y">승인 대기 계정</span><span>윤서진이 처음 접속해 승인을 기다려요.</span><span class="muted">12. 18.</span></li></ul>${backupLine(o.backupFail)}</section>`;
+
+
+/* 고르면 보이는 카드(기본은 꺼짐, 이 PC마다): 이번 달 방문 · 방문률, 오래 안 온 지원 고객, 이번 분기 생명사랑 */
+const XS = {
+  month: () => `<section class="tdc tdx">${cardHead("이번 달 방문", "기록 탭으로")}<div class="tdxr"><b>612</b><span>명</span><span class="tdvs">방문률 68%</span></div><p class="tdsub">12월에 온 고객 · 지원 고객 900명 가운데</p></section>`,
+  idle: () => `<section class="tdc tdx">${cardHead("오래 안 온 지원 고객", "")}<div class="tdxr"><b>23</b><span>명</span><span class="tdxn">강하늬 · 노은별 · 표나래 외 20명</span></div><p class="tdsub">지원 중인데 3개월 넘게 오지 않은 고객</p></section>`,
+  life: () => `<section class="tdc tdx">${cardHead("이번 분기 생명사랑", "기록 탭으로")}<div class="tdxr"><b>41</b><span>명</span><span class="tdvs">4분기</span></div><p class="tdsub">10월 1일부터 생명사랑을 받은 고객</p></section>`,
+};
+const strip = (keys) => `<div class="tdxs" style="grid-template-columns:repeat(${keys.length},minmax(0,1fr))">${keys.map((k) => XS[k]()).join("")}</div>`;
 
 /* 빈 상태 */
 const emptyLine = (t) => `<div class="tdemp">${giftbox(36, true)}<p>${t}</p></div>`;
@@ -78,6 +87,10 @@ const loadGrid = () => `<div class="tdgrid">
 ${expCard()}<section class="tdc">${cardHead("알림", "알림 탭으로")}${sk("120px", 40)}${sk("100%", 24)}${sk("100%", 24)}</section></div>`;
 
 
+
+/* 카드 고르기 창 */
+const setDlg = (on = {}) => `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("오늘 화면 카드 고르기", `<p>이 PC의 오늘 화면에 더 보일 카드를 골라요. 다른 PC는 그대로예요.</p><div class="tdset" style="position:relative">${mk(2, "left:-46px;top:12px")}<p class="tdsub">늘 보이는 카드</p><p class="tdfix">이용 고객 수 · 오늘 제공된 물품 · 승인 요청(담당자는 내 요청) · 최근 상품 내역 · 임박 기준일 · 알림</p></div><div class="tdset" style="position:relative">${mk(3, "left:-46px;top:12px")}<p class="tdsub">더 볼 카드</p>${[["month", "이번 달 방문", "이번 달 온 고객 수와 지원 고객 대비 방문률"], ["idle", "오래 안 온 지원 고객", "지원 중인데 3개월 넘게 오지 않은 고객 수와 이름"], ["life", "이번 분기 생명사랑", "이번 분기에 생명사랑을 받은 고객 수"]].map(([k, t, d], n) => `<div class="tdopt${n === 0 && on.fo ? " fo" : ""}"><div><b>${t}</b><small>${d}</small></div>${sw(!!on[k], "")}</div>`).join("")}</div>`, btn("취소", "s", { kb: ["Esc"] }) + btn("저장", "p", { kb: ["Ctrl", "Enter"] }), { x: 1, w: 600 })}</div>`;
+
 /* 날짜 계산기(지금은 주석으로 숨김, #28). 살리면 임박 기준일 카드를 누를 때 열려요 */
 const hidden = `<div class="k4 tdhid">${i("info", 18)}<span><b>지금은 주석으로 숨겨 둔 화면이에요(#28).</b> 살리면 오늘 화면의 임박 기준일 카드가 눌리고, 누르면 이렇게 열려요.</span></div>`;
 const calcRes = (rows) => `<dl class="tdexp tdcr">${rows.map(([t, d, hi]) => `<div><dt>${t}</dt><dd class="${hi ? "hi" : ""}">${d}</dd></div>`).join("")}</dl>`;
@@ -93,7 +106,7 @@ const calcDlg = (o = {}) => {
 const SCR = {};
 SCR["TD-01"] = {
   name: "오늘", path: "/", who: "책임자 · 담당자", enter: "옆 줄 ‘오늘’. 앱을 열면 처음 보이는 화면",
-  html: () => shell(grid({ m: 1 }), { mkDay: 9 }),
+  html: () => shell(grid({ m: 1 }), { mkDay: 9, mkSet: 12 }),
   extra: () => alt("담당자로 들어왔을 때: 요청 카드는 내 요청, 알림 카드는 내 요청 승인 · 거부 소식(백업 줄 없음)", shell(grid({ hover: -1, staff: 1 }), { staff: 1 }))
     + alt("지난밤 자동 백업이 실패했을 때(책임자)", shell(grid({ hover: -1, backupFail: 1 })))
     + alt("공휴일 목록을 받아오지 못했을 때: 맨 아래 한 줄 더", shell(grid({ hover: -1, noHoliday: 1 }))),
@@ -109,6 +122,7 @@ SCR["TD-01"] = {
     ["기준일", "머리 줄 오른쪽에 한 번 더. 오늘이 영업일이 아니면 바로 앞 영업일이에요."],
     ["요청 카드(새로, 역할마다)", "책임자: ‘승인 요청’ 처리할 수와 가장 오래 기다린 3건(시각 · 유형 · 요청자 · 대상), 누르면 관리 → 승인 요청. 담당자: ‘내 요청’ 기다리는 수와 가장 오래 기다린 3건, 누르면 내 정보 → 내 요청."],
     ["알림 카드(새로, 역할마다)", "책임자: 확인 안 한 알림 수와 최근 2건, 아래에 지난밤 자동 백업 결과(됐으면 초록, 실패면 빨강과 다음 할 일). 누르면 관리 → 알림. 담당자: 내 요청이 승인되거나 거부된 소식(#47) 수와 최근 2건, 누르면 내 정보 → 내 요청. 백업 줄은 책임자만 봐요."],
+    ["카드 고르기(새로)", "이 PC의 오늘 화면에 더 볼 카드를 고르는 창(TD-05). 처음엔 아무것도 안 켜져 있어요."],
   ],
   states: [
     "기준일: 오늘이 영업일이면 오늘, 아니면 바로 앞 영업일. 견준 날은 그 앞 영업일. 영업일은 주말 · 공휴일 · 5월 1일을 뺀 날이에요(토요일에 열면 금요일 숫자).",
@@ -174,7 +188,29 @@ SCR["TD-04"] = {
   flow: "예전 앱: 날짜 계산기 창(기준 날짜 달력 + 오늘, +20 · +30일, 사용자 지정 계산, 닫기 · 바깥 클릭 · Esc). 지금 앱: 같은 내용, 해요체 문구와 오류 문구, 닫으면 카드로 초점. 그대로 따랐고, #28대로 지금은 숨겨요.",
 };
 
-const ORDER = ["TD-01", "TD-02", "TD-03", "TD-04"];
+SCR["TD-05"] = {
+  name: "카드 고르기", path: "/", who: "책임자 · 담당자", enter: "TD-01 머리 줄 오른쪽 ‘카드 고르기’",
+  html: () => shell(grid({ hover: -1 }), { setFo: 1, overlay: setDlg({ fo: 1 }) }),
+  extra: () => alt("세 카드를 모두 켰을 때: 맨 아래 한 줄로(그래프는 낮게)", shell(grid({ hover: -1, x: ["month", "idle", "life"] })))
+    + alt("하나만 켰을 때(오래 안 온 지원 고객)", shell(grid({ hover: -1, x: ["idle"] })))
+    + alt("담당자 PC에서 켰을 때도 같은 카드", shell(grid({ hover: -1, staff: 1, x: ["month", "life"] }), { staff: 1 })),
+  items: [
+    ["카드 고르기 창", "이 PC에만 적용돼요(글자 크기 · 알림음처럼 PC마다). 메인 PC에서 고르면 그 PC를 쓰는 직원 모두에게 같게 보여요."],
+    ["늘 보이는 카드", "끌 수 없는 여섯 카드 이름을 한 줄로."],
+    ["더 볼 카드", "이번 달 방문 · 오래 안 온 지원 고객 · 이번 분기 생명사랑. 처음엔 모두 꺼짐. 켜면 오늘 화면 맨 아래에 한 줄로 붙어요. ‘저장’(Ctrl+Enter) · ‘취소’(Esc)."],
+  ],
+  states: [
+    "이번 달 방문: 기준일이 든 달의 방문 수와 방문률(월간 방문 ÷ 지원 고객 수). 기록 탭 카드와 같은 계산. 누르면 기록 탭.",
+    "오래 안 온 지원 고객: 상태가 지원이고 마지막 방문(없으면 등록일)이 3개월을 넘은 고객 수와 앞 세 명 이름. 누르는 곳은 없어요. 담당자에게도 지원 고객만 세니 그대로 보여요.",
+    "이번 분기 생명사랑: 이번 분기에 생명사랑으로 제공한 고객 수. 누르면 기록 탭 생명사랑 제공 현황.",
+    "켜면 위 카드들이 조금 낮아지고 방문 그래프 높이가 줄어서 한 화면에 그대로 들어가요.",
+    "저장함: 위 알림 ‘이 PC의 오늘 화면을 바꿨어요.’",
+  ],
+  why: "현장에 따라 필요한 숫자가 달라서, 넣지 않기로 한 후보도 버리지 않고 골라 켤 수 있게 했어요. 기본은 꺼 두어 처음 보는 화면은 단순하게 두었어요.",
+  flow: "예전 앱 · 지금 앱: 없음. 4판에서 새로(12. 20. 결정, #49). 이번 달 방문 · 방문률은 지금 앱 기록 탭의 월간 방문 카드와 같은 계산이에요.",
+};
+
+const ORDER = ["TD-01", "TD-02", "TD-03", "TD-04", "TD-05"];
 function page(id) {
   const s = SCR[id];
   const k = ORDER.indexOf(id);
@@ -231,6 +267,13 @@ const CSS = `
 .k4 .tdrq{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}.k4 .tdrq li{display:grid;grid-template-columns:104px auto 1fr;align-items:center;gap:10px;height:46px;border-bottom:1px solid var(--line2);font-size:15px}.k4 .tdrq li .nw{font-size:13.5px;color:var(--mut)}.k4 .tdrq li b{font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .k4 .tdal{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.k4 .tdal li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:14.5px;line-height:1.45}.k4 .tdal li .muted{font-size:13px;font-variant-numeric:tabular-nums}
 .k4 .tdbk{margin:auto 0 0;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:11px;background:var(--mint2);color:var(--pine);font-size:13.5px;line-height:1.45}.k4 .tdbk .ic{flex:none;margin-top:1px}.k4 .tdbk.bad{background:var(--redbg);color:var(--red)}
+.k4 .tdhr{display:flex;align-items:center;gap:16px;margin:0 0 8px}.k4 .tdhr .tdday{margin:0}
+.k4 .tdgrid.withx{grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}.k4 .tdgrid.withx .tdc{padding-top:16px;padding-bottom:16px;gap:10px}.k4 .tdgrid.withx .tdbig b{font-size:44px}.k4 .tdgrid.withx .tdrq li{height:40px}.k4 .tdgrid.withx .tdrec li{height:44px}.k4 .tdgrid.withx .tdtop{gap:14px}.k4 .tdgrid.withx .tdexp{gap:8px}.k4 .tdgrid.withx .tdexp div{padding:8px 16px}
+.k4 .tdxs{display:grid;gap:14px;flex:none}
+.k4 .tdx{padding:14px 22px;gap:6px}.k4 .tdx .tdh h3{font-size:16px}
+.k4 .tdxr{display:flex;align-items:baseline;gap:6px}.k4 .tdxr b{font-size:32px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.k4 .tdxr>span:not(.tdvs):not(.tdxn){font-size:16px;font-weight:700;color:var(--ink2)}.k4 .tdxr .tdvs{height:26px;font-size:13px}.k4 .tdxn{margin-left:12px;font-size:14.5px;color:var(--ink2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k4 .tdset{display:flex;flex-direction:column;gap:8px}.k4 .tdfix{margin:0;padding:10px 14px;border-radius:11px;background:var(--surface2);font-size:14px;color:var(--ink2);line-height:1.55}
+.k4 .tdopt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-radius:12px;background:var(--surface2)}.k4 .tdopt.fo{background:var(--surface);box-shadow:0 0 0 2px var(--pine),0 0 0 5px var(--glow)}.k4 .tdopt b{display:block;font-size:15.5px}.k4 .tdopt small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
 .k4 .tdsk{display:block;border-radius:8px;background:var(--surface2)}
 .k4.tdhid{width:1280px;margin:16px auto 0;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;background:var(--warnbg);color:var(--warn2);font-size:15px}.k4.tdhid b{font-weight:800}
 .k4 .tdcrow{display:flex;align-items:flex-start;gap:10px}.k4 .tdcrow .b{height:46px;margin-top:25.5px}
