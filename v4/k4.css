@@ -295,4 +295,16 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .ifoot{display:flex;justify-content:space-between;align-items:center;gap:16px}.k4 .ifoot .nt{flex:1}
 .k4 .er4{color:var(--red);font-weight:600}
 
+
+.k4 .ptool{display:flex;gap:12px;align-items:center}.k4 .ptool>.f{flex:1}.k4 .ptool>span>.f{width:200px}.k4 .ptool .cact{margin-left:8px}
+.k4 .b.y{background:var(--warnbg);color:var(--warn)}
+.k4 .bcd{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.k4 .irules{display:flex;flex-direction:column;gap:10px}.k4 .irules>div{padding:13px 16px;border-radius:12px;background:var(--fill)}.k4 .irules b{display:block;font-weight:700}.k4 .irules small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.k4 .plim{display:inline-flex;align-items:center;gap:8px}.k4 .plim .in{width:84px;height:38px}
+.k4 .dim{opacity:.45}
+.k4 .t tr.chg4 td{background:#EEF7E6}
+.k4 .t tr.out4 td:not(:last-child){opacity:.4}
+.k4 .psave{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 12px 20px;border-radius:14px;background:#fff;box-shadow:0 -1px 0 var(--line),0 4px 16px rgba(20,40,20,.08)}
+.k4 .psave b{color:var(--forest)}
+
 .notes4{width:1280px;margin:16px auto 0;background:#fff;border-radius:14px;padding:14px 18px;font:14px/1.6 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:#1B1F1A}.notes4 b{color:#163D20}.notes4 ul{margin:6px 0 0;padding-left:20px}
