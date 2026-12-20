@@ -309,7 +309,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .psave b{color:var(--forest)}
 .k4 .bpgrid{display:grid;grid-template-columns:460px minmax(0,1fr);gap:20px;flex:1;min-height:0}
 .k4 .bcol{display:flex;flex-direction:column;gap:12px;min-height:0}
-.k4 .blist{display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.k4 .blist{display:flex;flex-direction:column;gap:4px;overflow:hidden;padding:5px;margin:-5px}
 .k4 .brow{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px}.k4 .brow.on{background:var(--ground)}.k4 .brow.kf{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--pine)}
 .k4 .brow b{display:block;font-weight:700;font-size:14px}.k4 .brow small{display:block;color:var(--mut);font-size:12.5px}
 .k4 .bprev{display:flex;flex-direction:column;gap:14px;min-height:0}
