@@ -160,7 +160,7 @@ const CSS = `
 .k4 .si em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;min-width:20px;height:20px;border-radius:10px;background:var(--carrot);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 .k4 .sdu{display:flex;align-items:center;gap:10px;padding:10px 4px 0 8px;margin-top:6px;border-top:1px solid var(--on-line2,rgba(255,255,255,.14))}
 .k4 .sdu .av{margin:0;flex:none}.k4 .who2{display:flex;flex-direction:column;min-width:0;font-size:14px}.k4 .who2 small{color:var(--on-soft);font-size:12px}
-.k4 .side .sfold{height:40px;margin-top:4px;font-size:14px}
+.k4 .side .sp{flex:1}.k4 .side .sfold{height:40px;margin-top:4px;font-size:14px}
 .k4 .rail .rdiv{width:40px;height:1px;background:rgba(255,255,255,.14);margin:4px 0}
 .k4 .rail .rex{margin-top:6px}
 .k4.palw{position:relative;width:1920px;margin:0 auto}
