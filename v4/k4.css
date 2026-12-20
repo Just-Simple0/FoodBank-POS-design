@@ -146,7 +146,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 
 .k4 .scr{width:1280px;margin:0 auto}
 .k4.scr .shellx{box-shadow:0 12px 40px rgba(10,30,14,.14)}
-.k4 .mk{position:absolute;z-index:8;width:24px;height:24px;border-radius:12px;background:#2B59C3;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;font-style:normal;letter-spacing:0}
+.k4 .mk{position:absolute;z-index:8;width:24px;height:24px;border-radius:12px;background:#2B59C3;color:#fff !important;font-size:12.5px !important;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;font-style:normal;letter-spacing:0}
 .k4 .mk.st{position:static;display:inline-flex}
 .k4 .prov4{display:grid;grid-template-columns:248px minmax(0,1fr) 316px;gap:18px;flex:1;min-height:0}
 .k4 .prov4.x{grid-template-columns:minmax(0,1fr) 316px}
