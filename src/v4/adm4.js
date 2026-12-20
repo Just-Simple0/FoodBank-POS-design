@@ -254,11 +254,9 @@ const accTable = (rows, o = {}) => {
 const narrowAcc = (sel, rows = ACC) => fill(table(["이름", "역할", "상태", "PIN"],
   rows.map((a, n) => tr([nameCell(a), a[2] || '<span class="muted">-</span>', a[3] === "사용 중" ? a[3] : tag(a[3], ST4[a[3]]), a[5] ? (PIN4[a[5]] ? tag(a[5], PIN4[a[5]]) : a[5]) : '<span class="muted">-</span>'], n === sel ? "sel" : "")),
   `<span class="muted">${rows.length}명</span>`));
-const chg = (title, xs) => `<div class="achg"><span class="rl4">${title}</span>${xs.map(([t, n]) => `<span><b>${n}</b>${t}</span>`).join("")}</div>`;
-const chgCards = (m) => `<div class="achgs" style="position:relative">${at(m)}${chg("오늘 변동", [["계정 승인", 0], ["역할 변경", 1], ["사용 중지", 0], ["기기 해제", 1]])}${chg("최근 7일 변동", [["계정 승인", 2], ["역할 변경", 1], ["사용 중지", 1], ["기기 해제", 3]])}</div>`;
 const accTool = (o = {}) => `<div class="rtool"><span class="rq" style="position:relative">${at(o.mkQ)}${fld("", o.q || "", { lead: "search", ph: "사용자 검색하기", fo: o.fo !== false && !o.q })}</span>${sp(o.mkF, fld("", "모든 역할", { trail: i("down", 18, "lead") }))}${sp(null, fld("", "모든 상태", { trail: i("down", 18, "lead") }))}<span style="margin-left:auto;position:relative">${at(o.mkAdd)}${btn("메인 PC 전용 직원 추가", "s", { icon: "plus" })}</span></div>`;
 const accPick = (n, o = {}) => `<div class="abar" style="position:relative">${at(o.mk)}<b>${n}명 고름</b>${o.msg ? `<span class="abmsg">${o.msg}</span>` : ""}<span class="sp"></span>${btn("고르기 풀기", "s", { sm: 1, kb: ["Esc"] })}${fld("", "담당자", { trail: i("down", 18, "lead") }).replace('style="flex:1 1 0"', 'style="width:130px;flex:none"')}${btn("역할 적용", "s", { sm: 1 })}${btn("사용 재개", "s", { sm: 1 })}${btn("사용 중지", "d", { sm: 1 })}</div>`;
-const accPage = (body, o = {}) => shell(`${chgCards(o.mkC)}${accTool({ fo: false, ...o.tool })}${body}`, { tab: 1, ...o });
+const accPage = (body, o = {}) => shell(`${accTool({ fo: false, ...o.tool })}${body}`, { tab: 1, ...o });
 
 /* 오른쪽 판: 계정 자세히 보기(역할 · 상태 · PIN · 기기 · 공용 계정) */
 const devRows = (rows, o = {}) => `<div class="rit adev">${table(["기기", "상태", "마지막 접속", ""], rows.map((d, n) => tr([`<b translate="no">${d[0]}</b><span class="msub">${d[1]}</span>`, tag(d[2][0], d[2][1]), `<span class="nw">${d[3]}</span>`, [n === o.sel ? (d[2][0] === "막아 둠" || d[2][0] === "해제됨" ? btn("다시 허용", "s", { sm: 1 }) : btn("해제", "d", { sm: 1, kb: ["Delete"] })) : "", "num"]], `${n === o.sel ? "hov" : ""}${d[2][0] === "해제됨" ? " gone" : ""}`)))}</div>`;
@@ -282,13 +280,12 @@ const accSplit = (sel, panel, o = {}) => accPage(split(left(narrowAcc(sel, o.row
 
 SCR["AD-07"] = {
   name: "사용자 관리", path: "/admin/users", who: "책임자", enter: "관리의 ‘사용자 관리’ 탭. 알림 탭의 ‘사용자 관리로’",
-  html: () => accPage(`<div class="tfw" style="position:relative">${at(5)}${accTable(ACC, { sel: 2 })}</div>`, { mkC: 1, tool: { mkQ: 2, mkF: 3, mkAdd: 4 }, mkTab: 6 }),
+  html: () => accPage(`<div class="tfw" style="position:relative">${at(4)}${accTable(ACC, { sel: 2 })}</div>`, { tool: { mkQ: 1, mkF: 2, mkAdd: 3 }, mkTab: 5 }),
   extra: () => alt("승인 대기 계정에 올렸을 때: 줄 끝 ‘승인’", accPage(`<div class="tfw">${accTable(ACC, { sel: 6 })}</div>`))
     + alt("여러 명 고름: 역할 적용 · 사용 재개 · 사용 중지", accPage(`${accPick(2, {})}<div class="tfw">${accTable(ACC, { sel: 3, on: [0, 0, 1, 1], count: "8명 · 2명 고름" })}</div>`))
     + alt("찾은 사람이 없을 때", accPage(stateCard(empty("조건에 맞는 계정이 없어요", "찾는 말을 줄이거나 역할 · 상태를 ‘모든’으로 바꿔 보세요.", btn("필터 해제", "s", { fo: 1 }))), { tool: { q: "한결" } }))
     + alt("불러오지 못했을 때", accPage(stateCard(errBox("계정 목록을 불러오지 못했어요", "메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.", btn("다시 불러오기", "s", { icon: "refresh", fo: 1 }))))),
   items: [
-    ["변동 숫자", "오늘 · 최근 7일 각각 계정 승인 · 역할 변경 · 사용 중지 · 기기 해제 건수. 감사 기록에서 세요."],
     ["찾기", "이름이나 로그인으로 찾기. ‘/’로 바로 커서."],
     ["역할 · 상태", "모든 역할 / 담당자 / 책임자, 모든 상태 / 승인 대기 / 사용 중 / 사용 중지."],
     ["메인 PC 전용 직원 추가", "Tailscale 계정이 없는 직원을 이름 · 역할 · 임시 PIN으로 만들어요(AD-10)."],
@@ -303,7 +300,7 @@ SCR["AD-07"] = {
     "없음: ‘아직 계정이 없어요.’ / ‘조건에 맞는 계정이 없어요.’ 불러오지 못함: 아래.",
   ],
   why: "역할 고르기 · 저장 · 기기 · PIN 단추가 줄마다 다 있으면 표가 단추 밭이 되고 잘못 누르기 쉬웠어요. 표는 읽기만 하고, 바꾸는 일은 고른 줄 끝과 오른쪽 판에 모았어요. 감사 기록은 따로 탭으로 빼서 이 화면이 한 번에 보이게 했어요.",
-  flow: "예전 앱: 사용자 관리 탭(오늘 · 7일 변동 카드, 검색 · 역할 · 로그인 수단 · 정렬, 선택 줄 역할 일괄 변경 · 비활성 · 활성 · PW초기화 · 강제로그아웃, 표에 역할 드롭다운 · 상태 ‘확인’ 배지, 감사 로그). 지금 앱: 비밀번호 · 로그인 수단이 없어져 PW초기화 · 강제로그아웃 대신 기기 · PIN, 변동 카드(계정 승인 · 역할 변경 · 사용 중지 · 기기 해제), 찾기 · 역할 · 상태, 메인 PC 전용 직원 추가, 계정 표, 고른 띠, 기기 창 · 임시 PIN 창. 기능은 그대로, 기기 창 · PIN을 오른쪽 판 하나로 모았어요.",
+  flow: "예전 앱: 사용자 관리 탭(오늘 · 7일 변동 카드, 검색 · 역할 · 로그인 수단 · 정렬, 선택 줄 역할 일괄 변경 · 비활성 · 활성 · PW초기화 · 강제로그아웃, 표에 역할 드롭다운 · 상태 ‘확인’ 배지, 감사 로그). 지금 앱: 비밀번호 · 로그인 수단이 없어져 PW초기화 · 강제로그아웃 대신 기기 · PIN, 변동 카드(계정 승인 · 역할 변경 · 사용 중지 · 기기 해제), 찾기 · 역할 · 상태, 메인 PC 전용 직원 추가, 계정 표, 고른 띠, 기기 창 · 임시 PIN 창. 기기 창 · PIN을 오른쪽 판 하나로 모았어요. 변동 카드는 잘 보지 않아 4판에서 뺐어요(12. 20. 결정, #28). 같은 숫자는 감사 기록에서 볼 수 있어요.",
 };
 SCR["AD-08"] = {
   name: "계정 자세히 보기", path: "/admin/users/:id", who: "책임자", enter: "AD-07에서 줄을 고르고 Enter, 또는 줄을 누를 때",
@@ -607,8 +604,6 @@ const CSS = `
 .k4 .axt{margin-top:8px}.k4 .axt .tw{box-shadow:inset 0 0 0 1px var(--line)}.k4 .axt .t td{height:40px}
 .k4 .awarn{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:11px;background:var(--warnbg2);color:var(--warn2);font-size:14.5px;line-height:1.5}.k4 .awarn .ic{flex:none;color:var(--warn);margin-top:1px}
 .k4 .alist{display:flex;flex-direction:column;gap:6px;font-size:14.5px}.k4 .alist span{display:flex;align-items:center;gap:8px}
-.k4 .achgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:none}
-.k4 .achg{display:flex;align-items:center;gap:26px;background:var(--surface);border-radius:16px;padding:12px 20px;box-shadow:0 1px 2px var(--shadow)}.k4 .achg .rl4{font-weight:700;color:var(--forest);margin-right:6px;white-space:nowrap}.k4 .achg span:not(.rl4){display:flex;align-items:baseline;gap:6px;font-size:13.5px;color:var(--mut);white-space:nowrap}.k4 .achg b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
 .k4 .arole{display:flex;align-items:center;gap:14px;min-height:40px;font-size:15px}.k4 .arole>.muted:first-child{width:96px;flex:none;font-size:14px}.k4 .arole>.b,.k4 .arole>.rw{margin-left:auto}
 .k4 .adev .tw{box-shadow:inset 0 0 0 1px var(--line)}.k4 .adev .t td{height:auto;padding-top:9px;padding-bottom:9px}
 .k4 .ashr{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:11px;background:var(--surface2);font-size:14px;line-height:1.5;color:var(--ink2)}.k4 .ashr .b{flex:none}.k4 .ashr.on{background:var(--warnbg2)}.k4 .ashr.off{color:var(--mut)}
