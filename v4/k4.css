@@ -558,7 +558,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{margin:0;bac
 .k4 .side{width:232px;flex:none;box-sizing:border-box;background:var(--forest);color:var(--on);display:flex;flex-direction:column;gap:6px;padding:16px 12px 12px}
 .k4 .sdl{display:flex;align-items:center;gap:10px;padding:0 6px 8px;font-size:16px;font-weight:800;letter-spacing:-.02em}
 .k4 .sq{display:flex;align-items:center;gap:9px;height:42px;padding:0 10px 0 12px;border-radius:11px;background:var(--forest2);color:var(--on-soft);font-weight:600;margin-bottom:8px}
-.k4 .sq.fo,.k4 .sdc.fo,.k4 .rl.fo{box-shadow:0 0 0 2px var(--forest),0 0 0 4.5px var(--leaf)}
+.k4 .sq.fo,.k4 .si.fo,.k4 .rl.fo{box-shadow:0 0 0 2px var(--forest),0 0 0 4.5px var(--leaf)}
 .k4 .sk{margin-left:auto;display:inline-flex;gap:2px}.k4 .side kbd,.k4 .pin kbd{background:transparent;border-color:var(--on-line);color:var(--on-soft);box-shadow:none}
 .k4 .pin kbd{border-color:var(--line);color:var(--mut)}
 .k4 .sdn{display:flex;flex-direction:column;gap:2px}
@@ -567,7 +567,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{margin:0;bac
 .k4 .si em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;min-width:20px;height:20px;border-radius:10px;background:var(--carrot);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 .k4 .sdu{display:flex;align-items:center;gap:10px;padding:10px 4px 0 8px;margin-top:6px;border-top:1px solid var(--on-line2,rgba(255,255,255,.14))}
 .k4 .sdu .av{margin:0;flex:none}.k4 .who2{display:flex;flex-direction:column;min-width:0;font-size:14px}.k4 .who2 small{color:var(--on-soft);font-size:12px}
-.k4 .sdc{margin-left:auto;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--on-soft);background:var(--forest2)}
+.k4 .side .sfold{height:40px;margin-top:4px;font-size:14px}
 .k4 .rail .rdiv{width:40px;height:1px;background:rgba(255,255,255,.14);margin:4px 0}
 .k4 .rail .rex{margin-top:6px}
 .k4.palw{position:relative;width:1920px;margin:0 auto}

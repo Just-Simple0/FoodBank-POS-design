@@ -14,7 +14,8 @@ const side = (o = {}) => {
 <div class="sdn" style="position:relative">${mk(m.nav, "right:-10px;top:-10px")}${items.map(([ic, t]) => `<span class="si${t === o.cur ? " on" : ""}" style="position:relative">${i(ic, 20)}<span>${t}</span>${t === "관리" && (o.badge ?? 12) ? `<em>${o.badge ?? 12}</em>${t === "관리" ? mk(m.badge, "right:-10px;top:-8px") : ""}` : ""}</span>`).join("")}</div>
 <span class="sp"></span>
 ${o.pin === false ? "" : `<span class="si" style="position:relative">${mk(m.lock, "right:-10px;top:-8px")}${i("lock", 20)}<span>잠금</span></span>`}
-<div class="sdu" style="position:relative">${mk(m.me, "left:-10px;top:-10px")}<span class="av">${o.av || "박"}</span><span class="who2"><b>${o.name || "박하늘"}</b><small>${o.staff ? "담당자" : "책임자"}${o.pin === false ? "" : " · 메인 PC"}</small></span><span class="sdc${o.cfo ? " fo" : ""}" title="옆 줄 접기" aria-label="옆 줄 접기" style="position:relative">${mk(m.fold, "right:-12px;top:-12px")}${i("first", 18)}</span></div>
+<div class="sdu" style="position:relative">${mk(m.me, "left:-10px;top:-10px")}<span class="av">${o.av || "박"}</span><span class="who2"><b>${o.name || "박하늘"}</b><small>${o.staff ? "담당자" : "책임자"}${o.pin === false ? "" : " · 메인 PC"}</small></span></div>
+<span class="si sfold${o.cfo ? " fo" : ""}" style="position:relative">${mk(m.fold, "right:-10px;top:-8px")}${i("first", 20)}<span>옆 줄 접기</span></span>
 </nav>`;
 };
 /* 접힌 옆 줄: 지금의 좁은 줄 + 위에 찾기, 아래에 펴기 */
@@ -101,7 +102,7 @@ function page() {
     ["처리할 일 수", "책임자의 관리 옆 당근색 숫자(승인 대기 수). 지금과 같아요."],
     ["잠금", "메인 PC에서만 보여요. 지금과 같아요."],
     ["사용자", "이름·역할·메인 PC 여부. 눌러서 내 정보로 가요."],
-    ["접기", "누르면 지금의 좁은 줄로 접혀요. 접힌 줄 맨 아래 ‘펴기’로 다시 열어요."],
+    ["옆 줄 접기", "맨 아래 줄. 누르면 지금의 좁은 줄로 접혀요. 접힌 줄에서도 같은 자리(맨 아래)의 ‘펴기’로 다시 열어요."],
   ];
   return `<div class="spec4"><div class="snav"><a href="components.html">← 공통 조각</a><span></span><a href="prv.html">창구 목차 →</a></div>
 <div class="k4 smeta"><div><span class="sid">공통</span><h1>열린 옆 줄과 전체 찾기</h1></div><dl><div><dt>바뀌는 곳</dt><dd>모든 탭의 왼쪽 옆 줄. 기본은 넓게 열고, 접기 단추로 지금의 좁은 줄이 돼요</dd></div><div><dt>새로 넣는 것</dt><dd>C안의 전체 찾기(Ctrl+K): 고객 · 상품 · 화면을 한 칸에서 찾아 바로 가요</dd></div><div><dt>본문 폭</dt><dd>옆 줄 84 → 232. FHD에서 본문이 1836에서 1688로 148 줄어요</dd></div></dl></div>
@@ -150,7 +151,7 @@ const CSS = `
 .k4 .side{width:232px;flex:none;box-sizing:border-box;background:var(--forest);color:var(--on);display:flex;flex-direction:column;gap:6px;padding:16px 12px 12px}
 .k4 .sdl{display:flex;align-items:center;gap:10px;padding:0 6px 8px;font-size:16px;font-weight:800;letter-spacing:-.02em}
 .k4 .sq{display:flex;align-items:center;gap:9px;height:42px;padding:0 10px 0 12px;border-radius:11px;background:var(--forest2);color:var(--on-soft);font-weight:600;margin-bottom:8px}
-.k4 .sq.fo,.k4 .sdc.fo,.k4 .rl.fo{box-shadow:0 0 0 2px var(--forest),0 0 0 4.5px var(--leaf)}
+.k4 .sq.fo,.k4 .si.fo,.k4 .rl.fo{box-shadow:0 0 0 2px var(--forest),0 0 0 4.5px var(--leaf)}
 .k4 .sk{margin-left:auto;display:inline-flex;gap:2px}.k4 .side kbd,.k4 .pin kbd{background:transparent;border-color:var(--on-line);color:var(--on-soft);box-shadow:none}
 .k4 .pin kbd{border-color:var(--line);color:var(--mut)}
 .k4 .sdn{display:flex;flex-direction:column;gap:2px}
@@ -159,7 +160,7 @@ const CSS = `
 .k4 .si em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;min-width:20px;height:20px;border-radius:10px;background:var(--carrot);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 .k4 .sdu{display:flex;align-items:center;gap:10px;padding:10px 4px 0 8px;margin-top:6px;border-top:1px solid var(--on-line2,rgba(255,255,255,.14))}
 .k4 .sdu .av{margin:0;flex:none}.k4 .who2{display:flex;flex-direction:column;min-width:0;font-size:14px}.k4 .who2 small{color:var(--on-soft);font-size:12px}
-.k4 .sdc{margin-left:auto;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--on-soft);background:var(--forest2)}
+.k4 .side .sfold{height:40px;margin-top:4px;font-size:14px}
 .k4 .rail .rdiv{width:40px;height:1px;background:rgba(255,255,255,.14);margin:4px 0}
 .k4 .rail .rex{margin-top:6px}
 .k4.palw{position:relative;width:1920px;margin:0 auto}
