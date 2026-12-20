@@ -261,7 +261,7 @@ font:15px/1.5 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;color:va
 .k4 .cpb{padding:12px 24px 8px;display:flex;flex-direction:column;gap:16px;flex:1}
 .k4 .frow{display:flex;gap:14px}
 .k4 .frow .seg{width:100%}.k4 .frow .seg span{flex:1;text-align:center;padding:9px 0}
-.k4 .addf{flex:1 1 0}.k4 .addf .b{height:46px;align-self:flex-start}
+.k4 .addf{flex:0 0 auto}.k4 .addf .b{height:46px;align-self:flex-start}
 .k4 .in.ta{height:96px;align-items:flex-start;padding-top:12px;white-space:normal}.k4 .in.ta .v{flex:none;max-width:100%}
 .k4 .chg{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}.k4 .chg.y{background:var(--warnbg);color:var(--warn)}.k4 .chg.g{background:var(--mint);color:var(--pine)}
 .k4 .pinfo{margin:0 20px 10px 24px}
