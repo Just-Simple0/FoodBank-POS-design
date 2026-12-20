@@ -121,7 +121,7 @@ SCR["PRD-02"] = {
   name: "바코드 겹침만 보기", path: "/products?dup=1", who: "담당자·책임자", enter: "PRD-01에서 ‘바코드 겹침 2’를 누를 때",
   html: () => shell(`${toolbar({ fo: false, dupOn: 1, mkDup: 1 })}<div style="position:relative">${mk(2, "left:-12px;top:-10px")}${note("옛 데이터에서 바코드가 같은 상품들이에요. 바코드를 찍으면 어느 상품이 담길지 알 수 없으니, 같은 상품이면 하나를 지우고 다른 상품이면 바코드를 고쳐 주세요.", "y", "alert")}</div><div class="tfw" style="position:relative">${mk(3, "left:-12px;top:-10px")}${fill(table(["상품 이름", "분류", ["점수", { num: 1 }], ["바코드", { sort: "up" }], "등록일"], DUP.map((p, n) => tr([`<b class="cnm">${p[0]}</b>`, cat(p[1]), [`${p[2]}점`, "num"], bc(p[3], 1), `<span class="muted">${p[4]}</span>`], n === 0 ? "hov" : "")), `<span class="muted hint">${kb("↑", "↓")} 옮기기 · ${kb("Enter")} 열기</span><span class="muted">겹친 상품 2개 · 바코드 1개</span>`))}</div>`),
   items: [
-    ["바코드 겹침(켜짐)", "진한 주황 단추로 켜진 것을 보여요. 다시 누르면 꺼지고 전체 목록으로."],
+    ["바코드 겹침(켜짐)", "짙은 갈색 단추로 켜진 것을 보여요. 다시 누르면 꺼지고 전체 목록으로."],
     ["안내", "왜 정리해야 하는지와 어떻게 정리하는지 한 줄로."],
     ["겹친 상품 표", "바코드순으로 같은 바코드끼리 붙어 있어요. 줄을 열어(PRD-04) 하나를 지우거나 바코드를 고쳐요. 다 정리하면 단추가 사라지고 전체 목록으로 돌아가요."],
   ],
@@ -392,7 +392,7 @@ const chkPanel = (o) => { const rows = o.rows, e = rows.filter((r) => r.st === "
   const off = !!e || o.edit != null;
   return `<aside class="cpan">${o.mk ? mk(1, "left:-12px;top:-10px") : ""}<div class="cph"><div><h3>${o.title}</h3><p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p></div>${ib("x", "닫기")}</div>
 <div class="csum" style="position:relative">${o.mk ? mk(2, "left:-34px;top:-2px") : ""}<span class="cp">${rows.length}${unit}</span><span class="cp g">좋아요 ${rows.length - e - w}</span><span class="cp${w ? " y" : ""}">살펴볼 것 ${w}</span><span class="cp${e ? " r" : ""}">오류 ${e}</span><span class="muted hint" style="margin-left:auto">${kb("↑", "↓")} ${kb("Enter")} 고치기 ${kb("Delete")} 빼기</span></div>
-<div class="clist" style="position:relative">${o.mk ? mk(3, "left:-14px;top:2px") : ""}${rows.map((r, k) => (k === o.edit ? chkOpen(r.open) : chkCard({ ...r, no: k + 1, sel: k === o.sel }))).join("")}</div>
+${o.mk ? `<div style="position:relative;height:0">${mk(3, "left:-34px;top:12px")}</div>` : ""}<div class="clist" style="position:relative">${rows.map((r, k) => (k === o.edit ? chkOpen(r.open) : chkCard({ ...r, no: k + 1, sel: k === o.sel }))).join("")}</div>
 <div class="pft${o.staff && !e && o.edit == null ? " wrap" : ""}" style="position:relative">${o.mk ? mk(4, "left:-12px;top:-10px") : ""}${msg}<span class="rw c pfb" style="gap:8px">${btn("적는 곳으로", "s", { kb: ["Esc"] })}${btn(o.staff ? `${rows.length}명 승인 요청` : `${rows.length}${unit} 추가`, "p", { kb: ["Ctrl", "Enter"], off, fo: !off })}</span></div></aside>`; };
 const prow = (r, o = {}) => ({ name: r[0], meta: `${r[1] || "분류 없음"} · ${r[2]}점 · <span class="bcd">${r[3]}</span>`, st: r[4], msg: r[5], ...o });
 const pOpen = (r, k) => ({ no: k + 1, title: `${k + 1}번째 상품 고치기`, fields: `<div class="frow">${fld("상품 이름", r[0])}</div><div class="frow">${fld("분류", r[1], { trail: i("down", 18, "lead"), w: 1.4 })}${fld("점수", r[2])}</div><div class="frow">${fld("바코드", r[3], { err: "‘참치캔 150g’이 쓰는 바코드예요.", fo: 1, trail: i("scan", 18, "lead") })}<div class="f addf"><label>&nbsp;</label>${btn("바코드 만들기", "s", { icon: "bars" })}</div></div>` });
@@ -465,7 +465,7 @@ function index() {
 const CSS = `
 .k4 .ptool{display:flex;gap:12px;align-items:center}.k4 .ptool>.f{flex:1}.k4 .ptool>span>.f{width:200px}.k4 .ptool .cact{margin-left:8px}
 .k4 .b.y{background:var(--warnbg);color:var(--warn)}
-.k4 .b.at{background:var(--carrotbg);color:var(--carrotink)}.k4 .b.at .ic{color:var(--carrot)}.k4 .b.at.on{background:var(--carrot);color:var(--ink)}.k4 .b.at.on .ic{color:var(--ink)}
+.k4 .b.at{background:var(--carrot);color:var(--ink)}.k4 .b.at .ic{color:var(--ink)}.k4 .b.at.on{background:var(--carrotink);color:var(--on)}.k4 .b.at.on .ic{color:var(--on)}
 .k4 .tg.at{background:var(--carrot);color:var(--ink)}
 .k4 .bcd{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .k4 .irules{display:flex;flex-direction:column;gap:10px}.k4 .irules>div{padding:13px 16px;border-radius:12px;background:var(--fill)}.k4 .irules b{display:block;font-weight:700}.k4 .irules small{display:block;color:var(--mut);font-size:13px;margin-top:2px}

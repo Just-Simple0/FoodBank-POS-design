@@ -301,7 +301,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{margin:0;bac
 
 .k4 .ptool{display:flex;gap:12px;align-items:center}.k4 .ptool>.f{flex:1}.k4 .ptool>span>.f{width:200px}.k4 .ptool .cact{margin-left:8px}
 .k4 .b.y{background:var(--warnbg);color:var(--warn)}
-.k4 .b.at{background:var(--carrotbg);color:var(--carrotink)}.k4 .b.at .ic{color:var(--carrot)}.k4 .b.at.on{background:var(--carrot);color:var(--ink)}.k4 .b.at.on .ic{color:var(--ink)}
+.k4 .b.at{background:var(--carrot);color:var(--ink)}.k4 .b.at .ic{color:var(--ink)}.k4 .b.at.on{background:var(--carrotink);color:var(--on)}.k4 .b.at.on .ic{color:var(--on)}
 .k4 .tg.at{background:var(--carrot);color:var(--ink)}
 .k4 .bcd{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .k4 .irules{display:flex;flex-direction:column;gap:10px}.k4 .irules>div{padding:13px 16px;border-radius:12px;background:var(--fill)}.k4 .irules b{display:block;font-weight:700}.k4 .irules small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
