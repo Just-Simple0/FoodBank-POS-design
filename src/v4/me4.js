@@ -85,7 +85,7 @@ const card = (title, desc, inner, o = {}) => `<section class="mcard${o.cls ? " "
 const acct = (o = {}) => card("계정", "", `<dl class="mdl"><dt>이름</dt><dd><b>${o.name || "박지원"}</b></dd><dt>Tailscale 계정</dt><dd>${o.ts || '<span translate="no">park.jiwon@example.com</span>'}</dd><dt>역할</dt><dd>${o.role || "책임자"}</dd><dt>지금 기기</dt><dd>${o.dev || '<span translate="no">사무실-노트북</span>'}</dd>${o.lock ? `<dt>잠금</dt><dd>${o.lock}</dd>` : ""}</dl>`, { mk: o.mk });
 const pc = (o = {}) => card("이 PC", "이 PC에서만 바뀌어요. 다른 PC는 그대로예요.", `<div class="mrow2">${sw(o.off ? false : true, "막혔을 때 알림음")}${btn("들어 보기", "s", { sm: 1, icon: "vol" })}</div><small class="rhint">창구에서 잘못된 바코드 · 처음 보는 바코드 · 한도 넘음 · 이번 달 이미 받은 고객일 때 울려요.</small><div class="mrow2 mfs" style="position:relative">${o.mkFs ? mk(o.mkFs, "left:-34px;top:2px") : ""}<span class="mfl">글자 크기 <small class="muted">크게는 모든 화면을 12.5% 키워요</small></span>${K4.seg(["보통", "크게"], o.big ? 1 : 0)}</div>`, { mk: o.mk });
 const dots = "••••••";
-const pin = (o = {}) => card("PIN", "메인 PC에서 나를 고른 뒤 넣는 숫자 6자리예요. 다른 사람이 알게 됐으면 바꾸세요.", `<div class="mpin">${fld("지금 PIN", o.cur ?? "", { ph: "숫자 6자리", err: o.errCur, fo: o.foCur })}<div class="frow">${fld("새 PIN", o.n1 ?? "", { ph: "숫자 6자리", err: o.err1, fo: o.fo1 })}${fld("새 PIN 한 번 더", o.n2 ?? "", { ph: "숫자 6자리", err: o.err2, fo: o.fo2 })}</div><div class="mpf"><small class="rhint">같은 숫자만 쓰거나 123456처럼 이어지는 숫자는 쓸 수 없어요.</small>${btn("PIN 바꾸기", o.ready ? "p" : "s", { kb: ["Enter"], busy: o.busy })}</div></div>`, { mk: o.mk });
+const pin = (o = {}) => card("PIN", "메인 PC에서 나를 고른 뒤 넣는 숫자 6자리예요. 다른 사람이 알게 됐으면 바꾸세요.", `<div class="mpin">${fld("지금 PIN", o.cur ?? "", { ph: "숫자 6자리", err: o.errCur, fo: o.foCur })}<div class="frow">${fld("새 PIN", o.n1 ?? "", { ph: "숫자 6자리", err: o.err1, fo: o.fo1 })}${fld("새 PIN 한 번 더", o.n2 ?? "", { ph: "숫자 6자리", err: o.err2, fo: o.fo2 })}</div><div class="mpf"><small class="rhint">같은 숫자, 123456처럼 이어지는 숫자는 쓸 수 없어요.</small>${btn("PIN 바꾸기", o.ready ? "p" : "s", { kb: ["Enter"], busy: o.busy })}</div></div>`, { mk: o.mk });
 /* 기기: 이름, 운영체제, 상태, 마지막 접속, 처음 접속 */
 const DEV_MGR = [
   ["사무실-노트북", "Windows 11", ["지금 쓰는 기기", "g"], "지금", "2026. 9. 3."],
@@ -112,7 +112,7 @@ const SCR = {};
 SCR["ME-01"] = {
   name: "내 요청", path: "/me/requests", who: "담당자", enter: "옆 줄 맨 아래 내 이름(아바타)을 누를 때. 담당자는 이 탭부터 열려요",
   html: () => shell(`${reqNote(1)}<div class="tfw" style="position:relative">${mk(2, "left:-12px;top:-10px")}${reqTable(REQ, { sel: 0 })}</div>`, { staff: 1, tab: 0, mkTab: 3 }),
-  extra: () => alt("보낸 요청이 없을 때", shell(`${reqNote()}${stateCard(empty("보낸 승인 요청이 없어요", "고객 추가 · 고치기, 제공 내역 고치기처럼 승인이 필요한 일을 하면 여기에 쌓여요."))}`, { staff: 1, tab: 0 }))
+  extra: () => alt("보낸 요청이 없을 때", shell(`${reqNote()}${stateCard(empty("보낸 승인 요청이 없어요", "고객 추가 · 고치기, 제공 내역 고치기처럼 <br>승인이 필요한 일을 하면 여기에 쌓여요."))}`, { staff: 1, tab: 0 }))
     + alt("불러오지 못했을 때", shell(`${reqNote()}${stateCard(errBox("승인 요청을 불러오지 못했어요", "메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.", btn("다시 불러오기", "s", { icon: "refresh", fo: 1 })))}`, { staff: 1, tab: 0 })),
   items: [
     ["안내", "결과가 어디에 나오는지, 대기 중이면 취소할 수 있다는 것, 최근 100건까지라는 것을 한 줄로."],
@@ -153,9 +153,9 @@ SCR["ME-02"] = {
 SCR["ME-03"] = {
   name: "요청 취소 확인", path: "/me/requests", who: "담당자", enter: "대기 중인 요청에서 ‘요청 취소’를 누르거나 Delete",
   html: () => shell(`${reqNote()}${split(`<div class="ccol2"><div class="tfw">${reqNarrow({ sel: 0 })}</div></div>`, reqPanel({ r: REQ[0], body: bodySplit() }))}`, { staff: 1, tab: 0,
-    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("고객 수정(한여름) 요청을 취소할까요?", "<p>취소한 요청은 책임자의 승인 대기 목록에서 빠지고 반영되지 않아요. 같이 고친 비고는 이미 저장돼 있어서 그대로예요.</p>", btn("닫기", "s", { fo: 1, kb: ["Esc"] }) + btn("요청 취소", "dd"), { d: 1, w: 480 })}</div>` }),
+    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("고객 수정(한여름) 요청을 취소할까요?", "<p>취소한 요청은 책임자의 승인 대기 목록에서 빠지고 반영되지 않아요. <br>같이 고친 비고는 이미 저장돼 있어서 그대로예요.</p>", btn("닫기", "s", { fo: 1, kb: ["Esc"] }) + btn("요청 취소", "dd"), { d: 1, w: 480 })}</div>` }),
   extra: () => alt("함께 보낸 고객 등록 중 한 명을 취소할 때(#38)", shell(`${reqNote()}${split(`<div class="ccol2"><div class="tfw">${reqNarrow({ sel: 3 })}</div></div>`, reqPanel({ r: REQ[3], body: bodyGroup }))}`, { staff: 1, tab: 0,
-    overlay: dialog("고객 등록(정하린) 요청을 취소할까요?", "<p>취소한 요청은 책임자의 승인 대기 목록에서 빠지고 반영되지 않아요. 함께 보낸 문가을 · 백시온 요청은 그대로예요.</p>", btn("닫기", "s", { fo: 1, kb: ["Esc"] }) + btn("요청 취소", "dd"), { d: 1, w: 480 }) }))
+    overlay: dialog("고객 등록(정하린) 요청을 취소할까요?", "<p>취소한 요청은 책임자의 승인 대기 목록에서 빠지고 반영되지 않아요. <br>함께 보낸 문가을 · 백시온 요청은 그대로예요.</p>", btn("닫기", "s", { fo: 1, kb: ["Esc"] }) + btn("요청 취소", "dd"), { d: 1, w: 480 }) }))
     + alt("취소한 뒤", shell(`${reqNote()}<div class="tfw">${reqTable([{ ...REQ[0], st: "c", by: "내가 취소 · 12. 18. 16:12" }, ...REQ.slice(1)], { sel: 0, count: "최근 100건까지 · 11건 중 대기 4건" })}</div>`, { staff: 1, tab: 0, toast: toast("요청을 취소했어요.") }))
     + alt("그사이 책임자가 처리했을 때", shell(`${reqNote()}<div class="tfw">${reqTable([{ ...REQ[0], st: "a", by: "박지원 · 12. 18. 16:11" }, ...REQ.slice(1)], { sel: 0, count: "최근 100건까지 · 11건 중 대기 4건" })}</div>`, { staff: 1, tab: 0, toast: toast("책임자가 이미 처리한 요청이에요. 목록에서 결과를 확인하세요.", "r") })),
   items: [

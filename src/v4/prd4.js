@@ -51,15 +51,15 @@ const NOBC = [["반찬 세트", "신선", 3, "", "2025. 4. 2."], ["떡 소분 50
 const DUP = ITEMS.filter((p) => p[3] === B("880000000212"));
 const MADE = [["떡국떡 1kg", B("284031746205")], ["두부 300g 낱개", B("236116900573")], ["김치 소분 500g", B("210173134668")], ["반찬 세트", B("233347511777")], ["깍두기 소분", B("216285526849")], ["어묵 소분", B("203769143481")], ["콩나물 소분", B("295977352314")], ["시금치 한 단", B("244342899308")], ["두부 반 모", B("287713569662")], ["잡곡 1kg 소분", B("272527787418")], ["참기름 소분", B("254995004736")], ["고춧가루 소분", B("296893051581")]];
 const cat = (n) => (n ? `<span class="ct" style="--c:${CAT[n] || "var(--cat-none)"}">${n}</span>` : '<span class="muted">없음</span>');
-const bc = (v, dup) => (v ? `<span class="bcd">${v}</span>${dup ? " " + tag("겹침", "y") : v[0] === "2" ? " " + tag("가게용") : ""}` : '<span class="muted">없음</span>');
+const bc = (v, dup) => (v ? `<span class="bcd">${v}</span>${dup ? " " + tag("겹침", "at") : v[0] === "2" ? " " + tag("가게용") : ""}` : tag("바코드 없음", "at"));
 const isDup = (p) => p[3] && ITEMS.filter((x) => x[3] === p[3]).length > 1;
 const PH = "상품 검색하기";
 const fill = (html) => `<div class="tfill">${html.replace('<div class="tw"><table', '<div class="tw"><div class="tsc"><table').replace("</table>", "</table></div>")}</div>`;
 const listFoot = (o = {}) => `<span class="muted hint">${kb("↑", "↓")} 옮기기 · ${kb("Enter")} 열기 · ${kb("/")} 찾기</span><span class="rw c" style="gap:14px"><span class="muted">${o.count || "모두 236개 중 1–50 · 한 쪽에 50개"}</span>${pager(1, o.pages || 5)}</span>`;
 const acts = (o = {}) => `<span class="cact" style="position:relative">${o.mkActs ? mk(o.mkActs, "left:-30px;top:-4px") : ""}${btn("바코드 인쇄", "s", { icon: "print" })}${btn("엑셀 올리기", "s", { icon: "dl" }).replace('class="ic ', 'class="ic up4 ')}${btn("내보내기", "s", { icon: "dl" })}${btn("상품 추가", "p", { icon: "plus" })}</span>`;
-const dupBtn = (on) => btn("바코드 겹침 2", on ? "y" : "s", { icon: "alert" });
+const dupBtn = (on) => btn("바코드 겹침 2", on ? "at on" : "at", { icon: "alert" });
 /* 찾기 줄: 찾기 칸 + 분류 필터 + 바코드 겹침 + 오른쪽 끝 단추 */
-const toolbar = (o = {}) => `<div class="ptool" style="position:relative">${o.mk ? mk(o.mk, "left:-12px;top:-10px") : ""}${fld("", o.val || "", { lead: "search", fo: o.fo !== false, ph: PH, trail: o.val ? ib("x", "지우기") : "" })}<span style="position:relative">${o.mkCat ? mk(o.mkCat, "left:-12px;top:-12px") : ""}${fld("", o.catVal || "모든 분류", { trail: i("down", 18, "lead"), w: 0 })}</span>${o.noDup ? "" : `<span style="position:relative">${o.mkDup ? mk(o.mkDup, "left:-12px;top:-12px") : ""}${dupBtn(o.dupOn)}</span>`}${o.noBc ? `<span style="position:relative">${o.mkNoBc ? mk(o.mkNoBc, "left:-12px;top:-12px") : ""}${btn("바코드 없음 3", o.noBcOn ? "y" : "s", { icon: "bars" })}</span>` : ""}${o.narrow ? "" : acts(o)}</div>`;
+const toolbar = (o = {}) => `<div class="ptool" style="position:relative">${o.mk ? mk(o.mk, "left:-12px;top:-10px") : ""}${fld("", o.val || "", { lead: "search", fo: o.fo !== false, ph: PH, trail: o.val ? ib("x", "지우기") : "" })}<span style="position:relative">${o.mkCat ? mk(o.mkCat, "left:-12px;top:-12px") : ""}${fld("", o.catVal || "모든 분류", { trail: i("down", 18, "lead"), w: 0 })}</span>${o.noDup ? "" : `<span style="position:relative">${o.mkDup ? mk(o.mkDup, "left:-12px;top:-12px") : ""}${dupBtn(o.dupOn)}</span>`}${o.noBc ? `<span style="position:relative">${o.mkNoBc ? mk(o.mkNoBc, "left:-12px;top:-12px") : ""}${btn("바코드 없음 3", o.noBcOn ? "at on" : "at", { icon: "alert" })}</span>` : ""}${o.narrow ? "" : acts(o)}</div>`;
 const fullTable = (rows, o = {}) => fill(table(["상품 이름", "분류", ["점수", { num: 1 }], "바코드", ["등록일", { sort: "down" }]],
   rows.map((p, n) => tr([`<b class="cnm">${p[0]}</b>`, cat(p[1]), [`${p[2]}점`, "num"], bc(p[3], isDup(p)), `<span class="muted">${p[4]}</span>`], n < (o.newN || 0) ? "chg4" : n === (o.sel ?? 0) ? "hov" : "")),
   listFoot(o)));
@@ -91,13 +91,13 @@ const split = (left, right) => `<div class="csplit">${left}${right}</div>`;
 const leftList = (o = {}) => `<div class="ccol2">${toolbar({ fo: false, narrow: 1, val: o.val, dupOn: o.dupOn, catVal: o.catVal, noDup: o.noDup, noBc: o.noBc, noBcOn: o.noBcOn })}<div class="tfw" style="position:relative">${o.mk ? mk(o.mk, "left:-12px;top:-10px") : ""}${narrowTable(o.rows || ITEMS, o)}</div></div>`;
 const discardBar = `<div class="cbar"><b>${i("alert", 20)}고친 내용을 버릴까요?</b><ul><li>점수를 고쳤어요. 저장하지 않으면 사라져요.</li></ul><div class="cbr">${btn("버리고 닫기", "d")}${btn("계속 고치기", "p", { kb: ["Esc"], fo: 1 })}</div></div>`;
 const bcBar = `<div class="cbar"><b>${i("alert", 20)}이 바코드는 ‘참치캔 150g’ 상품이 쓰고 있어요</b><ul><li>참치캔 150g · 통조림 · 1.5점 · 등록 2026. 12. 11.</li><li>같은 상품이면 그 상품을 고쳐 주세요. 바코드를 잘못 적었으면 고친 뒤 다시 저장하세요.</li></ul><div class="cbr">${btn("바코드 고치기", "s")}${btn("그 상품 열기", "p", { fo: 1, kb: ["Enter"] })}</div></div>`;
-const dupNote = note("이 바코드를 쓰는 상품이 또 있어요(옛 데이터). 바코드를 찍으면 어느 상품이 담길지 알 수 없으니, 하나만 남기고 정리해 주세요.", "y", "alert");
+const dupNote = note("이 바코드를 쓰는 상품이 또 있어요(옛 데이터). <br>바코드를 찍으면 어느 상품이 담길지 알 수 없으니, 하나만 남기고 정리해 주세요.", "y", "alert");
 
 const SCR = {};
 SCR["PRD-01"] = {
   name: "상품 목록", path: "/products", who: "담당자·책임자", enter: "옆 줄 ‘상품’을 누를 때",
   html: () => shell(`${toolbar({ mk: 1, mkCat: 2, mkDup: 3, mkActs: 4 })}<div class="tfw" style="position:relative">${mk(5, "left:-12px;top:-10px")}${fullTable(ITEMS)}</div>`, { mkTab: 6 }),
-  extra: () => alt("찾는 상품이 없을 때", shell(`${toolbar({ val: "새우깡" })}${stateCard(empty("‘새우깡’으로 찾은 상품이 없어요", "다른 낱말로 찾거나 필터를 해제해 보세요. 바코드를 찍었다면 아직 없는 상품이에요.", btn("상품 추가", "s", { sm: 1, icon: "plus" })))}`))
+  extra: () => alt("찾는 상품이 없을 때", shell(`${toolbar({ val: "새우깡" })}${stateCard(empty("‘새우깡’으로 찾은 상품이 없어요", "다른 낱말로 찾거나 필터를 해제해 보세요. <br>바코드를 찍었다면 아직 없는 상품이에요.", btn("상품 추가", "s", { sm: 1, icon: "plus" })))}`))
     + alt("분류 필터에 맞는 상품이 없을 때", shell(`${toolbar({ fo: false, catVal: "분류 없음", noDup: 1 })}${stateCard(empty("필터에 맞는 상품이 없어요", "분류 필터를 ‘모든 분류’로 돌리면 다시 보여요.", btn("필터 해제", "s", { sm: 1, fo: 1 })))}`))
     + alt("처음, 상품이 하나도 없을 때(바코드 겹침 단추도 없어요)", shell(`${toolbar({ fo: false, noDup: 1 })}${stateCard(empty("아직 상품이 없어요", "엑셀로 목록을 올리거나 한 개씩 추가해요.", `<span class="rw c" style="gap:8px;justify-content:center">${btn("엑셀 올리기", "s", { sm: 1 })}${btn("상품 추가", "p", { sm: 1, icon: "plus" })}</span>`))}`))
     + alt("목록을 불러오지 못했을 때", shell(`${toolbar({ fo: false, noDup: 1 })}${stateCard(errBox("상품 목록을 불러오지 못했어요", "메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.", btn("다시 불러오기", "s", { icon: "refresh", fo: 1 })))}`))
@@ -107,7 +107,7 @@ SCR["PRD-01"] = {
     ["분류 필터", "‘모든 분류’ · ‘분류 없음’ · 분류들. 고르면 바로 걸러요. 걸러서 아무것도 없으면 ‘필터 해제’."],
     ["바코드 겹침", "바코드가 같은 상품이 있을 때만 보여요(옛 데이터). 누르면 겹친 것만 보는 화면(PRD-02)."],
     ["오른쪽 끝 단추", "바코드 인쇄(PRD-11) · 엑셀 올리기(PRD-07) · 내보내기 · 상품 추가(PRD-05). 내보내기는 지금 찾은 조건 그대로 ‘상품_2026-12-20.xlsx’(칸: 상품명·분류·점수·바코드, 바코드가 1.23E+12로 바뀌지 않게 글자 칸)."],
-    ["상품 표", "상품 이름 · 분류(색 꼬리표, 없으면 흐린 ‘없음’) · 점수 · 바코드(겹치면 노란 ‘겹침’, 앱에서 만든 2로 시작하는 번호면 회색 ‘가게용’) · 등록일. 다섯 칸 모두 정렬, 처음엔 등록 최신순. 한 쪽 50개, 화면 아래까지 채우고 안에서 넘겨요. ↑↓로 줄을 옮기고 Enter(또는 이름을 누름)로 오른쪽 판(PRD-03)."],
+    ["상품 표", "상품 이름 · 분류(색 꼬리표, 없으면 흐린 ‘없음’) · 점수 · 바코드(겹치면 주황 ‘겹침’, 옛 데이터라 비었으면 주황 ‘바코드 없음’, 앱에서 만든 2로 시작하는 번호면 회색 ‘가게용’) · 등록일. 다섯 칸 모두 정렬, 처음엔 등록 최신순. 한 쪽 50개, 화면 아래까지 채우고 안에서 넘겨요. ↑↓로 줄을 옮기고 Enter(또는 이름을 누름)로 오른쪽 판(PRD-03)."],
     ["탭", "상품 · 분류 정책(PRD-09). 제목도 탭 이름으로 바뀌어요."],
   ],
   states: [
@@ -121,7 +121,7 @@ SCR["PRD-02"] = {
   name: "바코드 겹침만 보기", path: "/products?dup=1", who: "담당자·책임자", enter: "PRD-01에서 ‘바코드 겹침 2’를 누를 때",
   html: () => shell(`${toolbar({ fo: false, dupOn: 1, mkDup: 1 })}<div style="position:relative">${mk(2, "left:-12px;top:-10px")}${note("옛 데이터에서 바코드가 같은 상품들이에요. 바코드를 찍으면 어느 상품이 담길지 알 수 없으니, 같은 상품이면 하나를 지우고 다른 상품이면 바코드를 고쳐 주세요.", "y", "alert")}</div><div class="tfw" style="position:relative">${mk(3, "left:-12px;top:-10px")}${fill(table(["상품 이름", "분류", ["점수", { num: 1 }], ["바코드", { sort: "up" }], "등록일"], DUP.map((p, n) => tr([`<b class="cnm">${p[0]}</b>`, cat(p[1]), [`${p[2]}점`, "num"], bc(p[3], 1), `<span class="muted">${p[4]}</span>`], n === 0 ? "hov" : "")), `<span class="muted hint">${kb("↑", "↓")} 옮기기 · ${kb("Enter")} 열기</span><span class="muted">겹친 상품 2개 · 바코드 1개</span>`))}</div>`),
   items: [
-    ["바코드 겹침(켜짐)", "노란 단추로 켜진 것을 보여요. 다시 누르면 꺼지고 전체 목록으로."],
+    ["바코드 겹침(켜짐)", "진한 주황 단추로 켜진 것을 보여요. 다시 누르면 꺼지고 전체 목록으로."],
     ["안내", "왜 정리해야 하는지와 어떻게 정리하는지 한 줄로."],
     ["겹친 상품 표", "바코드순으로 같은 바코드끼리 붙어 있어요. 줄을 열어(PRD-04) 하나를 지우거나 바코드를 고쳐요. 다 정리하면 단추가 사라지고 전체 목록으로 돌아가요."],
   ],
@@ -138,7 +138,7 @@ SCR["PRD-03"] = {
   name: "상품 정보 보기·고치기", path: "/products/:id", who: "담당자·책임자", enter: "PRD-01에서 줄을 고르고 Enter, 또는 이름을 누를 때",
   html: () => shell(split(leftList({ mk: 1 }), panel({ mkPan: 2, mkForm: 3, mkFoot: 4, pts: "6", foPts: 1 }))),
   extra: () => alt("고친 채로 닫거나 다른 상품을 열 때: 판 아래가 노란 띠로 바뀌어요. 주 단추는 ‘계속 고치기’", shell(split(leftList({}), panel({ pts: "5.5", bar: `<div class="pbar">${discardBar}</div>` }))))
-    + alt("저장하려는데 그사이 다른 자리에서 이 상품을 고쳤을 때", shell(split(leftList({}), panel({ top: `${note("다른 자리에서 이 상품을 먼저 고쳤어요. 새 정보를 불러온 뒤 다시 고쳐 주세요. 지금 적은 내용은 사라져요.", "y", "alert")}${btn("새 정보 불러오기", "s", { sm: 1, icon: "refresh", fo: 1 })}` }))))
+    + alt("저장하려는데 그사이 다른 자리에서 이 상품을 고쳤을 때", shell(split(leftList({}), panel({ top: `${note("다른 자리에서 이 상품을 먼저 고쳤어요. 새 정보를 불러온 뒤 다시 고쳐 주세요. <br>지금 적은 내용은 사라져요.", "y", "alert")}${btn("새 정보 불러오기", "s", { sm: 1, icon: "refresh", fo: 1 })}` }))))
     + alt("칸 오류: 저장을 누르면 첫 틀린 칸으로 커서가 가요", shell(split(leftList({}), panel({ pts: "1.3", errPts: "0.5점 단위로 적어 주세요.", foPts: 1, bc: "880000000101", errBc: "바코드는 13자리 숫자예요." }))))
     + alt("담당자일 때: 칸은 같고 바로 저장돼요. 지우기만 ‘삭제 요청’", shell(split(leftList({}), panel({ staff: 1 })), { staff: 1 })),
   items: [
@@ -193,11 +193,11 @@ SCR["PRD-05"] = {
 SCR["PRD-06"] = {
   name: "상품 지우기 확인", path: "/products/:id", who: "책임자(담당자는 삭제 요청)", enter: "PRD-03에서 ‘상품 지우기’를 누를 때",
   html: () => shell(split(leftList({}), panel({})), {
-    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("쌀 10kg 상품을 지울까요?", "<p>상품만 지워지고 이미 남은 제공 기록은 그대로예요. 지운 상품은 되돌릴 수 없어요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("상품 지우기", "dd"), { d: 1 })}</div>` }),
+    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("쌀 10kg 상품을 지울까요?", "<p>상품만 지워지고 이미 남은 제공 기록은 그대로예요. <br>지운 상품은 되돌릴 수 없어요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("상품 지우기", "dd"), { d: 1 })}</div>` }),
   extra: () => alt("담당자일 때", shell(split(leftList({}), panel({ staff: 1 })), { staff: 1,
-    overlay: dialog("쌀 10kg 상품 삭제를 요청할까요?", "<p>책임자가 승인하면 지워져요. 이미 남은 제공 기록은 그대로예요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd"), { d: 1 }) }))
+    overlay: dialog("쌀 10kg 상품 삭제를 요청할까요?", "<p>책임자가 승인하면 지워져요. <br>이미 남은 제공 기록은 그대로예요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd"), { d: 1 }) }))
     + alt("담당자가 같은 상품을 다시 요청할 때: 이미 기다리는 요청이 있으면 창 안에서 알려요", shell(split(leftList({}), panel({ staff: 1 })), { staff: 1,
-      overlay: dialog("쌀 10kg 상품 삭제를 요청할까요?", `<p>책임자가 승인하면 지워져요. 이미 남은 제공 기록은 그대로예요.</p>${note("이 상품을 지우는 승인 요청이 이미 기다리고 있어요.", "y", "alert")}`, btn("닫기", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd", { off: 1 }), { d: 1 }) })),
+      overlay: dialog("쌀 10kg 상품 삭제를 요청할까요?", `<p>책임자가 승인하면 지워져요. <br>이미 남은 제공 기록은 그대로예요.</p>${note("이 상품을 지우는 승인 요청이 이미 기다리고 있어요.", "y", "alert")}`, btn("닫기", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd", { off: 1 }), { d: 1 }) })),
   items: [
     ["지우기 창", "되돌릴 수 없는 일이라 가운데 창으로 물어요. 처음 커서는 ‘취소’, Esc로 닫혀요. 무엇이 지워지고 무엇이 남는지(제공 기록) 한 문장으로."],
   ],
@@ -377,13 +377,13 @@ const STACK = ["콩나물 소분 300g", "깍두기 소분 500g", "참치캔 150g
 const NEW = [
   ["콩나물 소분 300g", "신선", "1", B("217540203316"), ""],
   ["깍두기 소분 500g", "신선", "2", B("229018475520"), ""],
-  ["참치캔 150g", "통조림", "1.5", B("880000001830"), "w", "이름이 같은 상품이 이미 있어요(바코드 끝 3146). 다른 상품이면 그대로 둬요."],
+  ["참치캔 150g", "통조림", "1.5", B("880000001830"), "w", "이름이 같은 상품이 이미 있어요(바코드 끝 3146). <br>다른 상품이면 그대로 둬요."],
   ["밀가루 1kg", "곡물", "2", B("880000000314"), "e", "‘참치캔 150g’이 쓰는 바코드예요. 다시 찍거나 바코드 만들기를 눌러 주세요."],
   ["현미 1kg", "곡물", "3", B("221934507718"), ""],
 ];
 const FIXED = NEW.map((r, k) => (k === 3 ? [r[0], r[1], r[2], B("880000001939"), ""] : r));
 const okIco = `<span class="cok" title="좋아요">${i("check", 16)}</span>`;
-const stLine = (st, msg) => (st === "e" ? `<span class="er4">${i("alert", 14)}${msg}</span>` : st === "w" ? `<span class="wn4">${i("alert", 14)}${msg}</span>` : "");
+const stLine = (st, msg) => (st === "e" ? `<span class="er4">${i("alert", 14)}<span>${msg}</span></span>` : st === "w" ? `<span class="wn4">${i("alert", 14)}<span>${msg}</span></span>` : "");
 /* 점검: 입력 판과 같은 크기 안에서. 줄은 짧게, 고치기는 그 줄이 그 자리에서 펼쳐져요 */
 const chkCard = ({ no, name, meta, st, msg, sel }) => `<div class="crow${st ? " " + st : ""}${sel ? " kf" : ""}"><span class="cno">${no}</span><div class="cbd"><div class="cl1"><b>${name}</b><small>${meta}</small></div>${st ? stLine(st, msg) : ""}</div>${st ? "" : okIco}<span class="ca2">${ib("edit", "고치기")}${ib("x", "빼기")}</span></div>`;
 const chkOpen = ({ no, title, fields, done }) => `<div class="crow open"><div class="ceh"><span class="cno">${no}</span><b>${title}</b></div><div class="cef">${fields}</div><div class="cer">${btn("취소", "s", { sm: 1, kb: ["Esc"] })}${btn(done || "고치기 끝", "p", { sm: 1, kb: ["Ctrl", "Enter"] })}</div></div>`;
@@ -393,7 +393,7 @@ const chkPanel = (o) => { const rows = o.rows, e = rows.filter((r) => r.st === "
   return `<aside class="cpan">${o.mk ? mk(1, "left:-12px;top:-10px") : ""}<div class="cph"><div><h3>${o.title}</h3><p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p></div>${ib("x", "닫기")}</div>
 <div class="csum" style="position:relative">${o.mk ? mk(2, "left:-34px;top:-2px") : ""}<span class="cp">${rows.length}${unit}</span><span class="cp g">좋아요 ${rows.length - e - w}</span><span class="cp${w ? " y" : ""}">살펴볼 것 ${w}</span><span class="cp${e ? " r" : ""}">오류 ${e}</span><span class="muted hint" style="margin-left:auto">${kb("↑", "↓")} ${kb("Enter")} 고치기 ${kb("Delete")} 빼기</span></div>
 <div class="clist" style="position:relative">${o.mk ? mk(3, "left:-14px;top:2px") : ""}${rows.map((r, k) => (k === o.edit ? chkOpen(r.open) : chkCard({ ...r, no: k + 1, sel: k === o.sel }))).join("")}</div>
-<div class="pft" style="position:relative">${o.mk ? mk(4, "left:-12px;top:-10px") : ""}${msg}<span class="rw c" style="gap:8px">${btn("적는 곳으로", "s", { kb: ["Esc"] })}${btn(o.staff ? `${rows.length}명 승인 요청` : `${rows.length}${unit} 추가`, "p", { kb: ["Ctrl", "Enter"], off, fo: !off })}</span></div></aside>`; };
+<div class="pft${o.staff && !e && o.edit == null ? " wrap" : ""}" style="position:relative">${o.mk ? mk(4, "left:-12px;top:-10px") : ""}${msg}<span class="rw c pfb" style="gap:8px">${btn("적는 곳으로", "s", { kb: ["Esc"] })}${btn(o.staff ? `${rows.length}명 승인 요청` : `${rows.length}${unit} 추가`, "p", { kb: ["Ctrl", "Enter"], off, fo: !off })}</span></div></aside>`; };
 const prow = (r, o = {}) => ({ name: r[0], meta: `${r[1] || "분류 없음"} · ${r[2]}점 · <span class="bcd">${r[3]}</span>`, st: r[4], msg: r[5], ...o });
 const pOpen = (r, k) => ({ no: k + 1, title: `${k + 1}번째 상품 고치기`, fields: `<div class="frow">${fld("상품 이름", r[0])}</div><div class="frow">${fld("분류", r[1], { trail: i("down", 18, "lead"), w: 1.4 })}${fld("점수", r[2])}</div><div class="frow">${fld("바코드", r[3], { err: "‘참치캔 150g’이 쓰는 바코드예요.", fo: 1, trail: i("scan", 18, "lead") })}<div class="f addf"><label>&nbsp;</label>${btn("바코드 만들기", "s", { icon: "bars" })}</div></div>` });
 const chkP = (rows, o = {}) => split(leftList({ sel: -1 }), chkPanel({ title: "추가할 상품 점검", rows: rows.map((r, k) => prow(r, k === o.edit ? { open: pOpen(r, k) } : {})), ...o }));
@@ -465,6 +465,8 @@ function index() {
 const CSS = `
 .k4 .ptool{display:flex;gap:12px;align-items:center}.k4 .ptool>.f{flex:1}.k4 .ptool>span>.f{width:200px}.k4 .ptool .cact{margin-left:8px}
 .k4 .b.y{background:var(--warnbg);color:var(--warn)}
+.k4 .b.at{background:var(--carrotbg);color:var(--carrotink)}.k4 .b.at .ic{color:var(--carrot)}.k4 .b.at.on{background:var(--carrot);color:var(--ink)}.k4 .b.at.on .ic{color:var(--ink)}
+.k4 .tg.at{background:var(--carrot);color:var(--ink)}
 .k4 .bcd{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .k4 .irules{display:flex;flex-direction:column;gap:10px}.k4 .irules>div{padding:13px 16px;border-radius:12px;background:var(--fill)}.k4 .irules b{display:block;font-weight:700}.k4 .irules small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .k4 .plim{display:inline-flex;align-items:center;gap:8px}.k4 .plim .in{width:84px;height:38px}
@@ -500,7 +502,8 @@ const CSS = `
 .k4 .crow.open{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px 14px;background:var(--surface);box-shadow:0 0 0 1.5px var(--pine),0 4px 14px var(--shadow)}
 .k4 .ceh{display:flex;align-items:center;gap:10px}.k4 .ceh b{color:var(--forest);font-weight:800}
 .k4 .cef{display:flex;flex-direction:column;gap:12px}.k4 .cer{display:flex;justify-content:flex-end;gap:8px}
-.k4 .cmsg{font-size:13.5px;color:var(--mut);max-width:240px;line-height:1.4}.k4 .cmsg.er{color:var(--red);font-weight:600}.k4 .cmsg.wn{color:var(--warn);font-weight:600}
+.k4 .cmsg{font-size:13.5px;color:var(--mut);max-width:240px;line-height:1.4}
+.k4 .pft .pfb{flex:none;flex-wrap:nowrap}.k4 .pft.wrap{flex-wrap:wrap;row-gap:12px}.k4 .pft.wrap .cmsg{flex-basis:100%;max-width:none}.k4 .pft.wrap .pfb{margin-left:auto}.k4 .cmsg.er{color:var(--red);font-weight:600}.k4 .cmsg.wn{color:var(--warn);font-weight:600}
 .k4 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:16px}
 `;
 return { SCR, ORDER, page, index, CSS, chkPanel };

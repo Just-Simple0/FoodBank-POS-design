@@ -72,7 +72,7 @@ const reqCard = (o = {}) => o.staff
   : `<section class="tdc${o.fo ? " fo" : ""}">${cardHead("승인 요청", "관리 탭으로", o.m)}<div class="tdbig"><b>11</b><span>건</span><span class="tdvs y">처리할 요청</span></div><p class="tdsub">오래 기다린 요청</p><ul class="tdrq">${reqLine("12. 17. 14:00", "고객 삭제", "r", "정다솜 · 유바다")}${reqLine("12. 17. 15:10", "제공 내역 삭제", "r", "이수아 · 한가람")}${reqLine("12. 17. 16:30", "생명사랑 취소", "r", "최도윤 · 오하늘")}</ul></section>`;
 /* 알림 카드: 책임자는 확인 안 한 알림과 지난밤 자동 백업, 담당자는 내 요청 승인 · 거부 소식(#47) */
 const backupLine = (fail) => fail
-  ? `<p class="tdbk bad">${i("alert", 16)}<span>지난밤 자동 백업이 실패했어요. 백업 폴더를 찾지 못했어요. 외장 디스크가 꽂혀 있는지 확인하세요.</span></p>`
+  ? `<p class="tdbk bad">${i("alert", 16)}<span>지난밤 자동 백업이 실패했어요. 백업 폴더를 찾지 못했어요. <br>외장 디스크가 꽂혀 있는지 확인하세요.</span></p>`
   : `<p class="tdbk">${i("check", 16)}<span>지난밤 자동 백업 됐어요 · 12. 18. 02:00 · 48 MB</span></p>`;
 const notiCard = (o = {}) => o.staff
   ? `<section class="tdc">${cardHead("알림", "내 요청으로", o.m)}<div class="tdbig sm"><b>2</b><span>건</span><span class="tdvs">확인 안 함</span></div><ul class="tdal"><li><span class="tg g">승인</span><span>고객 수정(노은별) 요청이 승인됐어요.</span><span class="muted">12. 17.</span></li><li><span class="tg r">거부</span><span>고객 엑셀 올리기 요청이 거부됐어요. 사유를 확인하세요.</span><span class="muted">12. 16.</span></li></ul></section>`
@@ -107,7 +107,7 @@ ${expCard()}<section class="tdc">${cardHead("알림", "알림 탭으로")}${sk("
 
 
 /* 오늘 설정 창 */
-const setDlg = (on = {}) => `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("오늘 설정", `<p>내 오늘 화면에 더 보일 카드를 골라요. 다른 직원의 화면은 그대로예요.</p><div class="tdset" style="position:relative">${mk(2, "left:-46px;top:12px")}<p class="tdsub">늘 보이는 카드</p><p class="tdfix">이용 고객 수 · 오늘 제공된 물품 · 승인 요청(담당자는 내 요청) · 최근 상품 내역 · 임박 기준일 · 알림</p></div><div class="tdset" style="position:relative">${mk(3, "left:-46px;top:12px")}<p class="tdsub">더 볼 카드</p>${[["month", "이번 달 방문", "이번 달 온 고객 수와 지원 고객 대비 방문률"], ["idle", "오래 안 온 지원 고객", "지원 중인데 3개월 넘게 오지 않은 고객 수와 이름"], ["life", "이번 분기 생명사랑", "이번 분기에 생명사랑을 받은 고객 수"]].map(([k, t, d], n) => `<div class="tdopt${n === 0 && on.fo ? " fo" : ""}"><div><b>${t}</b><small>${d}</small></div>${sw(!!on[k], "")}</div>`).join("")}</div><div class="tdset" style="position:relative">${mk(4, "left:-46px;top:12px")}<p class="tdsub">카드 자리</p><div class="tdord"><span>오늘 화면에서 카드 제목 왼쪽 손잡이를 끌어 옮겨요.</span>${btn("처음 자리로", "s", { sm: 1, icon: "undo" })}</div></div>`, btn("취소", "s", { kb: ["Esc"] }) + btn("저장", "p", { kb: ["Ctrl", "Enter"] }), { x: 1, w: 600 })}</div>`;
+const setDlg = (on = {}) => `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("오늘 설정", `<p>내 오늘 화면에 더 보일 카드를 골라요. 다른 직원의 화면은 그대로예요.</p><div class="tdset" style="position:relative">${mk(2, "left:-46px;top:12px")}<p class="tdsub">늘 보이는 카드</p><p class="tdfix">이용 고객 수 · 오늘 제공된 물품 · ${on.staff ? "내 요청" : "승인 요청"} · 최근 상품 내역 · 임박 기준일 · 알림</p></div><div class="tdset" style="position:relative">${mk(3, "left:-46px;top:12px")}<p class="tdsub">더 볼 카드</p>${[["month", "이번 달 방문", "이번 달 온 고객 수와 지원 고객 대비 방문률"], ["idle", "오래 안 온 지원 고객", "지원 중인데 3개월 넘게 오지 않은 고객 수와 이름"], ["life", "이번 분기 생명사랑", "이번 분기에 생명사랑을 받은 고객 수"]].map(([k, t, d], n) => `<div class="tdopt${n === 0 && on.fo ? " fo" : ""}"><div><b>${t}</b><small>${d}</small></div>${sw(!!on[k], "")}</div>`).join("")}</div><div class="tdset" style="position:relative">${mk(4, "left:-46px;top:12px")}<p class="tdsub">카드 자리</p><div class="tdord"><span>오늘 화면에서 카드 제목 왼쪽 손잡이를 끌어 옮겨요.</span>${btn("처음 자리로", "s", { sm: 1, icon: "undo" })}</div></div>`, btn("취소", "s", { kb: ["Esc"] }) + btn("저장", "p", { kb: ["Ctrl", "Enter"] }), { x: 1, w: 600 })}</div>`;
 
 /* 날짜 계산기(지금은 주석으로 숨김, #28). 살리면 임박 기준일 카드를 누를 때 열려요 */
 const hidden = `<div class="k4 tdhid">${i("info", 18)}<span><b>지금은 주석으로 숨겨 둔 화면이에요(#28).</b> 살리면 오늘 화면의 임박 기준일 카드가 눌리고, 누르면 이렇게 열려요.</span></div>`;
@@ -172,7 +172,7 @@ SCR["TD-03"] = {
   name: "빈 상태 · 불러오기", path: "/", who: "책임자 · 담당자", enter: "기록이 아직 없을 때, 숫자를 불러오는 중이거나 못 불러왔을 때",
   html: () => shell(emptyGrid()),
   extra: () => alt("불러오는 중: 카드 자리에 회색 깜빡임", shell(loadGrid()))
-    + alt("불러오지 못했을 때", shell(`<div class="tfill"><div class="tw scard">${errBox("오늘 숫자를 불러오지 못했어요", "메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.", btn("다시 불러오기", "s", { icon: "refresh", fo: 1 }))}</div></div>`)),
+    + alt("불러오지 못했을 때", shell(`<div class="tfill"><div class="tw scard">${errBox("오늘 기록을 불러오지 못했어요", "메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.", btn("다시 불러오기", "s", { icon: "refresh", fo: 1 }))}</div></div>`)),
   items: [
     ["빈 카드", "카드는 그대로 두고 숫자는 0, 대비는 ‘변동 없음’. 그래프 · 순위 · 최근 상품 자리에 무엇을 하면 채워지는지 한 줄."],
   ],
@@ -181,7 +181,7 @@ SCR["TD-03"] = {
     "많이 나간 품목: ‘기준일에 제공한 물품이 없어요. 제공을 등록하면 많이 나간 품목 3개가 보여요.’",
     "최근 상품: ‘최근 추가하거나 고친 상품이 없어요. 상품을 등록하면 최근 6개가 여기에 보여요.’",
     "불러오는 중: 카드 틀은 먼저 그리고 숫자 자리만 회색으로. 임박 기준일은 서버 없이 계산해서 바로 보여요.",
-    "못 불러옴: 다른 탭과 같은 빨간 상자 ‘오늘 숫자를 불러오지 못했어요’ + ‘다시 불러오기’.",
+    "못 불러옴: 다른 탭과 같은 빨간 상자 ‘오늘 기록을 불러오지 못했어요’ + ‘다시 불러오기’.",
   ],
   why: "처음 설치한 날에는 모든 카드가 비어 있어요. 빈 카드가 다음에 무엇을 하면 되는지 알려 주도록 했어요.",
   flow: "예전 앱: ‘표시할 방문 데이터가 없습니다’ 등 합쇼체. 지금 앱: 세 빈 문구, 회색 깜빡이는 자리, 위 상자 ‘대시보드 숫자를 불러오지 못했어요.’ + ‘다시 불러오기’. 실패는 4판 공통 빨간 상자로, 이름은 ‘오늘’로 맞췄어요.",
@@ -211,12 +211,13 @@ SCR["TD-04"] = {
 SCR["TD-05"] = {
   name: "오늘 설정", path: "/", who: "책임자 · 담당자", enter: "TD-01 머리 줄 오른쪽 ‘오늘 설정’",
   html: () => shell(grid({ hover: -1 }), { setFo: 1, overlay: setDlg({ fo: 1 }) }),
-  extra: () => alt("세 카드를 모두 켰을 때: 맨 아래 한 줄로(그래프는 낮게)", shell(grid({ hover: -1, x: ["month", "idle", "life"] })))
+  extra: () => alt("담당자가 열었을 때: 늘 보이는 카드에 ‘내 요청’", shell(grid({ hover: -1, staff: 1 }), { staff: 1, overlay: setDlg({ staff: 1 }) }))
+    + alt("세 카드를 모두 켰을 때: 맨 아래 한 줄로(그래프는 낮게)", shell(grid({ hover: -1, x: ["month", "idle", "life"] })))
     + alt("하나만 켰을 때(오래 안 온 지원 고객)", shell(grid({ hover: -1, x: ["idle"] })))
     + alt("담당자가 두 카드를 켰을 때: 그 담당자 화면에만", shell(grid({ hover: -1, staff: 1, x: ["month", "life"] }), { staff: 1, toast: K4.toast("오늘 설정을 저장했어요.") })),
   items: [
     ["오늘 설정 창", "직원 계정마다 저장돼요. 메인 PC를 여럿이 써도 PIN으로 들어온 사람의 설정으로 보여요. 다른 PC에서 들어와도 같아요."],
-    ["늘 보이는 카드", "끌 수 없는 여섯 카드 이름을 한 줄로."],
+    ["늘 보이는 카드", "끌 수 없는 여섯 카드 이름을 한 줄로. 요청 카드는 들어온 사람 역할대로 책임자는 ‘승인 요청’, 담당자는 ‘내 요청’ 하나만 적어요."],
     ["더 볼 카드", "이번 달 방문 · 오래 안 온 지원 고객 · 이번 분기 생명사랑. 처음엔 모두 꺼짐. 켜면 오늘 화면 맨 아래에 한 줄로 붙어요. ‘저장’(Ctrl+Enter) · ‘취소’(Esc)."],
     ["카드 자리", "끌어 옮기는 법 한 줄과 ‘처음 자리로’ 단추."],
   ],

@@ -171,7 +171,7 @@ SCR["PRV-04"] = {
 };
 SCR["PRV-05"] = {
   name: "기록한 뒤, 대기가 빈 화면", path: "/provision", who: "담당자·책임자", enter: "마지막 고객을 기록했거나, 그날 처음 창구를 열었을 때",
-  html: () => shell("제공", `<div class="prov4">${queue({ items: [], focusQ: 1, mk: null })}<section class="ccol"><div class="card" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center">${mk(2, "left:-12px;top:-10px")}${empty("지금 담을 고객이 없어요", "왼쪽에서 온 고객 이름을 찾아 대기에 넣으면, 그 고객에게 담을 수 있어요.")}</div></section>${aside([], { none: 1 })}</div>`, { toast: `<div style="position:relative">${toast("최다온님 제공을 기록했어요(12점).")}${mk(3, "left:-12px;top:-10px")}</div>` }).replace('<div class="qe">', `<div class="qe" style="position:relative">${mk(1, "left:-12px;top:-10px")}`),
+  html: () => shell("제공", `<div class="prov4">${queue({ items: [], focusQ: 1, mk: null })}<section class="ccol"><div class="card" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center">${mk(2, "left:-12px;top:-10px")}${empty("지금 담을 고객이 없어요", "왼쪽에서 온 고객 이름을 찾아 대기에 넣으면, <br>그 고객에게 담을 수 있어요.")}</div></section>${aside([], { none: 1 })}</div>`, { toast: `<div style="position:relative">${toast("최다온님 제공을 기록했어요(12점).")}${mk(3, "left:-12px;top:-10px")}</div>` }).replace('<div class="qe">', `<div class="qe" style="position:relative">${mk(1, "left:-12px;top:-10px")}`),
   items: [
     ["빈 대기", "대기가 비면 선으로 그린 선물 상자와 할 일 한 줄. 커서는 고객 찾기 칸에 가 있어요."],
     ["빈 담기 판", "고객이 없을 땐 상품 칸을 숨기고 할 일만 적어요."],

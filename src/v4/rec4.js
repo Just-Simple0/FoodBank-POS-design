@@ -169,7 +169,7 @@ SCR["REC-01"] = {
     + alt("기간 칸을 누를 때: 두 달 달력. 왼쪽은 기간 바로 고르기와 같아요", shell(`${nums()}${toolProv({ a: "2026. 12. 12.", b: "2026. 12. 18.", quick: 2, calPop })}<div class="tfw">${provTable(PROV, { count: "12. 12.–12. 18. 238건 중 1–20", pages: 12 })}</div>`))
     + alt("찾은 내역이 없을 때(엑셀 단추는 흐리게)", shell(`${nums()}${toolProv({ val: "박하늘", xOff: 1 })}${stateCard(empty("‘박하늘’로 찾은 제공 내역이 없어요", "검색어를 바꾸거나 기간을 다시 골라 보세요.", btn("검색어 지우기", "s", { sm: 1, fo: 1 })))}`))
     + alt("고른 기간에 제공이 없을 때(문 닫은 날 등)", shell(`${nums()}${toolProv({ a: "2026. 12. 13.", b: "2026. 12. 13.", quick: -1, xOff: 1 })}${stateCard(empty("이 기간에 제공 내역이 없어요", "기간을 다시 골라 보세요. 주말·공휴일엔 제공이 없어요."))}`))
-    + alt("기간이 거꾸로일 때", shell(`${nums()}${toolProv({ a: "2026. 12. 18.", b: "2026. 12. 11.", quick: -1, bad: 1, xOff: 1 })}${stateCard(empty("기간을 다시 골라 주세요", "시작일 12. 18.이 끝일 12. 11.보다 늦어요. 날짜를 고치거나 기간 바로 고르기를 눌러요."))}`))
+    + alt("기간이 거꾸로일 때", shell(`${nums()}${toolProv({ a: "2026. 12. 18.", b: "2026. 12. 11.", quick: -1, bad: 1, xOff: 1 })}${stateCard(empty("기간을 다시 골라 주세요", "시작일 12. 18.이 끝일 12. 11.보다 늦어요. <br>날짜를 고치거나 기간 바로 고르기를 눌러요."))}`))
     + alt("목록을 불러오지 못했을 때", shell(`${nums()}${toolProv({ xOff: 1 })}${stateCard(errBox("제공 내역을 불러오지 못했어요", "메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.", btn("다시 불러오기", "s", { icon: "refresh", fo: 1 })))}`))
     + alt("엑셀을 만드는 동안: 단추에 도는 표시, 다 되면 위 알림", shell(`${nums()}${toolProv({ a: "2026. 12. 1.", b: "2026. 12. 18.", quick: 3, xBusy: 1 })}<div class="tfw">${provTable(PROV, { count: "12월 518건 중 1–20", pages: 26 })}</div>`, { toast: toast("물품제공내역_2026.12.18.xlsx를 내려받았어요.") })),
   items: [
@@ -232,9 +232,9 @@ SCR["REC-03"] = {
 SCR["REC-04"] = {
   name: "제공 내역 지우기 확인", path: "/records/:id", who: "책임자(담당자는 삭제 요청)", enter: "REC-03에서 ‘제공 내역 지우기’를 누를 때",
   html: () => shell(`${nums()}${split(leftList({}), panel({}))}`, {
-    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("박구름 고객의 제공 내역을 지울까요?", "<p>2026. 12. 18. 15:42 제공이에요. 지우면 되돌릴 수 없어요. 그날 박구름 고객의 다른 제공이 없으면 방문 기록도 함께 지워져요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("제공 내역 지우기", "dd"), { d: 1, w: 480 })}</div>` }),
+    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("박구름 고객의 제공 내역을 지울까요?", "<p>2026. 12. 18. 15:42 제공이에요. 지우면 되돌릴 수 없어요. <br>그날 박구름 고객의 다른 제공이 없으면 방문 기록도 함께 지워져요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("제공 내역 지우기", "dd"), { d: 1, w: 480 })}</div>` }),
   extra: () => alt("담당자일 때", shell(`${nums()}${split(leftList({ count: "1–20 / 39건" }), panel({ staff: 1 }))}`, { staff: 1,
-    overlay: dialog("박구름 고객의 제공 내역 삭제를 요청할까요?", "<p>2026. 12. 18. 15:42 제공이에요. 책임자가 승인하면 지워져요. 그날 다른 제공이 없으면 방문 기록도 함께 지워져요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd"), { d: 1, w: 480 }) }))
+    overlay: dialog("박구름 고객의 제공 내역 삭제를 요청할까요?", "<p>2026. 12. 18. 15:42 제공이에요. 책임자가 승인하면 지워져요. <br>그날 다른 제공이 없으면 방문 기록도 함께 지워져요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd"), { d: 1, w: 480 }) }))
     + alt("그사이 다른 자리에서 지워졌을 때", shell(`${nums()}${toolProv({ fo: false })}<div class="tfw">${provTable(PROV.slice(1))}</div>`, { toast: toast("이미 지워진 제공 내역이에요. 목록을 새로 불러왔어요.", "r", { close: 1 }) })),
   items: [
     ["지우기 창", "되돌릴 수 없는 일이라 가운데 창으로 물어요. 처음 커서는 ‘취소’, Esc로 닫혀요. 무엇이 함께 지워지는지(그날 다른 제공이 없으면 방문 기록) 한 문장으로."],
@@ -320,9 +320,9 @@ SCR["REC-08"] = {
 SCR["REC-09"] = {
   name: "생명사랑 지우기 확인", path: "/records/life", who: "책임자(담당자는 삭제 요청)", enter: "REC-08에서 ‘생명사랑 지우기’를 누르거나 Delete",
   html: () => shell(`${nums()}${toolLife({ fo: false })}<div class="tfw">${lifeTable({})}</div>`, { tab: 2,
-    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("오하늘 고객의 생명사랑 표시를 지울까요?", "<p>2026. 12. 18. 13:05 제공이에요. 생명사랑 표시만 떼고 제공 내역은 그대로 남아요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("생명사랑 지우기", "dd"), { d: 1, w: 460 })}</div>` }),
+    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("오하늘 고객의 생명사랑 표시를 지울까요?", "<p>2026. 12. 18. 13:05 제공이에요. <br>생명사랑 표시만 떼고 제공 내역은 그대로 남아요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("생명사랑 지우기", "dd"), { d: 1, w: 460 })}</div>` }),
   extra: () => alt("담당자일 때", shell(`${nums()}${toolLife({ fo: false, staff: 1 })}${staffNote(0, "지원 중인 고객만 보여요. 생명사랑 지우기는 책임자가 승인하면 반영돼요.")}<div class="tfw">${lifeTable({ staff: 1 })}</div>`, { tab: 2, staff: 1,
-    overlay: dialog("오하늘 고객의 생명사랑 표시 삭제를 요청할까요?", "<p>2026. 12. 18. 13:05 제공이에요. 책임자가 승인하면 표시가 떼어져요. 제공 내역은 그대로 남아요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd"), { d: 1, w: 460 }) })),
+    overlay: dialog("오하늘 고객의 생명사랑 표시 삭제를 요청할까요?", "<p>2026. 12. 18. 13:05 제공이에요. <br>책임자가 승인하면 표시가 떼어져요. 제공 내역은 그대로 남아요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd"), { d: 1, w: 460 }) })),
   items: [
     ["지우기 창", "처음 커서는 ‘취소’, Esc로 닫혀요. 무엇이 남는지(제공 내역) 한 문장으로."],
   ],

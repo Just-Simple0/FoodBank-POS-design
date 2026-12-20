@@ -91,7 +91,7 @@ const SCR = {};
 SCR["CUS-01"] = {
   name: "고객 목록", path: "/customers", who: "책임자", enter: "옆 줄 ‘고객’을 누를 때",
   html: () => shell(`<div style="position:relative">${search({ mk: 1, mkSeg: 2 })}</div><div class="tfw" style="position:relative">${mk(3, "left:-12px;top:-10px")}${fullTable(SUP)}${mk(4, "left:-12px;bottom:34px")}</div>`, { mkActs: 5 }),
-  extra: () => alt("찾는 고객이 없을 때", shell(`${search({ val: "박가" })}${stateCard(empty("‘박가’로 찾은 고객이 없어요", "다른 낱말로 찾아보세요. 지원이 아닌 고객은 위에서 ‘전체’를 골라 찾아요."))}`))
+  extra: () => alt("찾는 고객이 없을 때", shell(`${search({ val: "박가" })}${stateCard(empty("‘박가’로 찾은 고객이 없어요", "다른 낱말로 찾아보세요. <br>지원이 아닌 고객은 위에서 ‘전체’를 골라 찾아요."))}`))
     + alt("처음, 고객이 한 명도 없을 때", shell(`${search({})}${stateCard(empty("아직 고객이 없어요", "엑셀로 명단을 올리거나 한 명씩 추가해요.", `<span class="rw c" style="gap:8px;justify-content:center">${btn("엑셀 올리기", "s", { sm: 1 })}${btn("고객 추가", "p", { sm: 1, icon: "plus" })}</span>`))}`))
     + alt("목록을 불러오지 못했을 때", shell(`${search({ fo: false })}${stateCard(K4.errBox("고객 목록을 불러오지 못했어요", "메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.", btn("다시 불러오기", "s", { icon: "refresh", fo: 1 })))}`)),
   items: [
@@ -129,7 +129,7 @@ SCR["CUS-03"] = {
   name: "고객 정보 보기·고치기", path: "/customers/:id", who: "책임자", enter: "CUS-01에서 줄을 고르고 Enter, 또는 이름을 누를 때",
   html: () => shell(split(leftList({ mk: 1 }), panel({ mkPan: 2, mkForm: 3, mkFoot: 4, memo: "계단 오르기 힘드심. 엘리베이터 있는 쪽 출입구로 안내", foMemo: 1 }))),
   extra: () => alt("고친 채로 닫거나 다른 고객을 열 때: 판 아래가 노란 띠로 바뀌어요. 주 단추는 ‘계속 고치기’(처음 커서), ‘버리고 닫기’는 옅은 빨강", shell(split(leftList({}), panel({ memo: "계단 오르기 힘드심. 엘리베이터 있는 쪽 출입구로 안내", bar: `<div class="pbar">${discardBar}</div>` }))))
-    + alt("저장하려는데 그사이 다른 PC에서 이 고객을 고쳤을 때", shell(split(leftList({}), panel({ memo: "계단 오르기 힘드심. 엘리베이터 있는 쪽 출입구로 안내", top: `${note("다른 자리에서 이 고객을 먼저 고쳤어요. 새 정보를 불러온 뒤 다시 고쳐 주세요. 지금 적은 내용은 사라져요.", "r", "alert")}<span>${btn("새 정보 불러오기", "s", { sm: 1, icon: "refresh", fo: 1 })}</span>`, saveOff: 1 }))))
+    + alt("저장하려는데 그사이 다른 PC에서 이 고객을 고쳤을 때", shell(split(leftList({}), panel({ memo: "계단 오르기 힘드심. 엘리베이터 있는 쪽 출입구로 안내", top: `${note("다른 자리에서 이 고객을 먼저 고쳤어요. 새 정보를 불러온 뒤 다시 고쳐 주세요. <br>지금 적은 내용은 사라져요.", "r", "alert")}<span>${btn("새 정보 불러오기", "s", { sm: 1, icon: "refresh", fo: 1 })}</span>`, saveOff: 1 }))))
     + alt("칸 오류: 저장을 누르면 첫 틀린 칸으로 커서가 가요", shell(split(leftList({}), panel({ dob: "1948-13-02", errDob: "1948-03-12처럼 네 자리 연도로 적어 주세요.", memo: "800101-1234567", errMemo: "주민등록번호는 적지 않아요." })))),
   items: [
     ["좁아진 표", "판이 열리면 표는 이름·생년월일·상태·행정구역·최근 방문만 남기고 좁아져요. 판과 아래 끝을 맞춰 화면 아래까지 채워요. 지금 연 고객 줄은 연초록. ↑↓로 다른 고객을 고르면 판도 그 고객으로 바뀌어요(고친 게 있으면 먼저 물어요)."],
@@ -186,9 +186,9 @@ SCR["CUS-05"] = {
 SCR["CUS-06"] = {
   name: "고객 지우기 확인", path: "/customers/:id", who: "책임자(담당자는 삭제 요청)", enter: "CUS-03에서 ‘고객 지우기’를 누를 때",
   html: () => shell(split(leftList({}), panel({})), {
-    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("박구름 고객을 지울까요?", "<p>고객 정보만 지워지고 제공·방문 기록은 남아요. 지운 고객은 되돌릴 수 없어요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("고객 지우기", "dd"), { d: 1 })}</div>` }),
+    overlay: `<div style="position:relative">${mk(1, "left:-12px;top:-10px")}${dialog("박구름 고객을 지울까요?", "<p>고객 정보만 지워지고 제공·방문 기록은 남아요. <br>지운 고객은 되돌릴 수 없어요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("고객 지우기", "dd"), { d: 1 })}</div>` }),
   extra: () => alt("담당자일 때", shell(split(leftList({ staff: 1, count: "1–50 / 268명", pages: 6 }), panel({ staff: 1 })), { staff: 1,
-    overlay: dialog("박구름 고객 삭제를 요청할까요?", "<p>책임자가 승인하면 고객 정보가 지워져요. 제공·방문 기록은 남아요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd"), { d: 1 }) })),
+    overlay: dialog("박구름 고객 삭제를 요청할까요?", "<p>책임자가 승인하면 고객 정보가 지워져요. <br>제공·방문 기록은 남아요.</p>", btn("취소", "s", { fo: 1, kb: ["Esc"] }) + btn("삭제 요청", "dd"), { d: 1 }) })),
   items: [
     ["지우기 창", "되돌릴 수 없는 일이라 가운데 창으로 물어요. 처음 커서는 ‘취소’, Esc로 닫혀요. 무엇이 지워지고 무엇이 남는지(제공·방문 기록) 한 문장으로."],
   ],
