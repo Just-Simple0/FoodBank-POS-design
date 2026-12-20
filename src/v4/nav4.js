@@ -92,7 +92,8 @@ function page() {
   const prv = firstScreen(S4, "PRV-01");
   const cus = firstScreen(C4, "CUS-01");
   const rec = firstScreen(R4, "REC-01");
-  const td = firstScreen(T4, "TD-01");
+  const tdAlt = T4.SCR["TD-01"].extra().split('<div class="k4 sx">')[1];
+  const td = tdAlt.slice(tdAlt.indexOf("</p></div>") + 10);
   const prd = firstScreen(P4, "PRD-01");
   const items = [
     ["찾기", "누르거나 어느 화면에서든 Ctrl+K로 전체 찾기 창을 열어요. 창구 바코드 칸에 커서가 있어도 열리고, 닫으면 커서가 원래 칸으로 돌아가요."],
@@ -129,8 +130,8 @@ ${swap(prd)}
 ${head("7. 다른 탭에 적용 · 기록", "책임자.")}
 ${swap(rec)}
 
-${head("8. 다른 탭에 적용 · 오늘 (담당자)", "담당자는 메뉴에 관리가 없고, 사용자 칸에 ‘담당자’로 보여요.")}
-${swap(td.replace('<span class="av">박</span>', '<span class="av">이</span>').replace(/(<nav class="rail">[\s\S]*?)<span class="rl">(<svg[\s\S]*?<\/svg>)관리<em>12<\/em><\/span>/, "$1"))}
+${head("8. 다른 탭에 적용 · 오늘 (담당자)", "담당자는 메뉴에 관리가 없고, 사용자 칸에 ‘담당자’로 보여요. 요청 카드는 내 요청이에요.")}
+${swap(td)}
 
 <div class="k4 sbody"><section><h2>항목 설명 (1번 화면)</h2><table class="st">${items.map(([t, d], k) => `<tr><td><b class="mk st">${k + 1}</b></td><th>${t}</th><td>${d}</td></tr>`).join("")}</table></section>
 <section><h2>찾는 것과 고르면 일어나는 일</h2><ul>
