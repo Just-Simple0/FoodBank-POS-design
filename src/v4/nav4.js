@@ -85,7 +85,7 @@ const palStaff = () => pal({
     + gh("고객", 0) + `<div class="none">‘기록’이 이름에 든 고객은 없어요</div>`,
 });
 
-const over = (screen, p, o = {}) => `<div class="palw">${screen}<div class="palo${o.fold ? " fold" : ""}"><div class="palp">${p}</div></div></div>`;
+const over = (screen, p, o = {}) => `<div class="k4 palw">${screen}<div class="palo${o.fold ? " fold" : ""}"><div class="palp">${p}</div></div></div>`;
 const head = (t, cap) => `<div class="k4 sx"><h3>${t}</h3><p class="cap">${cap}</p></div>`;
 
 function page() {
@@ -161,7 +161,7 @@ const CSS = `
 .k4 .sdc{margin-left:auto;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--on-soft);background:var(--forest2)}
 .k4 .rail .rdiv{width:40px;height:1px;background:rgba(255,255,255,.14);margin:4px 0}
 .k4 .rail .rex{margin-top:6px}
-.k4 .palw{position:relative;width:1920px;margin:0 auto}
+.k4.palw{position:relative;width:1920px;margin:0 auto}
 .k4 .palo{position:absolute;inset:0;background:var(--scrim);z-index:9}
 .k4 .palp{position:absolute;top:92px;left:calc(232px + (100% - 232px) / 2);transform:translateX(-50%)}.k4 .palo.fold .palp{left:calc(84px + (100% - 84px) / 2)}
 .k4 .pal{width:760px;padding:8px}.k4 .pal .pin{display:flex;align-items:center;gap:12px;height:60px;padding:0 14px 0 16px;font-size:20px;border-bottom:1px solid var(--line);margin-bottom:6px}
