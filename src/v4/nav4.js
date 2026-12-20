@@ -190,7 +190,7 @@ const CSS = `
 .k4 .rail .rdiv{width:40px;height:1px;background:rgba(255,255,255,.14);margin:4px 0}
 .k4 .stools{display:flex;gap:6px;padding:10px 4px 0}.k4 .rtools{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:10px}
 .k4 .tb{width:40px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--on-soft);background:var(--forest2)}
-.k4 .tb.hov{background:var(--forest3);color:var(--on);box-shadow:inset 0 0 0 1px var(--on-line)}
+.k4 .stools .ntip{left:50%;top:auto;bottom:calc(100% + 8px);transform:translateX(-50%)}.k4 .tb.hov{background:var(--forest3);color:var(--on);box-shadow:inset 0 0 0 1px var(--on-line)}
 .k4 .ntip.st{position:static;transform:none;display:inline-block}.k4 .ntip{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:var(--on);font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:7px;z-index:10}
 .k4.icmp{width:1280px;margin:0 auto 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.k4.icmp .card{display:flex;flex-direction:column;gap:12px}.k4.icmp .row{display:flex;gap:20px;align-items:flex-start}.k4.icmp .mini2{background:var(--forest);color:var(--on);border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
 .k4.palw{position:relative;width:1920px;margin:0 auto}
