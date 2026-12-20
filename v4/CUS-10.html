@@ -1,22 +1,1382 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1920"><meta name="robots" content="noindex"><title>CUS-10 추가할 고객 점검 · FoodBank POS 시안 4판</title>
-<link rel="stylesheet" href="fonts/asta-sans/index.css">
-<link rel="stylesheet" href="k4.css?v=1797768637568"></head><body><div class="frame"><div class="spec4"><div class="snav"><a href="CUS-09.html">← CUS-09 고객 여러 명 이어서 추가</a><a href="cus.html">고객 목차</a><a href="prd.html">상품 목차 →</a></div>
-<div class="k4 smeta"><div><span class="sid">CUS-10</span><h1>추가할 고객 점검</h1></div><dl><div><dt>경로</dt><dd>/customers/new (점검)</dd></div><div><dt>쓰는 사람</dt><dd>책임자(담당자는 승인 요청)</dd></div><div><dt>들어오는 길</dt><dd>CUS-09에서 ‘N명 점검하기’(Ctrl+Enter)를 누를 때</dd></div></dl></div>
-<div class="k4 scr"><div class="shellx" style="height:950px;position:relative"><nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)"/></svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg>창구</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠금</span><span class="av">박</span></nav><div class="pmain"><div class="phd cphd" style="position:relative"><h2>고객</h2><div class="cact"><span class="b s"><svg class="ic up4 " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>엑셀 올리기</span></span><span class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>내보내기</span></span><span class="b p"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>고객 추가</span></span></div></div><div class="csplit"><div class="ccol2"><div class="csr" style="position:relative"><div class="f" style="flex:1 1 0"><div class="in ph"><svg class="ic lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="v">고객 검색하기</span></div></div><span style="position:relative"><span class="seg"><span class="">전체</span><span class="on">지원</span><span class="">중단</span><span class="">제외</span><span class="">사망</span></span></span></div><div class="tfw" style="position:relative"><div class="tfill"><div class="tw"><div class="tsc"><table class="t"><thead><tr><th class="">이름</th><th class="">생년월일</th><th class="">상태</th><th class="">행정구역</th><th class=" srt">최근 방문<svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></th></tr></thead><tbody><tr class=""><td><b class="cnm">박구름</b></td><td><span class="nb">1948. 3. 12.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 12. 18.</span></td></tr><tr class=""><td><b class="cnm">한여름</b></td><td><span class="nb">1961. 11. 30.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 12. 18.</span></td></tr><tr class=""><td><b class="cnm">정새봄</b></td><td><span class="nb">1958. 2. 14.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>사아동</td><td><span class="nb">2026. 12. 10.</span></td></tr><tr class=""><td><b class="cnm">최다온</b></td><td><span class="nb">1952. 7. 2.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="nb">2026. 12. 3.</span></td></tr><tr class=""><td><b class="cnm">윤솔</b></td><td><span class="nb">1957. 5. 9.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>마바동</td><td><span class="nb">2026. 12. 3.</span></td></tr><tr class=""><td><b class="cnm">문이슬</b></td><td><span class="nb">1949. 10. 21.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 11. 28.</span></td></tr><tr class=""><td><b class="cnm">배하람</b></td><td><span class="nb">1953. 6. 11.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="nb">2026. 11. 21.</span></td></tr><tr class=""><td><b class="cnm">노은별</b></td><td><span class="nb">1946. 8. 30.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>사아동</td><td><span class="nb">2026. 11. 14.</span></td></tr><tr class=""><td><b class="cnm">황보미</b></td><td><span class="nb">1962. 3. 4.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>마바동</td><td><span class="nb">2026. 10. 30.</span></td></tr><tr class=""><td><b class="cnm">안가온</b></td><td><span class="nb">1955. 12. 19.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 10. 24.</span></td></tr><tr class=""><td><b class="cnm">유단비</b></td><td><span class="nb">1950. 4. 27.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>사아동</td><td><span class="nb">2026. 10. 17.</span></td></tr><tr class=""><td><b class="cnm">홍라온</b></td><td><span class="nb">1947. 9. 2.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="nb">2026. 10. 9.</span></td></tr><tr class=""><td><b class="cnm">조은솔</b></td><td><span class="nb">1959. 1. 15.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>마바동</td><td><span class="nb">2026. 9. 26.</span></td></tr><tr class=""><td><b class="cnm">오나래</b></td><td><span class="nb">1970. 9. 17.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="muted">기록 없음</span></td></tr></tbody></table></div><div class="tf"><span class="muted">1–50 / 312명</span><span class="pgr"><span class="ib " title="맨 처음" aria-label="맨 처음"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></span><span class="ib " title="이전 쪽" aria-label="이전 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span><span class="pn on">1</span><span class="pn">2</span><span class="pn">3</span><span class="pn">4</span><span class="pn">5</span><span class="ib " title="다음 쪽" aria-label="다음 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="ib " title="맨 끝" aria-label="맨 끝"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg></span><span class="muted">7쪽</span></span></div></div></div></div></div><aside class="cpan"><b class="mk" style="left:-12px;top:-10px">1</b><div class="cph"><div><h3>추가할 고객 점검</h3><p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p></div><span class="ib " title="닫기" aria-label="닫기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
-<div class="csum" style="position:relative"><b class="mk" style="left:-34px;top:-2px">2</b><span class="cp">4명</span><span class="cp g">좋아요 2</span><span class="cp y">살펴볼 것 1</span><span class="cp r">오류 1</span><span class="muted hint" style="margin-left:auto"><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> 고치기 <kbd>Delete</kbd> 빼기</span></div>
-<div class="clist" style="position:relative"><b class="mk" style="left:-14px;top:2px">3</b><div class="crow"><span class="cno">1</span><div class="cbd"><div class="cl1"><b>한가람</b><small><span class="nb">1952. 4. 3.</span> · 여 · 가나동 · <span class="nb">010-0000-3391</span></small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow"><span class="cno">2</span><div class="cbd"><div class="cl1"><b>오하늘</b><small><span class="nb">1960. 8. 19.</span> · 남 · 가나동 · 전화번호 없음</small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow w"><span class="cno">3</span><div class="cbd"><div class="cl1"><b>박구름</b><small><span class="nb">1948. 3. 12.</span> · 여 · 가나동 · <span class="nb">010-0000-2817</span></small></div><span class="wn4"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>이름·생년월일이 같은 고객이 이미 있어요(가나동 · 최근 방문 <span class="nb">2026. 12. 18.</span>). 다른 분이면 그대로 둬요.</span></div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow e kf"><span class="cno">4</span><div class="cbd"><div class="cl1"><b>서다온</b><small>1955-13-02 · 여 · 가나동 · <span class="nb">010-0000-6620</span></small></div><span class="er4"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>생년월일이 맞지 않아요. 1955-03-02처럼 적어 주세요.</span></div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div></div>
-<div class="pft" style="position:relative"><b class="mk" style="left:-12px;top:-10px">4</b><span class="cmsg er">오류 1명을 고치거나 빼면 추가할 수 있어요.</span><span class="rw c" style="gap:8px"><span class="b s"><span>적는 곳으로</span><span class="bk"><kbd>Esc</kbd></span></span><span class="b p off"><span>4명 추가</span><span class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></span></div></aside></div></div></div></div>
-<div class="k4 sx"><h3>같은 자리의 다른 모습</h3><p class="cap">오류 줄에서 Enter(고치기): 그 줄이 그 자리에서 칸으로 펼쳐져요. 자주 고치는 칸만 먼저 보이고, 나머지는 ‘펼치기’로</p></div><div class="k4 scr"><div class="shellx" style="height:950px;position:relative"><nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)"/></svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg>창구</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠금</span><span class="av">박</span></nav><div class="pmain"><div class="phd cphd" style="position:relative"><h2>고객</h2><div class="cact"><span class="b s"><svg class="ic up4 " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>엑셀 올리기</span></span><span class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>내보내기</span></span><span class="b p"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>고객 추가</span></span></div></div><div class="csplit"><div class="ccol2"><div class="csr" style="position:relative"><div class="f" style="flex:1 1 0"><div class="in ph"><svg class="ic lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="v">고객 검색하기</span></div></div><span style="position:relative"><span class="seg"><span class="">전체</span><span class="on">지원</span><span class="">중단</span><span class="">제외</span><span class="">사망</span></span></span></div><div class="tfw" style="position:relative"><div class="tfill"><div class="tw"><div class="tsc"><table class="t"><thead><tr><th class="">이름</th><th class="">생년월일</th><th class="">상태</th><th class="">행정구역</th><th class=" srt">최근 방문<svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></th></tr></thead><tbody><tr class=""><td><b class="cnm">박구름</b></td><td><span class="nb">1948. 3. 12.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 12. 18.</span></td></tr><tr class=""><td><b class="cnm">한여름</b></td><td><span class="nb">1961. 11. 30.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 12. 18.</span></td></tr><tr class=""><td><b class="cnm">정새봄</b></td><td><span class="nb">1958. 2. 14.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>사아동</td><td><span class="nb">2026. 12. 10.</span></td></tr><tr class=""><td><b class="cnm">최다온</b></td><td><span class="nb">1952. 7. 2.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="nb">2026. 12. 3.</span></td></tr><tr class=""><td><b class="cnm">윤솔</b></td><td><span class="nb">1957. 5. 9.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>마바동</td><td><span class="nb">2026. 12. 3.</span></td></tr><tr class=""><td><b class="cnm">문이슬</b></td><td><span class="nb">1949. 10. 21.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 11. 28.</span></td></tr><tr class=""><td><b class="cnm">배하람</b></td><td><span class="nb">1953. 6. 11.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="nb">2026. 11. 21.</span></td></tr><tr class=""><td><b class="cnm">노은별</b></td><td><span class="nb">1946. 8. 30.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>사아동</td><td><span class="nb">2026. 11. 14.</span></td></tr><tr class=""><td><b class="cnm">황보미</b></td><td><span class="nb">1962. 3. 4.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>마바동</td><td><span class="nb">2026. 10. 30.</span></td></tr><tr class=""><td><b class="cnm">안가온</b></td><td><span class="nb">1955. 12. 19.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 10. 24.</span></td></tr><tr class=""><td><b class="cnm">유단비</b></td><td><span class="nb">1950. 4. 27.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>사아동</td><td><span class="nb">2026. 10. 17.</span></td></tr><tr class=""><td><b class="cnm">홍라온</b></td><td><span class="nb">1947. 9. 2.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="nb">2026. 10. 9.</span></td></tr><tr class=""><td><b class="cnm">조은솔</b></td><td><span class="nb">1959. 1. 15.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>마바동</td><td><span class="nb">2026. 9. 26.</span></td></tr><tr class=""><td><b class="cnm">오나래</b></td><td><span class="nb">1970. 9. 17.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="muted">기록 없음</span></td></tr></tbody></table></div><div class="tf"><span class="muted">1–50 / 312명</span><span class="pgr"><span class="ib " title="맨 처음" aria-label="맨 처음"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></span><span class="ib " title="이전 쪽" aria-label="이전 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span><span class="pn on">1</span><span class="pn">2</span><span class="pn">3</span><span class="pn">4</span><span class="pn">5</span><span class="ib " title="다음 쪽" aria-label="다음 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="ib " title="맨 끝" aria-label="맨 끝"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg></span><span class="muted">7쪽</span></span></div></div></div></div></div><aside class="cpan"><div class="cph"><div><h3>추가할 고객 점검</h3><p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p></div><span class="ib " title="닫기" aria-label="닫기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
-<div class="csum" style="position:relative"><span class="cp">4명</span><span class="cp g">좋아요 2</span><span class="cp y">살펴볼 것 1</span><span class="cp r">오류 1</span><span class="muted hint" style="margin-left:auto"><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> 고치기 <kbd>Delete</kbd> 빼기</span></div>
-<div class="clist" style="position:relative"><div class="crow"><span class="cno">1</span><div class="cbd"><div class="cl1"><b>한가람</b><small><span class="nb">1952. 4. 3.</span> · 여 · 가나동 · <span class="nb">010-0000-3391</span></small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow"><span class="cno">2</span><div class="cbd"><div class="cl1"><b>오하늘</b><small><span class="nb">1960. 8. 19.</span> · 남 · 가나동 · 전화번호 없음</small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow w"><span class="cno">3</span><div class="cbd"><div class="cl1"><b>박구름</b><small><span class="nb">1948. 3. 12.</span> · 여 · 가나동 · <span class="nb">010-0000-2817</span></small></div><span class="wn4"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>이름·생년월일이 같은 고객이 이미 있어요(가나동 · 최근 방문 <span class="nb">2026. 12. 18.</span>). 다른 분이면 그대로 둬요.</span></div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow open"><div class="ceh"><span class="cno">4</span><b>4번째 분 고치기</b></div><div class="cef"><div class="frow"><div class="f" style="flex:1 1 0"><label>이름</label><div class="in"><span class="v">서다온</span></div></div><div class="f" style="flex:1 1 0"><label>생년월일</label><div class="in bad fo"><span class="v">1955-13-02</span><span class="caret"></span></div><small class="er"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>1955-03-02처럼 적어 주세요.</small></div></div><div class="frow"><div class="f" style="flex:1 1 0"><label>성별</label><span class="seg"><span class="">모름</span><span class="">남</span><span class="on">여</span></span></div><div class="f" style="flex:1 1 0"><label>전화번호</label><div class="in"><span class="v"><span class="nb">010-0000-6620</span></span></div></div></div><div class="frow"><div class="f" style="flex:0.75 1 0"><label>행정구역</label><div class="in"><span class="v">가나동</span></div></div><div class="f" style="flex:1.6 1 0"><label>주소</label><div class="in ph"><span class="v">도로명 주소</span></div></div></div><span class="cmore"><span class="b q sm"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>나머지 칸 펼치기(상태·구분·분류·비고)</span></span></span></div><div class="cer"><span class="b s sm"><span>취소</span><span class="bk"><kbd>Esc</kbd></span></span><span class="b p sm"><span>고치기 끝</span><span class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></div></div></div>
-<div class="pft" style="position:relative"><span class="cmsg">고치는 줄을 닫으면 추가할 수 있어요.</span><span class="rw c" style="gap:8px"><span class="b s"><span>적는 곳으로</span><span class="bk"><kbd>Esc</kbd></span></span><span class="b p off"><span>4명 추가</span><span class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></span></div></aside></div></div></div></div><div class="k4 sx"><h3>같은 자리의 다른 모습</h3><p class="cap">담당자일 때: 오류를 다 고치면 ‘N명 승인 요청’으로 한 번에 보내요</p></div><div class="k4 scr"><div class="shellx" style="height:950px;position:relative"><nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)"/></svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg>창구</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠금</span><span class="av">이</span></nav><div class="pmain"><div class="phd cphd" style="position:relative"><h2>고객</h2><div class="cact"><span class="b s"><svg class="ic up4 " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>엑셀 올리기</span></span><span class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>내보내기</span></span><span class="b p"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>고객 추가</span></span></div></div><div class="csplit"><div class="ccol2"><div class="csr" style="position:relative"><div class="f" style="flex:1 1 0"><div class="in ph"><svg class="ic lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="v">고객 검색하기</span></div></div></div><div class="tfw" style="position:relative"><div class="tfill"><div class="tw"><div class="tsc"><table class="t"><thead><tr><th class="">이름</th><th class="">생년월일</th><th class="">행정구역</th><th class=" srt">최근 방문<svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></th></tr></thead><tbody><tr class=""><td><b class="cnm">박구름</b></td><td><span class="nb">1948. 3. 12.</span> <span class="muted">· 여</span></td><td>가나동</td><td><span class="nb">2026. 12. 18.</span></td></tr><tr class=""><td><b class="cnm">한여름</b></td><td><span class="nb">1961. 11. 30.</span> <span class="muted">· 남</span></td><td>가나동</td><td><span class="nb">2026. 12. 18.</span></td></tr><tr class=""><td><b class="cnm">정새봄</b></td><td><span class="nb">1958. 2. 14.</span> <span class="muted">· 남</span></td><td>사아동</td><td><span class="nb">2026. 12. 10.</span></td></tr><tr class=""><td><b class="cnm">최다온</b></td><td><span class="nb">1952. 7. 2.</span> <span class="muted">· 여</span></td><td>다라동</td><td><span class="nb">2026. 12. 3.</span></td></tr><tr class=""><td><b class="cnm">윤솔</b></td><td><span class="nb">1957. 5. 9.</span> <span class="muted">· 여</span></td><td>마바동</td><td><span class="nb">2026. 12. 3.</span></td></tr><tr class=""><td><b class="cnm">문이슬</b></td><td><span class="nb">1949. 10. 21.</span> <span class="muted">· 여</span></td><td>가나동</td><td><span class="nb">2026. 11. 28.</span></td></tr><tr class=""><td><b class="cnm">배하람</b></td><td><span class="nb">1953. 6. 11.</span> <span class="muted">· 남</span></td><td>다라동</td><td><span class="nb">2026. 11. 21.</span></td></tr><tr class=""><td><b class="cnm">노은별</b></td><td><span class="nb">1946. 8. 30.</span> <span class="muted">· 여</span></td><td>사아동</td><td><span class="nb">2026. 11. 14.</span></td></tr><tr class=""><td><b class="cnm">황보미</b></td><td><span class="nb">1962. 3. 4.</span> <span class="muted">· 여</span></td><td>마바동</td><td><span class="nb">2026. 10. 30.</span></td></tr><tr class=""><td><b class="cnm">안가온</b></td><td><span class="nb">1955. 12. 19.</span> <span class="muted">· 남</span></td><td>가나동</td><td><span class="nb">2026. 10. 24.</span></td></tr><tr class=""><td><b class="cnm">유단비</b></td><td><span class="nb">1950. 4. 27.</span> <span class="muted">· 여</span></td><td>사아동</td><td><span class="nb">2026. 10. 17.</span></td></tr><tr class=""><td><b class="cnm">홍라온</b></td><td><span class="nb">1947. 9. 2.</span> <span class="muted">· 남</span></td><td>다라동</td><td><span class="nb">2026. 10. 9.</span></td></tr><tr class=""><td><b class="cnm">조은솔</b></td><td><span class="nb">1959. 1. 15.</span> <span class="muted">· 여</span></td><td>마바동</td><td><span class="nb">2026. 9. 26.</span></td></tr><tr class=""><td><b class="cnm">오나래</b></td><td><span class="nb">1970. 9. 17.</span> <span class="muted">· 여</span></td><td>다라동</td><td><span class="muted">기록 없음</span></td></tr></tbody></table></div><div class="tf"><span class="muted">1–50 / 268명</span><span class="pgr"><span class="ib " title="맨 처음" aria-label="맨 처음"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></span><span class="ib " title="이전 쪽" aria-label="이전 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span><span class="pn on">1</span><span class="pn">2</span><span class="pn">3</span><span class="pn">4</span><span class="pn">5</span><span class="ib " title="다음 쪽" aria-label="다음 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="ib " title="맨 끝" aria-label="맨 끝"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg></span><span class="muted">6쪽</span></span></div></div></div></div></div><aside class="cpan"><div class="cph"><div><h3>추가할 고객 점검</h3><p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p></div><span class="ib " title="닫기" aria-label="닫기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
-<div class="csum" style="position:relative"><span class="cp">4명</span><span class="cp g">좋아요 3</span><span class="cp y">살펴볼 것 1</span><span class="cp">오류 0</span><span class="muted hint" style="margin-left:auto"><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> 고치기 <kbd>Delete</kbd> 빼기</span></div>
-<div class="clist" style="position:relative"><div class="crow"><span class="cno">1</span><div class="cbd"><div class="cl1"><b>한가람</b><small><span class="nb">1952. 4. 3.</span> · 여 · 가나동 · <span class="nb">010-0000-3391</span></small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow"><span class="cno">2</span><div class="cbd"><div class="cl1"><b>오하늘</b><small><span class="nb">1960. 8. 19.</span> · 남 · 가나동 · 전화번호 없음</small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow w"><span class="cno">3</span><div class="cbd"><div class="cl1"><b>박구름</b><small><span class="nb">1948. 3. 12.</span> · 여 · 가나동 · <span class="nb">010-0000-2817</span></small></div><span class="wn4"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>이름·생년월일이 같은 고객이 이미 있어요(가나동 · 최근 방문 <span class="nb">2026. 12. 18.</span>). 다른 분이면 그대로 둬요.</span></div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow"><span class="cno">4</span><div class="cbd"><div class="cl1"><b>서다온</b><small><span class="nb">1955. 3. 2.</span> · 여 · 가나동 · <span class="nb">010-0000-6620</span></small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div></div>
-<div class="pft" style="position:relative"><span class="cmsg wn">모두 책임자에게 승인 요청으로 가요. 승인하면 목록에 들어가요.</span><span class="rw c" style="gap:8px"><span class="b s"><span>적는 곳으로</span><span class="bk"><kbd>Esc</kbd></span></span><span class="b p fo"><span>4명 승인 요청</span><span class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></span></div></aside></div></div></div></div><div class="k4 sx"><h3>같은 자리의 다른 모습</h3><p class="cap">오류를 다 고친 뒤(책임자): 주 단추가 살아나고 처음 커서도 여기</p></div><div class="k4 scr"><div class="shellx" style="height:950px;position:relative"><nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)"/></svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg>창구</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠금</span><span class="av">박</span></nav><div class="pmain"><div class="phd cphd" style="position:relative"><h2>고객</h2><div class="cact"><span class="b s"><svg class="ic up4 " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>엑셀 올리기</span></span><span class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>내보내기</span></span><span class="b p"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>고객 추가</span></span></div></div><div class="csplit"><div class="ccol2"><div class="csr" style="position:relative"><div class="f" style="flex:1 1 0"><div class="in ph"><svg class="ic lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="v">고객 검색하기</span></div></div><span style="position:relative"><span class="seg"><span class="">전체</span><span class="on">지원</span><span class="">중단</span><span class="">제외</span><span class="">사망</span></span></span></div><div class="tfw" style="position:relative"><div class="tfill"><div class="tw"><div class="tsc"><table class="t"><thead><tr><th class="">이름</th><th class="">생년월일</th><th class="">상태</th><th class="">행정구역</th><th class=" srt">최근 방문<svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></th></tr></thead><tbody><tr class=""><td><b class="cnm">박구름</b></td><td><span class="nb">1948. 3. 12.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 12. 18.</span></td></tr><tr class=""><td><b class="cnm">한여름</b></td><td><span class="nb">1961. 11. 30.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 12. 18.</span></td></tr><tr class=""><td><b class="cnm">정새봄</b></td><td><span class="nb">1958. 2. 14.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>사아동</td><td><span class="nb">2026. 12. 10.</span></td></tr><tr class=""><td><b class="cnm">최다온</b></td><td><span class="nb">1952. 7. 2.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="nb">2026. 12. 3.</span></td></tr><tr class=""><td><b class="cnm">윤솔</b></td><td><span class="nb">1957. 5. 9.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>마바동</td><td><span class="nb">2026. 12. 3.</span></td></tr><tr class=""><td><b class="cnm">문이슬</b></td><td><span class="nb">1949. 10. 21.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 11. 28.</span></td></tr><tr class=""><td><b class="cnm">배하람</b></td><td><span class="nb">1953. 6. 11.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="nb">2026. 11. 21.</span></td></tr><tr class=""><td><b class="cnm">노은별</b></td><td><span class="nb">1946. 8. 30.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>사아동</td><td><span class="nb">2026. 11. 14.</span></td></tr><tr class=""><td><b class="cnm">황보미</b></td><td><span class="nb">1962. 3. 4.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>마바동</td><td><span class="nb">2026. 10. 30.</span></td></tr><tr class=""><td><b class="cnm">안가온</b></td><td><span class="nb">1955. 12. 19.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>가나동</td><td><span class="nb">2026. 10. 24.</span></td></tr><tr class=""><td><b class="cnm">유단비</b></td><td><span class="nb">1950. 4. 27.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>사아동</td><td><span class="nb">2026. 10. 17.</span></td></tr><tr class=""><td><b class="cnm">홍라온</b></td><td><span class="nb">1947. 9. 2.</span> <span class="muted">· 남</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="nb">2026. 10. 9.</span></td></tr><tr class=""><td><b class="cnm">조은솔</b></td><td><span class="nb">1959. 1. 15.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>마바동</td><td><span class="nb">2026. 9. 26.</span></td></tr><tr class=""><td><b class="cnm">오나래</b></td><td><span class="nb">1970. 9. 17.</span> <span class="muted">· 여</span></td><td><span class="tg g">지원</span></td><td>다라동</td><td><span class="muted">기록 없음</span></td></tr></tbody></table></div><div class="tf"><span class="muted">1–50 / 312명</span><span class="pgr"><span class="ib " title="맨 처음" aria-label="맨 처음"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></span><span class="ib " title="이전 쪽" aria-label="이전 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span><span class="pn on">1</span><span class="pn">2</span><span class="pn">3</span><span class="pn">4</span><span class="pn">5</span><span class="ib " title="다음 쪽" aria-label="다음 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="ib " title="맨 끝" aria-label="맨 끝"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg></span><span class="muted">7쪽</span></span></div></div></div></div></div><aside class="cpan"><div class="cph"><div><h3>추가할 고객 점검</h3><p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p></div><span class="ib " title="닫기" aria-label="닫기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
-<div class="csum" style="position:relative"><span class="cp">4명</span><span class="cp g">좋아요 3</span><span class="cp y">살펴볼 것 1</span><span class="cp">오류 0</span><span class="muted hint" style="margin-left:auto"><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> 고치기 <kbd>Delete</kbd> 빼기</span></div>
-<div class="clist" style="position:relative"><div class="crow"><span class="cno">1</span><div class="cbd"><div class="cl1"><b>한가람</b><small><span class="nb">1952. 4. 3.</span> · 여 · 가나동 · <span class="nb">010-0000-3391</span></small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow"><span class="cno">2</span><div class="cbd"><div class="cl1"><b>오하늘</b><small><span class="nb">1960. 8. 19.</span> · 남 · 가나동 · 전화번호 없음</small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow w"><span class="cno">3</span><div class="cbd"><div class="cl1"><b>박구름</b><small><span class="nb">1948. 3. 12.</span> · 여 · 가나동 · <span class="nb">010-0000-2817</span></small></div><span class="wn4"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>이름·생년월일이 같은 고객이 이미 있어요(가나동 · 최근 방문 <span class="nb">2026. 12. 18.</span>). 다른 분이면 그대로 둬요.</span></div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div><div class="crow"><span class="cno">4</span><div class="cbd"><div class="cl1"><b>서다온</b><small><span class="nb">1955. 3. 2.</span> · 여 · 가나동 · <span class="nb">010-0000-6620</span></small></div></div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span></div></div>
-<div class="pft" style="position:relative"><span class="cmsg">살펴볼 것이 있는 줄도 그대로 추가돼요.</span><span class="rw c" style="gap:8px"><span class="b s"><span>적는 곳으로</span><span class="bk"><kbd>Esc</kbd></span></span><span class="b p fo"><span>4명 추가</span><span class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></span></div></aside></div></div></div></div>
-<div class="k4 sbody"><section><h2>항목 설명</h2><table class="st"><tr><td><b class="mk st">1</b></td><th>점검 판</th><td>추가 판이 같은 자리·같은 크기에서 점검 판으로 바뀌어요. 왼쪽 표도 그대로라 화면이 줄었다 늘었다 하지 않아요. 아직 저장 전이라고 머리에 한 줄.</td></tr><tr><td><b class="mk st">2</b></td><th>세는 줄</th><td>모두 N명 / 좋아요 / 살펴볼 것 / 오류를 작은 꼬리표로. 오른쪽에 키 안내.</td></tr><tr><td><b class="mk st">3</b></td><th>점검 목록</th><td>적은 순서대로 한 줄씩: 이름과 생년월일·성별·행정구역·전화번호. 좋아요는 오른쪽 초록 체크만, 살펴볼 것(노랑, 막지 않음: 이름·생년월일이 같은 고객이 이미 있음, 적어 둔 분끼리 같음)과 오류(빨강, 막음: 빈 칸·형식)는 아래 한 줄로 까닭. Enter면 그 줄이 그 자리에서 칸으로 펼쳐져 고쳐요(고치기 끝 Ctrl+Enter, 취소 Esc). Delete로 빼기. 많으면 목록만 스크롤돼요.</td></tr><tr><td><b class="mk st">4</b></td><th>판 아래</th><td>왼쪽에 막힌 까닭이나 안내(담당자는 노랑: 모두 승인 요청으로 가요), 오른쪽에 적는 곳으로(Esc) · 책임자 ‘N명 추가’, 담당자 ‘N명 승인 요청’(Ctrl+Enter).</td></tr></table></section>
-<section><h2>상태와 문구</h2><ul><li>책임자 추가: ‘고객 4명을 추가했어요.’ 목록으로 돌아가 새 고객이 맨 위에 연초록으로 잠깐 보여요.</li><li>담당자: ‘4명 승인 요청을 보냈어요. 책임자가 승인하면 반영돼요.’ 요청은 한 명씩 승인·거부돼요(관리 탭 요청 목록과 내 정보의 ‘내 요청’에서도 한 명씩).</li><li>같은 분이 이미 있다는 줄을 그대로 두면 새 고객으로 추가돼요. 같은 분이면 빼고, 있는 고객을 열어 고쳐 주세요.</li><li>저장하는 사이 오류가 생기면(연결 끊김 등) 한 명도 저장하지 않고 이 화면에 남아요(반만 들어가지 않게).</li></ul></section>
-<section class="two"><div><h2>고른 까닭</h2><p>점검을 입력 판과 같은 자리·같은 크기에 두어, 적기와 점검을 오가도 화면이 줄었다 늘었다 하지 않게 했어요. 여러 분을 한꺼번에 넣을수록 생년월일 오타나 이미 있는 분을 또 만드는 실수가 섞이기 쉬워요. 쌓는 동안은 흐름을 끊지 않고, 저장(승인 요청) 직전에 한 화면에서 모두 보게 했어요. 같은 분 확인은 CUS-05 띠와 같은 뜻이라 막지 않고 노랑으로만 알려요.</p></div><div><h2>빠지지 않게 확인한 흐름</h2><p>엑셀 미리 보기(CUS-08)와 같은 규칙이에요: 세는 줄, 줄마다 결과, 오류가 있으면 막기, 담당자는 승인 요청. 다른 점은 판 크기 안에서 보이고, 줄을 그 자리에서 펼쳐 고치거나 뺄 수 있다는 것(12월 20일 지적: 점검이 넓게 펼쳐지면 피로함).</p></div></section></div>
-<div class="snav"><a href="CUS-09.html">← CUS-09 고객 여러 명 이어서 추가</a><a href="cus.html">고객 목차</a><a href="prd.html">상품 목차 →</a></div></div></div></body></html>
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920">
+  <meta name="robots" content="noindex">
+  <title>CUS-10 추가할 고객 점검 · FoodBank POS 시안 4판</title>
+  <link rel="stylesheet" href="fonts/asta-sans/index.css">
+  <link rel="stylesheet" href="k4.css?v=1797768637568">
+</head>
+
+<body>
+  <div class="frame">
+    <div class="spec4">
+      <div class="snav"><a href="CUS-09.html">← CUS-09 고객 여러 명 이어서 추가</a><a href="cus.html">고객 목차</a><a
+          href="prd.html">상품 목차 →</a></div>
+      <div class="k4 smeta">
+        <div><span class="sid">CUS-10</span>
+          <h1>추가할 고객 점검</h1>
+        </div>
+        <dl>
+          <div>
+            <dt>경로</dt>
+            <dd>/customers/new (점검)</dd>
+          </div>
+          <div>
+            <dt>쓰는 사람</dt>
+            <dd>책임자(담당자는 승인 요청)</dd>
+          </div>
+          <div>
+            <dt>들어오는 길</dt>
+            <dd>CUS-09에서 ‘N명 점검하기’(Ctrl+Enter)를 누를 때</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="k4 scr">
+        <div class="shellx" style="height:950px;position:relative">
+          <nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)" />
+              <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)" />
+              <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)" />
+              <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)" />
+            </svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+              </svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8" />
+              </svg>창구</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>기록</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+              </svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>잠금</span><span class="av">박</span></nav>
+          <div class="pmain">
+            <div class="phd cphd" style="position:relative">
+              <h2>고객</h2>
+              <div class="cact"><span class="b s"><svg class="ic up4 " width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg><span>엑셀 올리기</span></span><span class="b s"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg><span>내보내기</span></span><span class="b p"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5v14" />
+                  </svg><span>고객 추가</span></span></div>
+            </div>
+            <div class="csplit">
+              <div class="ccol2">
+                <div class="csr" style="position:relative">
+                  <div class="f" style="flex:1 1 0">
+                    <div class="in ph"><svg class="ic lead" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.6-3.6" />
+                      </svg><span class="v">고객 검색하기</span></div>
+                  </div><span style="position:relative"><span class="seg"><span class="">전체</span><span
+                        class="on">지원</span><span class="">중단</span><span class="">제외</span><span
+                        class="">사망</span></span></span>
+                </div>
+                <div class="tfw" style="position:relative">
+                  <div class="tfill">
+                    <div class="tw">
+                      <div class="tsc">
+                        <table class="t">
+                          <thead>
+                            <tr>
+                              <th class="">이름</th>
+                              <th class="">생년월일</th>
+                              <th class="">상태</th>
+                              <th class="">행정구역</th>
+                              <th class=" srt">최근 방문<svg class="ic " width="14" height="14" viewBox="0 0 24 24"
+                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round" aria-hidden="true">
+                                  <path d="m6 9 6 6 6-6" />
+                                </svg></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="">
+                              <td><b class="cnm">박구름</b></td>
+                              <td><span class="nb">1948. 3. 12.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 12. 18.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">한여름</b></td>
+                              <td><span class="nb">1961. 11. 30.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 12. 18.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">정새봄</b></td>
+                              <td><span class="nb">1958. 2. 14.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 12. 10.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">최다온</b></td>
+                              <td><span class="nb">1952. 7. 2.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 12. 3.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">윤솔</b></td>
+                              <td><span class="nb">1957. 5. 9.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 12. 3.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">문이슬</b></td>
+                              <td><span class="nb">1949. 10. 21.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 11. 28.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">배하람</b></td>
+                              <td><span class="nb">1953. 6. 11.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 11. 21.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">노은별</b></td>
+                              <td><span class="nb">1946. 8. 30.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 11. 14.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">황보미</b></td>
+                              <td><span class="nb">1962. 3. 4.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 10. 30.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">안가온</b></td>
+                              <td><span class="nb">1955. 12. 19.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 10. 24.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">유단비</b></td>
+                              <td><span class="nb">1950. 4. 27.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 10. 17.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">홍라온</b></td>
+                              <td><span class="nb">1947. 9. 2.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 10. 9.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">조은솔</b></td>
+                              <td><span class="nb">1959. 1. 15.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 9. 26.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">오나래</b></td>
+                              <td><span class="nb">1970. 9. 17.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="muted">기록 없음</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="tf"><span class="muted">1–50 / 312명</span><span class="pgr"><span class="ib "
+                            title="맨 처음" aria-label="맨 처음"><svg class="ic " width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" aria-hidden="true">
+                              <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />
+                            </svg></span><span class="ib " title="이전 쪽" aria-label="이전 쪽"><svg class="ic " width="18"
+                              height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="m15 18-6-6 6-6" />
+                            </svg></span><span class="pn on">1</span><span class="pn">2</span><span
+                            class="pn">3</span><span class="pn">4</span><span class="pn">5</span><span class="ib "
+                            title="다음 쪽" aria-label="다음 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" aria-hidden="true">
+                              <path d="m9 18 6-6-6-6" />
+                            </svg></span><span class="ib " title="맨 끝" aria-label="맨 끝"><svg class="ic " width="18"
+                              height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="m13 17 5-5-5-5M6 17l5-5-5-5" />
+                            </svg></span><span class="muted">7쪽</span></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <aside class="cpan"><b class="mk" style="left:-12px;top:-10px">1</b>
+                <div class="cph">
+                  <div>
+                    <h3>추가할 고객 점검</h3>
+                    <p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p>
+                  </div><span class="ib " title="닫기" aria-label="닫기"><svg class="ic " width="18" height="18"
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg></span>
+                </div>
+                <div class="csum" style="position:relative"><b class="mk" style="left:-34px;top:-2px">2</b><span
+                    class="cp">4명</span><span class="cp g">좋아요 2</span><span class="cp y">살펴볼 것 1</span><span
+                    class="cp r">오류 1</span><span class="muted hint" style="margin-left:auto"><kbd>↑</kbd><kbd>↓</kbd>
+                    <kbd>Enter</kbd> 고치기 <kbd>Delete</kbd> 빼기</span></div>
+                <div class="clist" style="position:relative"><b class="mk" style="left:-14px;top:2px">3</b>
+                  <div class="crow"><span class="cno">1</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>한가람</b><small><span class="nb">1952. 4. 3.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-3391</span></small></div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow"><span class="cno">2</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>오하늘</b><small><span class="nb">1960. 8. 19.</span> · 남 · 가나동 · 전화번호 없음</small>
+                      </div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow w"><span class="cno">3</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>박구름</b><small><span class="nb">1948. 3. 12.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-2817</span></small></div><span class="wn4"><svg class="ic " width="14"
+                          height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path
+                            d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z" />
+                          <path d="M12 9.5v4M12 17h.01" />
+                        </svg>이름·생년월일이 같은 고객이 이미 있어요(가나동 · 최근 방문 <span class="nb">2026. 12. 18.</span>). 다른 분이면 그대로
+                        둬요.</span>
+                    </div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow e kf"><span class="cno">4</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>서다온</b><small>1955-13-02 · 여 · 가나동 · <span
+                            class="nb">010-0000-6620</span></small></div><span class="er4"><svg class="ic " width="14"
+                          height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path
+                            d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z" />
+                          <path d="M12 9.5v4M12 17h.01" />
+                        </svg>생년월일이 맞지 않아요. 1955-03-02처럼 적어 주세요.</span>
+                    </div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                </div>
+                <div class="pft" style="position:relative"><b class="mk" style="left:-12px;top:-10px">4</b><span
+                    class="cmsg er">오류 1명을 고치거나 빼면 추가할 수 있어요.</span><span class="rw c" style="gap:8px"><span
+                      class="b s"><span>적는 곳으로</span><span class="bk"><kbd>Esc</kbd></span></span><span
+                      class="b p off"><span>4명 추가</span><span
+                        class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></span></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k4 sx">
+        <h3>같은 자리의 다른 모습</h3>
+        <p class="cap">오류 줄에서 Enter(고치기): 그 줄이 그 자리에서 칸으로 펼쳐져요. 자주 고치는 칸만 먼저 보이고, 나머지는 ‘펼치기’로</p>
+      </div>
+      <div class="k4 scr">
+        <div class="shellx" style="height:950px;position:relative">
+          <nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)" />
+              <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)" />
+              <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)" />
+              <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)" />
+            </svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+              </svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8" />
+              </svg>창구</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>기록</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+              </svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>잠금</span><span class="av">박</span></nav>
+          <div class="pmain">
+            <div class="phd cphd" style="position:relative">
+              <h2>고객</h2>
+              <div class="cact"><span class="b s"><svg class="ic up4 " width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg><span>엑셀 올리기</span></span><span class="b s"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg><span>내보내기</span></span><span class="b p"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5v14" />
+                  </svg><span>고객 추가</span></span></div>
+            </div>
+            <div class="csplit">
+              <div class="ccol2">
+                <div class="csr" style="position:relative">
+                  <div class="f" style="flex:1 1 0">
+                    <div class="in ph"><svg class="ic lead" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.6-3.6" />
+                      </svg><span class="v">고객 검색하기</span></div>
+                  </div><span style="position:relative"><span class="seg"><span class="">전체</span><span
+                        class="on">지원</span><span class="">중단</span><span class="">제외</span><span
+                        class="">사망</span></span></span>
+                </div>
+                <div class="tfw" style="position:relative">
+                  <div class="tfill">
+                    <div class="tw">
+                      <div class="tsc">
+                        <table class="t">
+                          <thead>
+                            <tr>
+                              <th class="">이름</th>
+                              <th class="">생년월일</th>
+                              <th class="">상태</th>
+                              <th class="">행정구역</th>
+                              <th class=" srt">최근 방문<svg class="ic " width="14" height="14" viewBox="0 0 24 24"
+                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round" aria-hidden="true">
+                                  <path d="m6 9 6 6 6-6" />
+                                </svg></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="">
+                              <td><b class="cnm">박구름</b></td>
+                              <td><span class="nb">1948. 3. 12.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 12. 18.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">한여름</b></td>
+                              <td><span class="nb">1961. 11. 30.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 12. 18.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">정새봄</b></td>
+                              <td><span class="nb">1958. 2. 14.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 12. 10.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">최다온</b></td>
+                              <td><span class="nb">1952. 7. 2.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 12. 3.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">윤솔</b></td>
+                              <td><span class="nb">1957. 5. 9.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 12. 3.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">문이슬</b></td>
+                              <td><span class="nb">1949. 10. 21.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 11. 28.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">배하람</b></td>
+                              <td><span class="nb">1953. 6. 11.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 11. 21.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">노은별</b></td>
+                              <td><span class="nb">1946. 8. 30.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 11. 14.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">황보미</b></td>
+                              <td><span class="nb">1962. 3. 4.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 10. 30.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">안가온</b></td>
+                              <td><span class="nb">1955. 12. 19.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 10. 24.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">유단비</b></td>
+                              <td><span class="nb">1950. 4. 27.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 10. 17.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">홍라온</b></td>
+                              <td><span class="nb">1947. 9. 2.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 10. 9.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">조은솔</b></td>
+                              <td><span class="nb">1959. 1. 15.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 9. 26.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">오나래</b></td>
+                              <td><span class="nb">1970. 9. 17.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="muted">기록 없음</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="tf"><span class="muted">1–50 / 312명</span><span class="pgr"><span class="ib "
+                            title="맨 처음" aria-label="맨 처음"><svg class="ic " width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" aria-hidden="true">
+                              <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />
+                            </svg></span><span class="ib " title="이전 쪽" aria-label="이전 쪽"><svg class="ic " width="18"
+                              height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="m15 18-6-6 6-6" />
+                            </svg></span><span class="pn on">1</span><span class="pn">2</span><span
+                            class="pn">3</span><span class="pn">4</span><span class="pn">5</span><span class="ib "
+                            title="다음 쪽" aria-label="다음 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" aria-hidden="true">
+                              <path d="m9 18 6-6-6-6" />
+                            </svg></span><span class="ib " title="맨 끝" aria-label="맨 끝"><svg class="ic " width="18"
+                              height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="m13 17 5-5-5-5M6 17l5-5-5-5" />
+                            </svg></span><span class="muted">7쪽</span></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <aside class="cpan">
+                <div class="cph">
+                  <div>
+                    <h3>추가할 고객 점검</h3>
+                    <p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p>
+                  </div><span class="ib " title="닫기" aria-label="닫기"><svg class="ic " width="18" height="18"
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg></span>
+                </div>
+                <div class="csum" style="position:relative"><span class="cp">4명</span><span class="cp g">좋아요
+                    2</span><span class="cp y">살펴볼 것 1</span><span class="cp r">오류 1</span><span class="muted hint"
+                    style="margin-left:auto"><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> 고치기 <kbd>Delete</kbd> 빼기</span>
+                </div>
+                <div class="clist" style="position:relative">
+                  <div class="crow"><span class="cno">1</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>한가람</b><small><span class="nb">1952. 4. 3.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-3391</span></small></div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow"><span class="cno">2</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>오하늘</b><small><span class="nb">1960. 8. 19.</span> · 남 · 가나동 · 전화번호 없음</small>
+                      </div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow w"><span class="cno">3</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>박구름</b><small><span class="nb">1948. 3. 12.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-2817</span></small></div><span class="wn4"><svg class="ic " width="14"
+                          height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path
+                            d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z" />
+                          <path d="M12 9.5v4M12 17h.01" />
+                        </svg>이름·생년월일이 같은 고객이 이미 있어요(가나동 · 최근 방문 <span class="nb">2026. 12. 18.</span>). 다른 분이면 그대로
+                        둬요.</span>
+                    </div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow open">
+                    <div class="ceh"><span class="cno">4</span><b>4번째 분 고치기</b></div>
+                    <div class="cef">
+                      <div class="frow">
+                        <div class="f" style="flex:1 1 0"><label>이름</label>
+                          <div class="in"><span class="v">서다온</span></div>
+                        </div>
+                        <div class="f" style="flex:1 1 0"><label>생년월일</label>
+                          <div class="in bad fo"><span class="v">1955-13-02</span><span class="caret"></span></div>
+                          <small class="er"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none"
+                              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                              aria-hidden="true">
+                              <path
+                                d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z" />
+                              <path d="M12 9.5v4M12 17h.01" />
+                            </svg>1955-03-02처럼 적어 주세요.</small>
+                        </div>
+                      </div>
+                      <div class="frow">
+                        <div class="f" style="flex:1 1 0"><label>성별</label><span class="seg"><span
+                              class="">모름</span><span class="">남</span><span class="on">여</span></span></div>
+                        <div class="f" style="flex:1 1 0"><label>전화번호</label>
+                          <div class="in"><span class="v"><span class="nb">010-0000-6620</span></span></div>
+                        </div>
+                      </div>
+                      <div class="frow">
+                        <div class="f" style="flex:0.75 1 0"><label>행정구역</label>
+                          <div class="in"><span class="v">가나동</span></div>
+                        </div>
+                        <div class="f" style="flex:1.6 1 0"><label>주소</label>
+                          <div class="in ph"><span class="v">도로명 주소</span></div>
+                        </div>
+                      </div><span class="cmore"><span class="b q sm"><svg class="ic " width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                          </svg><span>나머지 칸 펼치기(상태·구분·분류·비고)</span></span></span>
+                    </div>
+                    <div class="cer"><span class="b s sm"><span>취소</span><span
+                          class="bk"><kbd>Esc</kbd></span></span><span class="b p sm"><span>고치기 끝</span><span
+                          class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></div>
+                  </div>
+                </div>
+                <div class="pft" style="position:relative"><span class="cmsg">고치는 줄을 닫으면 추가할 수 있어요.</span><span
+                    class="rw c" style="gap:8px"><span class="b s"><span>적는 곳으로</span><span
+                        class="bk"><kbd>Esc</kbd></span></span><span class="b p off"><span>4명 추가</span><span
+                        class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></span></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k4 sx">
+        <h3>같은 자리의 다른 모습</h3>
+        <p class="cap">담당자일 때: 오류를 다 고치면 ‘N명 승인 요청’으로 한 번에 보내요</p>
+      </div>
+      <div class="k4 scr">
+        <div class="shellx" style="height:950px;position:relative">
+          <nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)" />
+              <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)" />
+              <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)" />
+              <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)" />
+            </svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+              </svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8" />
+              </svg>창구</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>기록</span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>잠금</span><span class="av">이</span></nav>
+          <div class="pmain">
+            <div class="phd cphd" style="position:relative">
+              <h2>고객</h2>
+              <div class="cact"><span class="b s"><svg class="ic up4 " width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg><span>엑셀 올리기</span></span><span class="b s"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg><span>내보내기</span></span><span class="b p"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5v14" />
+                  </svg><span>고객 추가</span></span></div>
+            </div>
+            <div class="csplit">
+              <div class="ccol2">
+                <div class="csr" style="position:relative">
+                  <div class="f" style="flex:1 1 0">
+                    <div class="in ph"><svg class="ic lead" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.6-3.6" />
+                      </svg><span class="v">고객 검색하기</span></div>
+                  </div>
+                </div>
+                <div class="tfw" style="position:relative">
+                  <div class="tfill">
+                    <div class="tw">
+                      <div class="tsc">
+                        <table class="t">
+                          <thead>
+                            <tr>
+                              <th class="">이름</th>
+                              <th class="">생년월일</th>
+                              <th class="">행정구역</th>
+                              <th class=" srt">최근 방문<svg class="ic " width="14" height="14" viewBox="0 0 24 24"
+                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round" aria-hidden="true">
+                                  <path d="m6 9 6 6 6-6" />
+                                </svg></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="">
+                              <td><b class="cnm">박구름</b></td>
+                              <td><span class="nb">1948. 3. 12.</span> <span class="muted">· 여</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 12. 18.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">한여름</b></td>
+                              <td><span class="nb">1961. 11. 30.</span> <span class="muted">· 남</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 12. 18.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">정새봄</b></td>
+                              <td><span class="nb">1958. 2. 14.</span> <span class="muted">· 남</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 12. 10.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">최다온</b></td>
+                              <td><span class="nb">1952. 7. 2.</span> <span class="muted">· 여</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 12. 3.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">윤솔</b></td>
+                              <td><span class="nb">1957. 5. 9.</span> <span class="muted">· 여</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 12. 3.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">문이슬</b></td>
+                              <td><span class="nb">1949. 10. 21.</span> <span class="muted">· 여</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 11. 28.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">배하람</b></td>
+                              <td><span class="nb">1953. 6. 11.</span> <span class="muted">· 남</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 11. 21.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">노은별</b></td>
+                              <td><span class="nb">1946. 8. 30.</span> <span class="muted">· 여</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 11. 14.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">황보미</b></td>
+                              <td><span class="nb">1962. 3. 4.</span> <span class="muted">· 여</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 10. 30.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">안가온</b></td>
+                              <td><span class="nb">1955. 12. 19.</span> <span class="muted">· 남</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 10. 24.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">유단비</b></td>
+                              <td><span class="nb">1950. 4. 27.</span> <span class="muted">· 여</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 10. 17.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">홍라온</b></td>
+                              <td><span class="nb">1947. 9. 2.</span> <span class="muted">· 남</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 10. 9.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">조은솔</b></td>
+                              <td><span class="nb">1959. 1. 15.</span> <span class="muted">· 여</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 9. 26.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">오나래</b></td>
+                              <td><span class="nb">1970. 9. 17.</span> <span class="muted">· 여</span></td>
+                              <td>다라동</td>
+                              <td><span class="muted">기록 없음</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="tf"><span class="muted">1–50 / 268명</span><span class="pgr"><span class="ib "
+                            title="맨 처음" aria-label="맨 처음"><svg class="ic " width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" aria-hidden="true">
+                              <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />
+                            </svg></span><span class="ib " title="이전 쪽" aria-label="이전 쪽"><svg class="ic " width="18"
+                              height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="m15 18-6-6 6-6" />
+                            </svg></span><span class="pn on">1</span><span class="pn">2</span><span
+                            class="pn">3</span><span class="pn">4</span><span class="pn">5</span><span class="ib "
+                            title="다음 쪽" aria-label="다음 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" aria-hidden="true">
+                              <path d="m9 18 6-6-6-6" />
+                            </svg></span><span class="ib " title="맨 끝" aria-label="맨 끝"><svg class="ic " width="18"
+                              height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="m13 17 5-5-5-5M6 17l5-5-5-5" />
+                            </svg></span><span class="muted">6쪽</span></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <aside class="cpan">
+                <div class="cph">
+                  <div>
+                    <h3>추가할 고객 점검</h3>
+                    <p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p>
+                  </div><span class="ib " title="닫기" aria-label="닫기"><svg class="ic " width="18" height="18"
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg></span>
+                </div>
+                <div class="csum" style="position:relative"><span class="cp">4명</span><span class="cp g">좋아요
+                    3</span><span class="cp y">살펴볼 것 1</span><span class="cp">오류 0</span><span class="muted hint"
+                    style="margin-left:auto"><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> 고치기 <kbd>Delete</kbd> 빼기</span>
+                </div>
+                <div class="clist" style="position:relative">
+                  <div class="crow"><span class="cno">1</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>한가람</b><small><span class="nb">1952. 4. 3.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-3391</span></small></div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow"><span class="cno">2</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>오하늘</b><small><span class="nb">1960. 8. 19.</span> · 남 · 가나동 · 전화번호 없음</small>
+                      </div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow w"><span class="cno">3</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>박구름</b><small><span class="nb">1948. 3. 12.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-2817</span></small></div><span class="wn4"><svg class="ic " width="14"
+                          height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path
+                            d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z" />
+                          <path d="M12 9.5v4M12 17h.01" />
+                        </svg>이름·생년월일이 같은 고객이 이미 있어요(가나동 · 최근 방문 <span class="nb">2026. 12. 18.</span>). 다른 분이면 그대로
+                        둬요.</span>
+                    </div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow"><span class="cno">4</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>서다온</b><small><span class="nb">1955. 3. 2.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-6620</span></small></div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                </div>
+                <div class="pft" style="position:relative"><span class="cmsg wn">모두 책임자에게 승인 요청으로 가요. 승인하면 목록에
+                    들어가요.</span><span class="rw c" style="gap:8px"><span class="b s"><span>적는 곳으로</span><span
+                        class="bk"><kbd>Esc</kbd></span></span><span class="b p fo"><span>4명 승인 요청</span><span
+                        class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></span></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k4 sx">
+        <h3>같은 자리의 다른 모습</h3>
+        <p class="cap">오류를 다 고친 뒤(책임자): 주 단추가 살아나고 처음 커서도 여기</p>
+      </div>
+      <div class="k4 scr">
+        <div class="shellx" style="height:950px;position:relative">
+          <nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)" />
+              <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)" />
+              <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)" />
+              <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)" />
+            </svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+              </svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8" />
+              </svg>창구</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>기록</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+              </svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>잠금</span><span class="av">박</span></nav>
+          <div class="pmain">
+            <div class="phd cphd" style="position:relative">
+              <h2>고객</h2>
+              <div class="cact"><span class="b s"><svg class="ic up4 " width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg><span>엑셀 올리기</span></span><span class="b s"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg><span>내보내기</span></span><span class="b p"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5v14" />
+                  </svg><span>고객 추가</span></span></div>
+            </div>
+            <div class="csplit">
+              <div class="ccol2">
+                <div class="csr" style="position:relative">
+                  <div class="f" style="flex:1 1 0">
+                    <div class="in ph"><svg class="ic lead" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.6-3.6" />
+                      </svg><span class="v">고객 검색하기</span></div>
+                  </div><span style="position:relative"><span class="seg"><span class="">전체</span><span
+                        class="on">지원</span><span class="">중단</span><span class="">제외</span><span
+                        class="">사망</span></span></span>
+                </div>
+                <div class="tfw" style="position:relative">
+                  <div class="tfill">
+                    <div class="tw">
+                      <div class="tsc">
+                        <table class="t">
+                          <thead>
+                            <tr>
+                              <th class="">이름</th>
+                              <th class="">생년월일</th>
+                              <th class="">상태</th>
+                              <th class="">행정구역</th>
+                              <th class=" srt">최근 방문<svg class="ic " width="14" height="14" viewBox="0 0 24 24"
+                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round" aria-hidden="true">
+                                  <path d="m6 9 6 6 6-6" />
+                                </svg></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="">
+                              <td><b class="cnm">박구름</b></td>
+                              <td><span class="nb">1948. 3. 12.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 12. 18.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">한여름</b></td>
+                              <td><span class="nb">1961. 11. 30.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 12. 18.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">정새봄</b></td>
+                              <td><span class="nb">1958. 2. 14.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 12. 10.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">최다온</b></td>
+                              <td><span class="nb">1952. 7. 2.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 12. 3.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">윤솔</b></td>
+                              <td><span class="nb">1957. 5. 9.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 12. 3.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">문이슬</b></td>
+                              <td><span class="nb">1949. 10. 21.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 11. 28.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">배하람</b></td>
+                              <td><span class="nb">1953. 6. 11.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 11. 21.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">노은별</b></td>
+                              <td><span class="nb">1946. 8. 30.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 11. 14.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">황보미</b></td>
+                              <td><span class="nb">1962. 3. 4.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 10. 30.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">안가온</b></td>
+                              <td><span class="nb">1955. 12. 19.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>가나동</td>
+                              <td><span class="nb">2026. 10. 24.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">유단비</b></td>
+                              <td><span class="nb">1950. 4. 27.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>사아동</td>
+                              <td><span class="nb">2026. 10. 17.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">홍라온</b></td>
+                              <td><span class="nb">1947. 9. 2.</span> <span class="muted">· 남</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="nb">2026. 10. 9.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">조은솔</b></td>
+                              <td><span class="nb">1959. 1. 15.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>마바동</td>
+                              <td><span class="nb">2026. 9. 26.</span></td>
+                            </tr>
+                            <tr class="">
+                              <td><b class="cnm">오나래</b></td>
+                              <td><span class="nb">1970. 9. 17.</span> <span class="muted">· 여</span></td>
+                              <td><span class="tg g">지원</span></td>
+                              <td>다라동</td>
+                              <td><span class="muted">기록 없음</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="tf"><span class="muted">1–50 / 312명</span><span class="pgr"><span class="ib "
+                            title="맨 처음" aria-label="맨 처음"><svg class="ic " width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" aria-hidden="true">
+                              <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />
+                            </svg></span><span class="ib " title="이전 쪽" aria-label="이전 쪽"><svg class="ic " width="18"
+                              height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="m15 18-6-6 6-6" />
+                            </svg></span><span class="pn on">1</span><span class="pn">2</span><span
+                            class="pn">3</span><span class="pn">4</span><span class="pn">5</span><span class="ib "
+                            title="다음 쪽" aria-label="다음 쪽"><svg class="ic " width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" aria-hidden="true">
+                              <path d="m9 18 6-6-6-6" />
+                            </svg></span><span class="ib " title="맨 끝" aria-label="맨 끝"><svg class="ic " width="18"
+                              height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="m13 17 5-5-5-5M6 17l5-5-5-5" />
+                            </svg></span><span class="muted">7쪽</span></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <aside class="cpan">
+                <div class="cph">
+                  <div>
+                    <h3>추가할 고객 점검</h3>
+                    <p>아직 저장 전이에요. 줄을 골라 고치거나 빼요.</p>
+                  </div><span class="ib " title="닫기" aria-label="닫기"><svg class="ic " width="18" height="18"
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg></span>
+                </div>
+                <div class="csum" style="position:relative"><span class="cp">4명</span><span class="cp g">좋아요
+                    3</span><span class="cp y">살펴볼 것 1</span><span class="cp">오류 0</span><span class="muted hint"
+                    style="margin-left:auto"><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> 고치기 <kbd>Delete</kbd> 빼기</span>
+                </div>
+                <div class="clist" style="position:relative">
+                  <div class="crow"><span class="cno">1</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>한가람</b><small><span class="nb">1952. 4. 3.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-3391</span></small></div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow"><span class="cno">2</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>오하늘</b><small><span class="nb">1960. 8. 19.</span> · 남 · 가나동 · 전화번호 없음</small>
+                      </div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow w"><span class="cno">3</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>박구름</b><small><span class="nb">1948. 3. 12.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-2817</span></small></div><span class="wn4"><svg class="ic " width="14"
+                          height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path
+                            d="M10.3 4.1 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z" />
+                          <path d="M12 9.5v4M12 17h.01" />
+                        </svg>이름·생년월일이 같은 고객이 이미 있어요(가나동 · 최근 방문 <span class="nb">2026. 12. 18.</span>). 다른 분이면 그대로
+                        둬요.</span>
+                    </div><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                  <div class="crow"><span class="cno">4</span>
+                    <div class="cbd">
+                      <div class="cl1"><b>서다온</b><small><span class="nb">1955. 3. 2.</span> · 여 · 가나동 · <span
+                            class="nb">010-0000-6620</span></small></div>
+                    </div><span class="cok" title="좋아요"><svg class="ic " width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span><span class="ca2"><span class="ib " title="고치기" aria-label="고치기"><svg class="ic "
+                          width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg></span><span class="ib " title="빼기" aria-label="빼기"><svg class="ic " width="18"
+                          height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12" />
+                        </svg></span></span>
+                  </div>
+                </div>
+                <div class="pft" style="position:relative"><span class="cmsg">살펴볼 것이 있는 줄도 그대로 추가돼요.</span><span
+                    class="rw c" style="gap:8px"><span class="b s"><span>적는 곳으로</span><span
+                        class="bk"><kbd>Esc</kbd></span></span><span class="b p fo"><span>4명 추가</span><span
+                        class="bk"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></span></span></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k4 sbody">
+        <section>
+          <h2>항목 설명</h2>
+          <table class="st">
+            <tr>
+              <td><b class="mk st">1</b></td>
+              <th>점검 판</th>
+              <td>추가 판이 같은 자리·같은 크기에서 점검 판으로 바뀌어요. 왼쪽 표도 그대로라 화면이 줄었다 늘었다 하지 않아요. 아직 저장 전이라고 머리에 한 줄.</td>
+            </tr>
+            <tr>
+              <td><b class="mk st">2</b></td>
+              <th>세는 줄</th>
+              <td>모두 N명 / 좋아요 / 살펴볼 것 / 오류를 작은 꼬리표로. 오른쪽에 키 안내.</td>
+            </tr>
+            <tr>
+              <td><b class="mk st">3</b></td>
+              <th>점검 목록</th>
+              <td>적은 순서대로 한 줄씩: 이름과 생년월일·성별·행정구역·전화번호. 좋아요는 오른쪽 초록 체크만, 살펴볼 것(노랑, 막지 않음: 이름·생년월일이 같은 고객이 이미 있음, 적어 둔 분끼리
+                같음)과 오류(빨강, 막음: 빈 칸·형식)는 아래 한 줄로 까닭. Enter면 그 줄이 그 자리에서 칸으로 펼쳐져 고쳐요(고치기 끝 Ctrl+Enter, 취소 Esc). Delete로
+                빼기. 많으면 목록만 스크롤돼요.</td>
+            </tr>
+            <tr>
+              <td><b class="mk st">4</b></td>
+              <th>판 아래</th>
+              <td>왼쪽에 막힌 까닭이나 안내(담당자는 노랑: 모두 승인 요청으로 가요), 오른쪽에 적는 곳으로(Esc) · 책임자 ‘N명 추가’, 담당자 ‘N명 승인 요청’(Ctrl+Enter).
+              </td>
+            </tr>
+          </table>
+        </section>
+        <section>
+          <h2>상태와 문구</h2>
+          <ul>
+            <li>책임자 추가: ‘고객 4명을 추가했어요.’ 목록으로 돌아가 새 고객이 맨 위에 연초록으로 잠깐 보여요.</li>
+            <li>담당자: ‘4명 승인 요청을 보냈어요. 책임자가 승인하면 반영돼요.’ 요청은 한 명씩 승인·거부돼요(관리 탭 요청 목록과 내 정보의 ‘내 요청’에서도 한 명씩).</li>
+            <li>같은 분이 이미 있다는 줄을 그대로 두면 새 고객으로 추가돼요. 같은 분이면 빼고, 있는 고객을 열어 고쳐 주세요.</li>
+            <li>저장하는 사이 오류가 생기면(연결 끊김 등) 한 명도 저장하지 않고 이 화면에 남아요(반만 들어가지 않게).</li>
+          </ul>
+        </section>
+        <section class="two">
+          <div>
+            <h2>고른 까닭</h2>
+            <p>점검을 입력 판과 같은 자리·같은 크기에 두어, 적기와 점검을 오가도 화면이 줄었다 늘었다 하지 않게 했어요. 여러 분을 한꺼번에 넣을수록 생년월일 오타나 이미 있는 분을 또 만드는 실수가
+              섞이기 쉬워요. 쌓는 동안은 흐름을 끊지 않고, 저장(승인 요청) 직전에 한 화면에서 모두 보게 했어요. 같은 분 확인은 CUS-05 띠와 같은 뜻이라 막지 않고 노랑으로만 알려요.</p>
+          </div>
+          <div>
+            <h2>빠지지 않게 확인한 흐름</h2>
+            <p>엑셀 미리 보기(CUS-08)와 같은 규칙이에요: 세는 줄, 줄마다 결과, 오류가 있으면 막기, 담당자는 승인 요청. 다른 점은 판 크기 안에서 보이고, 줄을 그 자리에서 펼쳐 고치거나 뺄
+              수 있다는 것(12월 20일 지적: 점검이 넓게 펼쳐지면 피로함).</p>
+          </div>
+        </section>
+      </div>
+      <div class="snav"><a href="CUS-09.html">← CUS-09 고객 여러 명 이어서 추가</a><a href="cus.html">고객 목차</a><a
+          href="prd.html">상품 목차 →</a></div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,10 +1,627 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1920"><meta name="robots" content="noindex"><title>AD-01 승인 요청 · FoodBank POS 시안 4판</title>
-<link rel="stylesheet" href="fonts/asta-sans/index.css">
-<link rel="stylesheet" href="k4.css?v=1797768637568"></head><body><div class="frame"><div class="spec4"><div class="snav"><a href="me.html">← 내 정보 목차</a><a href="adm.html">관리 목차</a><a href="AD-02.html">AD-02 요청 자세히 보기 →</a></div>
-<div class="k4 smeta"><div><span class="sid">AD-01</span><h1>승인 요청</h1></div><dl><div><dt>경로</dt><dd>/admin</dd></div><div><dt>쓰는 사람</dt><dd>책임자</dd></div><div><dt>들어오는 길</dt><dd>옆 줄 ‘관리’를 누를 때(처음 열리는 탭). 알림 탭의 ‘승인 요청으로’</dd></div></dl></div>
-<div class="k4 scr"><div class="shellx" style="height:950px;position:relative"><nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)"/></svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠금</span><span class="av">박</span></nav><div class="pmain"><div class="phd" style="position:relative"><h2>승인 요청</h2><div class="ut"><span class="on">승인 요청<em class="tbd">11</em></span><span class="">사용자 관리<em class="tbd">1</em></span><span class="">알림<em class="tbd">15</em></span><span class="">데이터 관리</span><span class="">감사 기록</span></div><b class="mk" style="right:-10px;top:-6px">4</b></div><div class="rtool"><span style="position:relative"><b class="mk" style="left:-12px;top:-12px">1</b><span class="seg"><span class="on">대기 11</span><span class="">승인</span><span class="">거부</span><span class="">취소</span></span></span><span class="muted" style="font-size:14px">오래 기다린 요청이 아래에 있어요.</span><span style="margin-left:auto;position:relative"><b class="mk" style="left:-12px;top:-10px">2</b><span class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span>새로 고침</span></span></span></div><div class="tfw" style="position:relative"><b class="mk" style="left:-12px;top:-10px">3</b><div class="tfill"><div class="tw"><div class="tsc"><table class="t"><thead><tr><th class=""><span class="ck"><i></i></span></th><th class="">요청 시각</th><th class="">요청자</th><th class="">유형</th><th class="">대상</th><th class="">내용</th><th class=""></th></tr></thead><tbody><tr class="hov"><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 18. 16:05</span></span></td><td>이수아</td><td><span class="tg ">고객 수정</span></td><td><b class="cnm">한여름</b> <span class="muted"><span class="nb">1961. 11. 30.</span></span></td><td><span class="msum">전화번호 <span class="nb">010-0000-4471</span> → <span class="nb">010-0000-4479</span></span><span class="msub">같이 고친 비고는 바로 저장됨</span></td><td class="num"><span class="aacts"><span class="b d sm"><span>거부</span></span><span class="b p sm"><span>승인</span></span></span></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 18. 15:58</span></span></td><td>이수아</td><td><span class="tg ">제공 내역 수정</span></td><td><b class="cnm">박구름</b> <span class="muted"><span class="nb">12. 18. 15:42</span> 제공</span></td><td><span class="msum">처리자 이수아 → 박지원</span></td><td class="num"></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 18. 14:20</span></span></td><td>이수아</td><td><span class="tg g">고객 등록</span></td><td><b class="cnm">문가을</b> <span class="muted"><span class="nb">1951. 2. 3.</span></span></td><td><span class="msum">새 고객 · 가나동 · 지원</span><span class="msub">함께 보낸 3명 중 1</span></td><td class="num"></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 18. 14:20</span></span></td><td>이수아</td><td><span class="tg g">고객 등록</span></td><td><b class="cnm">정하린</b> <span class="muted"><span class="nb">1963. 7. 19.</span></span></td><td><span class="msum">새 고객 · 다라동 · 지원</span><span class="msub">함께 보낸 3명 중 2</span></td><td class="num"></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 18. 14:20</span></span></td><td>이수아</td><td><span class="tg g">고객 등록</span></td><td><b class="cnm">백시온</b> <span class="muted"><span class="nb">1958. 10. 2.</span></span></td><td><span class="msum">새 고객 · 사아동 · 지원</span><span class="msub">함께 보낸 3명 중 3</span></td><td class="num"></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 18. 11:02</span></span></td><td>최도윤</td><td><span class="tg ">고객 수정</span></td><td><b class="cnm">서다온</b> <span class="muted"><span class="nb">1955. 4. 12.</span></span></td><td><span class="msum">상태 지원 → 중단 · 이용자구분 차상위계층 → 저소득층</span></td><td class="num"></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 18. 10:40</span></span></td><td>최도윤</td><td><span class="tg g">고객 엑셀 올리기</span></td><td><b class="cnm">12월 명단(최종).xlsx</b> <span class="muted">48명</span></td><td><span class="msum">새 6명 · 고칠 42명 · 상태: 모두 지원으로</span><span class="msub">명단에 없는 지원 고객 12명 중단</span></td><td class="num"></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 17. 17:15</span></span></td><td>정다솜</td><td><span class="tg r">상품 삭제</span></td><td><b class="cnm">떡 소분 1kg</b> <span class="muted">곡물 · 2점</span></td><td><span class="msum">상품 지우기</span><span class="msub">메인 PC에서</span></td><td class="num"></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 17. 16:30</span></span></td><td>최도윤</td><td><span class="tg r">생명사랑 취소</span></td><td><b class="cnm">오하늘</b> <span class="muted"><span class="nb">12. 11. 13:20</span> 제공</span></td><td><span class="msum">생명사랑 표시만 떼기 · 4분기</span></td><td class="num"></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 17. 15:10</span></span></td><td>이수아</td><td><span class="tg r">제공 내역 삭제</span></td><td><b class="cnm">한가람</b> <span class="muted"><span class="nb">12. 17. 11:40</span> 제공</span></td><td><span class="msum">쌀 10kg 외 1개 · 8점</span></td><td class="num"></td></tr><tr class=""><td><span class="ck"><i></i></span></td><td><span class="nw"><span class="nb">12. 17. 14:00</span></span></td><td>정다솜</td><td><span class="tg r">고객 삭제</span></td><td><b class="cnm">유바다</b> <span class="muted"><span class="nb">1940. 5. 2.</span></span></td><td><span class="msum">고객 지우기</span><span class="msub">메인 PC에서</span></td><td class="num"></td></tr></tbody></table></div><div class="tf"><span class="muted hint"><kbd>↑</kbd><kbd>↓</kbd> 옮기기 · <kbd>Space</kbd> 고르기 · <kbd>Enter</kbd> 자세히 보기</span><span class="muted">대기 11건</span></div></div></div></div></div></div></div>
-<div class="k4 sx"><h3>같은 자리의 다른 모습</h3><p class="cap">처리된 요청 보기(상태 ‘거부’): 처리한 사람 · 시각과 사유</p></div><div class="k4 scr"><div class="shellx" style="height:950px;position:relative"><nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)"/></svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠금</span><span class="av">박</span></nav><div class="pmain"><div class="phd" style="position:relative"><h2>승인 요청</h2><div class="ut"><span class="on">승인 요청<em class="tbd">11</em></span><span class="">사용자 관리<em class="tbd">1</em></span><span class="">알림<em class="tbd">15</em></span><span class="">데이터 관리</span><span class="">감사 기록</span></div></div><div class="rtool"><span style="position:relative"><span class="seg"><span class="">대기 11</span><span class="">승인</span><span class="on">거부</span><span class="">취소</span></span></span><span class="muted" style="font-size:14px">최근 200건까지 보여요.</span><span style="margin-left:auto;position:relative"><span class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span>새로 고침</span></span></span></div><div class="tfw"><div class="tfill"><div class="tw"><div class="tsc"><table class="t"><thead><tr><th class="">요청 시각</th><th class="">요청자</th><th class="">유형</th><th class="">대상</th><th class="">내용</th><th class="">처리</th></tr></thead><tbody><tr class="hov"><td><span class="nw"><span class="nb">12. 16. 10:15</span></span></td><td>최도윤</td><td><span class="tg g">고객 엑셀 올리기</span></td><td><b class="cnm">12월 명단.xlsx</b> <span class="muted">48명</span></td><td><span class="msum">모두 지원으로 · 명단에 없는 지원 고객 12명 중단</span></td><td><span class="mres"><span class="tg r">거부</span><span class="muted">박지원 · <span class="nb">12. 16. 15:40</span></span></span><span class="mwhy">사유: 명단에 빠진 분이 있어요. 12월 최종 명단으로 다시 올려 주세요.</span></td></tr><tr class=""><td><span class="nw"><span class="nb">12. 11. 14:00</span></span></td><td>이수아</td><td><span class="tg r">제공 내역 삭제</span></td><td><b class="cnm">한가람</b> <span class="muted"><span class="nb">12. 11. 11:40</span> 제공</span></td><td><span class="msum">쌀 10kg 외 1개 · 8점</span></td><td><span class="mres"><span class="tg r">거부</span><span class="muted">박지원 · <span class="nb">12. 11. 16:30</span></span></span><span class="mwhy"><span class="muted">사유를 적지 않았어요.</span></span></td></tr><tr class=""><td><span class="nw"><span class="nb">12. 9. 09:30</span></span></td><td>정다솜</td><td><span class="tg ">고객 수정</span></td><td><b class="cnm">강하늬</b> <span class="muted"><span class="nb">1949. 1. 9.</span></span></td><td><span class="msum">이용자분류 일반 → 긴급</span></td><td><span class="mres"><span class="tg r">거부</span><span class="muted">김하준 · <span class="nb">12. 9. 11:05</span></span></span><span class="mwhy">사유: 긴급은 동 주민센터 의뢰서가 온 뒤에 바꿔 주세요.</span></td></tr></tbody></table></div><div class="tf"><span class="muted hint"><kbd>↑</kbd><kbd>↓</kbd> 옮기기 · <kbd>Enter</kbd> 자세히 보기</span><span class="muted">거부 3건 · 최근 200건까지</span></div></div></div></div></div></div></div><div class="k4 sx"><h3>같은 자리의 다른 모습</h3><p class="cap">기다리는 요청이 없을 때</p></div><div class="k4 scr"><div class="shellx" style="height:950px;position:relative"><nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)"/></svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>관리<em>1</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠금</span><span class="av">박</span></nav><div class="pmain"><div class="phd" style="position:relative"><h2>승인 요청</h2><div class="ut"><span class="on">승인 요청</span><span class="">사용자 관리<em class="tbd">1</em></span><span class="">알림<em class="tbd">15</em></span><span class="">데이터 관리</span><span class="">감사 기록</span></div></div><div class="rtool"><span style="position:relative"><span class="seg"><span class="on">대기</span><span class="">승인</span><span class="">거부</span><span class="">취소</span></span></span><span class="muted" style="font-size:14px">오래 기다린 요청이 아래에 있어요.</span><span style="margin-left:auto;position:relative"><span class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span>새로 고침</span></span></span></div><div class="tfill"><div class="tw scard"><div class="empty"><svg class="gb" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:none;stroke:var(--logo-line);stroke-width:1.6px"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:none;stroke:var(--logo-line);stroke-width:1.6px"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:none;stroke:var(--logo-line);stroke-width:1.6px"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:none;stroke:var(--logo-line);stroke-width:1.6px"/></svg><b>기다리는 승인 요청이 없어요</b><p>담당자가 고객 추가 · 고치기처럼 승인이 필요한 일을 하면 여기에 쌓이고, 옆 줄 ‘관리’에 숫자가 붙어요.</p></div></div></div></div></div></div><div class="k4 sx"><h3>같은 자리의 다른 모습</h3><p class="cap">불러오지 못했을 때</p></div><div class="k4 scr"><div class="shellx" style="height:950px;position:relative"><nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)"/></svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠금</span><span class="av">박</span></nav><div class="pmain"><div class="phd" style="position:relative"><h2>승인 요청</h2><div class="ut"><span class="on">승인 요청<em class="tbd">11</em></span><span class="">사용자 관리<em class="tbd">1</em></span><span class="">알림<em class="tbd">15</em></span><span class="">데이터 관리</span><span class="">감사 기록</span></div></div><div class="rtool"><span style="position:relative"><span class="seg"><span class="on">대기 11</span><span class="">승인</span><span class="">거부</span><span class="">취소</span></span></span><span class="muted" style="font-size:14px">오래 기다린 요청이 아래에 있어요.</span><span style="margin-left:auto;position:relative"><span class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span>새로 고침</span></span></span></div><div class="tfill"><div class="tw scard"><div class="errb" role="alert"><span class="eic"><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.5M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 11 5"/><path d="M12 20h.01"/></svg></span><b>승인 요청을 불러오지 못했어요</b><p>메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.</p><span class="b s fo"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span>다시 불러오기</span></span></div></div></div></div></div></div><div class="k4 sx"><h3>같은 자리의 다른 모습</h3><p class="cap">담당자가 주소로 들어왔을 때: 옆 줄에 ‘관리’가 없고, 막힘 화면</p></div><div class="k4 scr"><div class="shellx" style="height:950px"><nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)"/></svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠금</span><span class="av">이</span></nav><div class="pmain"><div class="tfill"><div class="tw scard"><div class="empty"><svg class="ic " width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>책임자만 볼 수 있어요</b><p>필요하면 책임자에게 요청하세요.</p><span class="b s fo"><span>오늘로 가기</span></span></div></div></div></div></div></div>
-<div class="k4 sbody"><section><h2>항목 설명</h2><table class="st"><tr><td><b class="mk st">1</b></td><th>상태 고르기</th><td>대기(숫자) · 승인 · 거부 · 취소. 처음엔 대기. 대기 아닌 목록은 최근 200건까지, 맨 끝 칸이 ‘처리’(처리한 사람 · 시각, 거부면 둘째 줄에 사유).</td></tr><tr><td><b class="mk st">2</b></td><th>새로 고침</th><td>다른 책임자가 처리했거나 새 요청이 왔을 때. 1분마다, 이 창으로 돌아올 때도 저절로 다시 불러와요.</td></tr><tr><td><b class="mk st">3</b></td><th>요청 표</th><td>고르기 · 요청 시각 · 요청자 · 유형(등록 · 올리기 초록, 지우기 · 취소 빨강) · 대상 · 내용(바뀌는 칸 요약, 둘째 줄에 꼬리말). 유형은 여덟 가지(고객 등록 · 고객 수정 · 고객 삭제 · 고객 엑셀 올리기 · 제공 내역 수정 · 제공 내역 삭제 · 생명사랑 취소 · 상품 삭제). 오래된 요청이 아래. 고른 줄 끝에만 ‘거부’ · ‘승인’. ↑↓ 옮기기, Space 고르기(AD-06), Enter 오른쪽 판(AD-02).</td></tr><tr><td><b class="mk st">4</b></td><th>탭</th><td>승인 요청 · 사용자 관리 · 알림 · 데이터 관리 · 감사 기록. 숫자는 대기 요청 수 · 승인 대기 계정 수 · 확인 안 한 알림 수. 옆 줄 ‘관리’의 숫자는 대기 요청 + 승인 대기 계정.</td></tr></table></section>
-<section><h2>상태와 문구</h2><ul><li>고객 비고를 같이 고친 요청(#34): 내용에 비고는 없고 ‘같이 고친 비고는 바로 저장됨’ 꼬리말.</li><li>여러 명을 한 번에 보낸 고객 등록(#38): 한 명이 한 줄, ‘함께 보낸 3명 중 1’ 꼬리말. 승인 · 거부도 한 명씩.</li><li>상태 · 이용자구분 · 이용자분류를 바꾸는 요청(#35): 바뀌는 칸이 그대로 내용에. 엑셀 올리기는 새 · 고칠 숫자, 고른 상태 처리 방식, 중단될 고객 수 꼬리말.</li><li>메인 PC에서 고른 직원이 보낸 요청: 요청자는 그 직원, 꼬리말 ‘메인 PC에서’.</li><li>불러오는 중: 표 줄 자리에 회색 막대 / 없음 / 불러오지 못함 / 담당자 막힘: 아래 ‘같은 자리의 다른 모습’.</li></ul></section>
-<section class="two"><div><h2>고른 까닭</h2><p>책임자가 관리 탭에 오는 까닭은 대부분 ‘쌓인 승인 요청 처리’라서, 지금 앱의 첫 탭(사용자 관리) 대신 승인 요청을 먼저 열어요. 승인 · 거부 단추를 줄마다 늘어놓지 않고 고른 줄에만 두어 잘못 누를 일을 줄였어요.</p></div><div><h2>빠지지 않게 확인한 흐름</h2><p>예전 앱: 관리자 설정의 ‘승인 요청’ 탭(체크 · 요청시각 · 요청자 · 유형 · 대상 · 내용 · 승인/거부, 선택 승인 · 선택 거부, 새로고침), 페이지를 열 때마다 ‘관리자 확인 필요’ 창, 관리자 인증(보안 확인) 모달. 지금 앱: 상태 고르기(대기 · 승인 · 거부 · 취소), 유형 여덟 가지, 처리 칸 · 사유, 최근 200건, 메뉴 배지. 그대로 따르고 탭 순서만 바꿨어요. 로그인이 없어져서 관리자 인증 모달은 없어요(메인 PC에서는 책임자 5분 잠금).</p></div></section></div>
-<div class="snav"><a href="me.html">← 내 정보 목차</a><a href="adm.html">관리 목차</a><a href="AD-02.html">AD-02 요청 자세히 보기 →</a></div></div></div></body></html>
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920">
+  <meta name="robots" content="noindex">
+  <title>AD-01 승인 요청 · FoodBank POS 시안 4판</title>
+  <link rel="stylesheet" href="fonts/asta-sans/index.css">
+  <link rel="stylesheet" href="k4.css?v=1797768637568">
+</head>
+
+<body>
+  <div class="frame">
+    <div class="spec4">
+      <div class="snav"><a href="me.html">← 내 정보 목차</a><a href="adm.html">관리 목차</a><a href="AD-02.html">AD-02 요청 자세히 보기
+          →</a></div>
+      <div class="k4 smeta">
+        <div><span class="sid">AD-01</span>
+          <h1>승인 요청</h1>
+        </div>
+        <dl>
+          <div>
+            <dt>경로</dt>
+            <dd>/admin</dd>
+          </div>
+          <div>
+            <dt>쓰는 사람</dt>
+            <dd>책임자</dd>
+          </div>
+          <div>
+            <dt>들어오는 길</dt>
+            <dd>옆 줄 ‘관리’를 누를 때(처음 열리는 탭). 알림 탭의 ‘승인 요청으로’</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="k4 scr">
+        <div class="shellx" style="height:950px;position:relative">
+          <nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)" />
+              <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)" />
+              <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)" />
+              <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)" />
+            </svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+              </svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8" />
+              </svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>기록</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+              </svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>잠금</span><span class="av">박</span></nav>
+          <div class="pmain">
+            <div class="phd" style="position:relative">
+              <h2>승인 요청</h2>
+              <div class="ut"><span class="on">승인 요청<em class="tbd">11</em></span><span class="">사용자 관리<em
+                    class="tbd">1</em></span><span class="">알림<em class="tbd">15</em></span><span class="">데이터
+                  관리</span><span class="">감사 기록</span></div><b class="mk" style="right:-10px;top:-6px">4</b>
+            </div>
+            <div class="rtool"><span style="position:relative"><b class="mk" style="left:-12px;top:-12px">1</b><span
+                  class="seg"><span class="on">대기 11</span><span class="">승인</span><span class="">거부</span><span
+                    class="">취소</span></span></span><span class="muted" style="font-size:14px">오래 기다린 요청이 아래에
+                있어요.</span><span style="margin-left:auto;position:relative"><b class="mk"
+                  style="left:-12px;top:-10px">2</b><span class="b s"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
+                  </svg><span>새로 고침</span></span></span></div>
+            <div class="tfw" style="position:relative"><b class="mk" style="left:-12px;top:-10px">3</b>
+              <div class="tfill">
+                <div class="tw">
+                  <div class="tsc">
+                    <table class="t">
+                      <thead>
+                        <tr>
+                          <th class=""><span class="ck"><i></i></span></th>
+                          <th class="">요청 시각</th>
+                          <th class="">요청자</th>
+                          <th class="">유형</th>
+                          <th class="">대상</th>
+                          <th class="">내용</th>
+                          <th class=""></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="hov">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 18. 16:05</span></span></td>
+                          <td>이수아</td>
+                          <td><span class="tg ">고객 수정</span></td>
+                          <td><b class="cnm">한여름</b> <span class="muted"><span class="nb">1961. 11. 30.</span></span>
+                          </td>
+                          <td><span class="msum">전화번호 <span class="nb">010-0000-4471</span> → <span
+                                class="nb">010-0000-4479</span></span><span class="msub">같이 고친 비고는 바로 저장됨</span></td>
+                          <td class="num"><span class="aacts"><span class="b d sm"><span>거부</span></span><span
+                                class="b p sm"><span>승인</span></span></span></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 18. 15:58</span></span></td>
+                          <td>이수아</td>
+                          <td><span class="tg ">제공 내역 수정</span></td>
+                          <td><b class="cnm">박구름</b> <span class="muted"><span class="nb">12. 18. 15:42</span> 제공</span>
+                          </td>
+                          <td><span class="msum">처리자 이수아 → 박지원</span></td>
+                          <td class="num"></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 18. 14:20</span></span></td>
+                          <td>이수아</td>
+                          <td><span class="tg g">고객 등록</span></td>
+                          <td><b class="cnm">문가을</b> <span class="muted"><span class="nb">1951. 2. 3.</span></span></td>
+                          <td><span class="msum">새 고객 · 가나동 · 지원</span><span class="msub">함께 보낸 3명 중 1</span></td>
+                          <td class="num"></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 18. 14:20</span></span></td>
+                          <td>이수아</td>
+                          <td><span class="tg g">고객 등록</span></td>
+                          <td><b class="cnm">정하린</b> <span class="muted"><span class="nb">1963. 7. 19.</span></span>
+                          </td>
+                          <td><span class="msum">새 고객 · 다라동 · 지원</span><span class="msub">함께 보낸 3명 중 2</span></td>
+                          <td class="num"></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 18. 14:20</span></span></td>
+                          <td>이수아</td>
+                          <td><span class="tg g">고객 등록</span></td>
+                          <td><b class="cnm">백시온</b> <span class="muted"><span class="nb">1958. 10. 2.</span></span>
+                          </td>
+                          <td><span class="msum">새 고객 · 사아동 · 지원</span><span class="msub">함께 보낸 3명 중 3</span></td>
+                          <td class="num"></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 18. 11:02</span></span></td>
+                          <td>최도윤</td>
+                          <td><span class="tg ">고객 수정</span></td>
+                          <td><b class="cnm">서다온</b> <span class="muted"><span class="nb">1955. 4. 12.</span></span>
+                          </td>
+                          <td><span class="msum">상태 지원 → 중단 · 이용자구분 차상위계층 → 저소득층</span></td>
+                          <td class="num"></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 18. 10:40</span></span></td>
+                          <td>최도윤</td>
+                          <td><span class="tg g">고객 엑셀 올리기</span></td>
+                          <td><b class="cnm">12월 명단(최종).xlsx</b> <span class="muted">48명</span></td>
+                          <td><span class="msum">새 6명 · 고칠 42명 · 상태: 모두 지원으로</span><span class="msub">명단에 없는 지원 고객 12명
+                              중단</span></td>
+                          <td class="num"></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 17. 17:15</span></span></td>
+                          <td>정다솜</td>
+                          <td><span class="tg r">상품 삭제</span></td>
+                          <td><b class="cnm">떡 소분 1kg</b> <span class="muted">곡물 · 2점</span></td>
+                          <td><span class="msum">상품 지우기</span><span class="msub">메인 PC에서</span></td>
+                          <td class="num"></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 17. 16:30</span></span></td>
+                          <td>최도윤</td>
+                          <td><span class="tg r">생명사랑 취소</span></td>
+                          <td><b class="cnm">오하늘</b> <span class="muted"><span class="nb">12. 11. 13:20</span> 제공</span>
+                          </td>
+                          <td><span class="msum">생명사랑 표시만 떼기 · 4분기</span></td>
+                          <td class="num"></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 17. 15:10</span></span></td>
+                          <td>이수아</td>
+                          <td><span class="tg r">제공 내역 삭제</span></td>
+                          <td><b class="cnm">한가람</b> <span class="muted"><span class="nb">12. 17. 11:40</span> 제공</span>
+                          </td>
+                          <td><span class="msum">쌀 10kg 외 1개 · 8점</span></td>
+                          <td class="num"></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="ck"><i></i></span></td>
+                          <td><span class="nw"><span class="nb">12. 17. 14:00</span></span></td>
+                          <td>정다솜</td>
+                          <td><span class="tg r">고객 삭제</span></td>
+                          <td><b class="cnm">유바다</b> <span class="muted"><span class="nb">1940. 5. 2.</span></span></td>
+                          <td><span class="msum">고객 지우기</span><span class="msub">메인 PC에서</span></td>
+                          <td class="num"></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="tf"><span class="muted hint"><kbd>↑</kbd><kbd>↓</kbd> 옮기기 · <kbd>Space</kbd> 고르기 ·
+                      <kbd>Enter</kbd> 자세히 보기</span><span class="muted">대기 11건</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k4 sx">
+        <h3>같은 자리의 다른 모습</h3>
+        <p class="cap">처리된 요청 보기(상태 ‘거부’): 처리한 사람 · 시각과 사유</p>
+      </div>
+      <div class="k4 scr">
+        <div class="shellx" style="height:950px;position:relative">
+          <nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)" />
+              <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)" />
+              <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)" />
+              <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)" />
+            </svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+              </svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8" />
+              </svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>기록</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+              </svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>잠금</span><span class="av">박</span></nav>
+          <div class="pmain">
+            <div class="phd" style="position:relative">
+              <h2>승인 요청</h2>
+              <div class="ut"><span class="on">승인 요청<em class="tbd">11</em></span><span class="">사용자 관리<em
+                    class="tbd">1</em></span><span class="">알림<em class="tbd">15</em></span><span class="">데이터
+                  관리</span><span class="">감사 기록</span></div>
+            </div>
+            <div class="rtool"><span style="position:relative"><span class="seg"><span class="">대기 11</span><span
+                    class="">승인</span><span class="on">거부</span><span class="">취소</span></span></span><span
+                class="muted" style="font-size:14px">최근 200건까지 보여요.</span><span
+                style="margin-left:auto;position:relative"><span class="b s"><svg class="ic " width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
+                  </svg><span>새로 고침</span></span></span></div>
+            <div class="tfw">
+              <div class="tfill">
+                <div class="tw">
+                  <div class="tsc">
+                    <table class="t">
+                      <thead>
+                        <tr>
+                          <th class="">요청 시각</th>
+                          <th class="">요청자</th>
+                          <th class="">유형</th>
+                          <th class="">대상</th>
+                          <th class="">내용</th>
+                          <th class="">처리</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="hov">
+                          <td><span class="nw"><span class="nb">12. 16. 10:15</span></span></td>
+                          <td>최도윤</td>
+                          <td><span class="tg g">고객 엑셀 올리기</span></td>
+                          <td><b class="cnm">12월 명단.xlsx</b> <span class="muted">48명</span></td>
+                          <td><span class="msum">모두 지원으로 · 명단에 없는 지원 고객 12명 중단</span></td>
+                          <td><span class="mres"><span class="tg r">거부</span><span class="muted">박지원 · <span
+                                  class="nb">12. 16. 15:40</span></span></span><span class="mwhy">사유: 명단에 빠진 분이 있어요. 12월
+                              최종 명단으로 다시 올려 주세요.</span></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="nw"><span class="nb">12. 11. 14:00</span></span></td>
+                          <td>이수아</td>
+                          <td><span class="tg r">제공 내역 삭제</span></td>
+                          <td><b class="cnm">한가람</b> <span class="muted"><span class="nb">12. 11. 11:40</span> 제공</span>
+                          </td>
+                          <td><span class="msum">쌀 10kg 외 1개 · 8점</span></td>
+                          <td><span class="mres"><span class="tg r">거부</span><span class="muted">박지원 · <span
+                                  class="nb">12. 11. 16:30</span></span></span><span class="mwhy"><span
+                                class="muted">사유를 적지 않았어요.</span></span></td>
+                        </tr>
+                        <tr class="">
+                          <td><span class="nw"><span class="nb">12. 9. 09:30</span></span></td>
+                          <td>정다솜</td>
+                          <td><span class="tg ">고객 수정</span></td>
+                          <td><b class="cnm">강하늬</b> <span class="muted"><span class="nb">1949. 1. 9.</span></span></td>
+                          <td><span class="msum">이용자분류 일반 → 긴급</span></td>
+                          <td><span class="mres"><span class="tg r">거부</span><span class="muted">김하준 · <span
+                                  class="nb">12. 9. 11:05</span></span></span><span class="mwhy">사유: 긴급은 동 주민센터 의뢰서가 온
+                              뒤에 바꿔 주세요.</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="tf"><span class="muted hint"><kbd>↑</kbd><kbd>↓</kbd> 옮기기 · <kbd>Enter</kbd> 자세히
+                      보기</span><span class="muted">거부 3건 · 최근 200건까지</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k4 sx">
+        <h3>같은 자리의 다른 모습</h3>
+        <p class="cap">기다리는 요청이 없을 때</p>
+      </div>
+      <div class="k4 scr">
+        <div class="shellx" style="height:950px;position:relative">
+          <nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)" />
+              <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)" />
+              <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)" />
+              <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)" />
+            </svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+              </svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8" />
+              </svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>기록</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+              </svg>관리<em>1</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>잠금</span><span class="av">박</span></nav>
+          <div class="pmain">
+            <div class="phd" style="position:relative">
+              <h2>승인 요청</h2>
+              <div class="ut"><span class="on">승인 요청</span><span class="">사용자 관리<em class="tbd">1</em></span><span
+                  class="">알림<em class="tbd">15</em></span><span class="">데이터 관리</span><span class="">감사 기록</span></div>
+            </div>
+            <div class="rtool"><span style="position:relative"><span class="seg"><span class="on">대기</span><span
+                    class="">승인</span><span class="">거부</span><span class="">취소</span></span></span><span class="muted"
+                style="font-size:14px">오래 기다린 요청이 아래에 있어요.</span><span style="margin-left:auto;position:relative"><span
+                  class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
+                  </svg><span>새로 고침</span></span></span></div>
+            <div class="tfill">
+              <div class="tw scard">
+                <div class="empty"><svg class="gb" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="2" width="9.5" height="9.5" rx="1.6"
+                      style="fill:none;stroke:var(--logo-line);stroke-width:1.6px" />
+                    <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6"
+                      style="fill:none;stroke:var(--logo-line);stroke-width:1.6px" />
+                    <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6"
+                      style="fill:none;stroke:var(--logo-line);stroke-width:1.6px" />
+                    <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6"
+                      style="fill:none;stroke:var(--logo-line);stroke-width:1.6px" />
+                  </svg><b>기다리는 승인 요청이 없어요</b>
+                  <p>담당자가 승인을 요청하면 여기에 쌓이고, <br>‘관리’에 숫자가 붙어요.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k4 sx">
+        <h3>같은 자리의 다른 모습</h3>
+        <p class="cap">불러오지 못했을 때</p>
+      </div>
+      <div class="k4 scr">
+        <div class="shellx" style="height:950px;position:relative">
+          <nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)" />
+              <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)" />
+              <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)" />
+              <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)" />
+            </svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+              </svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8" />
+              </svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>기록</span><span class="rl on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+              </svg>관리<em>12</em></span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>잠금</span><span class="av">박</span></nav>
+          <div class="pmain">
+            <div class="phd" style="position:relative">
+              <h2>승인 요청</h2>
+              <div class="ut"><span class="on">승인 요청<em class="tbd">11</em></span><span class="">사용자 관리<em
+                    class="tbd">1</em></span><span class="">알림<em class="tbd">15</em></span><span class="">데이터
+                  관리</span><span class="">감사 기록</span></div>
+            </div>
+            <div class="rtool"><span style="position:relative"><span class="seg"><span class="on">대기 11</span><span
+                    class="">승인</span><span class="">거부</span><span class="">취소</span></span></span><span class="muted"
+                style="font-size:14px">오래 기다린 요청이 아래에 있어요.</span><span style="margin-left:auto;position:relative"><span
+                  class="b s"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
+                  </svg><span>새로 고침</span></span></span></div>
+            <div class="tfill">
+              <div class="tw scard">
+                <div class="errb" role="alert"><span class="eic"><svg class="ic " width="28" height="28"
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 2l20 20" />
+                      <path
+                        d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.5M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 11 5" />
+                      <path d="M12 20h.01" />
+                    </svg></span><b>승인 요청을 불러오지 못했어요</b>
+                  <p>메인 PC가 켜져 있는지 확인한 뒤 다시 불러와 주세요.</p><span class="b s fo"><svg class="ic " width="18" height="18"
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
+                    </svg><span>다시 불러오기</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k4 sx">
+        <h3>같은 자리의 다른 모습</h3>
+        <p class="cap">담당자가 주소로 들어왔을 때: 옆 줄에 ‘관리’가 없고, 막힘 화면</p>
+      </div>
+      <div class="k4 scr">
+        <div class="shellx" style="height:950px">
+          <nav class="rail"><svg class="gb" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-can)" />
+              <rect x="12.5" y="2" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-drink)" />
+              <rect x="2" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-grain)" />
+              <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1.6" style="fill:var(--cat-fresh)" />
+            </svg><span style="height:10px"></span><span class="rl"><svg class="ic " width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+              </svg>오늘</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8" />
+              </svg>창구</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>고객</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>상품</span><span class="rl"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>기록</span><span class="sp"></span><span class="rl"><svg class="ic " width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>잠금</span><span class="av">이</span></nav>
+          <div class="pmain">
+            <div class="tfill">
+              <div class="tw scard">
+                <div class="empty"><svg class="ic " width="40" height="40" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <rect x="4" y="11" width="16" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  </svg><b>책임자만 볼 수 있어요</b>
+                  <p>필요하면 책임자에게 요청하세요.</p><span class="b s fo"><span>오늘로 가기</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k4 sbody">
+        <section>
+          <h2>항목 설명</h2>
+          <table class="st">
+            <tr>
+              <td><b class="mk st">1</b></td>
+              <th>상태 고르기</th>
+              <td>대기(숫자) · 승인 · 거부 · 취소. 처음엔 대기. 대기 아닌 목록은 최근 200건까지, 맨 끝 칸이 ‘처리’(처리한 사람 · 시각, 거부면 둘째 줄에 사유).</td>
+            </tr>
+            <tr>
+              <td><b class="mk st">2</b></td>
+              <th>새로 고침</th>
+              <td>다른 책임자가 처리했거나 새 요청이 왔을 때. 1분마다, 이 창으로 돌아올 때도 저절로 다시 불러와요.</td>
+            </tr>
+            <tr>
+              <td><b class="mk st">3</b></td>
+              <th>요청 표</th>
+              <td>고르기 · 요청 시각 · 요청자 · 유형(등록 · 올리기 초록, 지우기 · 취소 빨강) · 대상 · 내용(바뀌는 칸 요약, 둘째 줄에 꼬리말). 유형은 여덟 가지(고객 등록 · 고객
+                수정 · 고객 삭제 · 고객 엑셀 올리기 · 제공 내역 수정 · 제공 내역 삭제 · 생명사랑 취소 · 상품 삭제). 오래된 요청이 아래. 고른 줄 끝에만 ‘거부’ · ‘승인’. ↑↓
+                옮기기, Space 고르기(AD-06), Enter 오른쪽 판(AD-02).</td>
+            </tr>
+            <tr>
+              <td><b class="mk st">4</b></td>
+              <th>탭</th>
+              <td>승인 요청 · 사용자 관리 · 알림 · 데이터 관리 · 감사 기록. 숫자는 대기 요청 수 · 승인 대기 계정 수 · 확인 안 한 알림 수. 옆 줄 ‘관리’의 숫자는 대기 요청 + 승인
+                대기 계정.</td>
+            </tr>
+          </table>
+        </section>
+        <section>
+          <h2>상태와 문구</h2>
+          <ul>
+            <li>고객 비고를 같이 고친 요청(#34): 내용에 비고는 없고 ‘같이 고친 비고는 바로 저장됨’ 꼬리말.</li>
+            <li>여러 명을 한 번에 보낸 고객 등록(#38): 한 명이 한 줄, ‘함께 보낸 3명 중 1’ 꼬리말. 승인 · 거부도 한 명씩.</li>
+            <li>상태 · 이용자구분 · 이용자분류를 바꾸는 요청(#35): 바뀌는 칸이 그대로 내용에. 엑셀 올리기는 새 · 고칠 숫자, 고른 상태 처리 방식, 중단될 고객 수 꼬리말.</li>
+            <li>메인 PC에서 고른 직원이 보낸 요청: 요청자는 그 직원, 꼬리말 ‘메인 PC에서’.</li>
+            <li>불러오는 중: 표 줄 자리에 회색 막대 / 없음 / 불러오지 못함 / 담당자 막힘: 아래 ‘같은 자리의 다른 모습’.</li>
+          </ul>
+        </section>
+        <section class="two">
+          <div>
+            <h2>고른 까닭</h2>
+            <p>책임자가 관리 탭에 오는 까닭은 대부분 ‘쌓인 승인 요청 처리’라서, 지금 앱의 첫 탭(사용자 관리) 대신 승인 요청을 먼저 열어요. 승인 · 거부 단추를 줄마다 늘어놓지 않고 고른 줄에만
+              두어 잘못 누를 일을 줄였어요.</p>
+          </div>
+          <div>
+            <h2>빠지지 않게 확인한 흐름</h2>
+            <p>예전 앱: 관리자 설정의 ‘승인 요청’ 탭(체크 · 요청시각 · 요청자 · 유형 · 대상 · 내용 · 승인/거부, 선택 승인 · 선택 거부, 새로고침), 페이지를 열 때마다 ‘관리자 확인
+              필요’ 창, 관리자 인증(보안 확인) 모달. 지금 앱: 상태 고르기(대기 · 승인 · 거부 · 취소), 유형 여덟 가지, 처리 칸 · 사유, 최근 200건, 메뉴 배지. 그대로 따르고 탭
+              순서만 바꿨어요. 로그인이 없어져서 관리자 인증 모달은 없어요(메인 PC에서는 책임자 5분 잠금).</p>
+          </div>
+        </section>
+      </div>
+      <div class="snav"><a href="me.html">← 내 정보 목차</a><a href="adm.html">관리 목차</a><a href="AD-02.html">AD-02 요청 자세히 보기
+          →</a></div>
+    </div>
+  </div>
+</body>
+
+</html>
