@@ -86,7 +86,7 @@ const palStaff = () => pal({
 });
 
 const over = (screen, p, o = {}) => `<div class="k4 palw">${screen}<div class="palo${o.fold ? " fold" : ""}"><div class="palp">${p}</div></div></div>`;
-const head = (t, cap) => `<div class="k4 sx"><h3>${t}</h3><p class="cap">${cap}</p></div>`;
+const head = (t, cap) => `<div class="k4 sx" id="s${t.split(".")[0]}"><h3>${t}</h3><p class="cap">${cap}</p></div>`;
 
 function page() {
   const prv = firstScreen(S4, "PRV-01");
