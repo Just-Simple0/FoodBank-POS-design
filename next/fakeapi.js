@@ -9,6 +9,15 @@ window.__FAKE_DATA__ = {"manager":{"/api/me":{"status":200,"body":{"state":"ok",
   if (sp.has("pin")) { ss.setItem("fake-pin", sp.get("pin") === "1" ? "1" : "0"); ss.removeItem("fake-in"); }
   if (sp.has("state")) ss.setItem("fake-state", sp.get("state"));
   var M = ALL.manager, pin = ss.getItem("fake-pin") === "1", next = 900001, seq = 1;
+  // 움직임을 장면별로 살펴볼 때: ?slow=20이면 스무 배 느리게(확인용).
+  var slow = +(sp.get("slow") || 1);
+  if (slow > 1) {
+    var pn = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window), st = window.setTimeout.bind(window), seen = new WeakSet();
+    performance.now = function () { return pn() / slow; };
+    window.requestAnimationFrame = function (f) { return raf(function (t) { f(t / slow); }); };
+    window.setTimeout = function (f, ms) { return st.apply(null, [f, (ms || 0) * slow].concat([].slice.call(arguments, 2))); };
+    (function tick() { document.getAnimations().forEach(function (a) { if (!seen.has(a)) { seen.add(a); a.playbackRate = 1 / slow; } }); raf(tick); })();
+  }
   function role() { return ss.getItem("fake-role") || "manager"; }
   function staff() { return role() === "staff"; }
   function bag(k) { return (staff() && ALL.staff[k]) || M[k]; }
