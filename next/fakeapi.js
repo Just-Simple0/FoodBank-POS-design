@@ -17,7 +17,7 @@ window.__FAKE_DATA__ = {"manager":{"/api/me":{"status":200,"body":{"state":"ok",
     var less = matchMedia("(prefers-reduced-motion: reduce)").matches, tag = document.createElement("i");
     tag.style.cssText = "position:fixed;left:50%;bottom:0;z-index:999;font:12px monospace;background:#fff;color:#000;padding:2px 6px;pointer-events:none"; document.documentElement.append(tag);
     // 탭을 바꿀 때의 스켈레톤(500ms)과 걷히는 시간(220ms)도 천천히.
-    var st = window.setTimeout.bind(window); window.setTimeout = function (f, ms) { var a = [].slice.call(arguments); if (ms === 500 || ms === 220) a[1] = ms * 12; return st.apply(null, a); };
+    var st = window.setTimeout.bind(window); window.setTimeout = function (f, ms) { var a = [].slice.call(arguments); if (ms === 300 || ms === 220) a[1] = ms * 12; return st.apply(null, a); };
     var t0 = 0; setInterval(function () { tag.textContent = (less ? "PC: 움직임 줄이기 · " : "") + (held ? Math.round(V - t0) + "ms" : "재생"); if (!held) t0 = V; }, 30);
     addEventListener("pointerdown", hold, true); addEventListener("keydown", hold, true);
     performance.now = function () { return V; };
